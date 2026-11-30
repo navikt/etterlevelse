@@ -104,7 +104,7 @@ export const KravEditButtons: FunctionComponent<TProps> = ({
                 disabled={isSubmitting}
                 type='button'
               >
-                Sett kravet til utkast
+                Sett kravet til utkast (KUN ADMIN)
               </Button>
             </div>
           )}
