@@ -1,5 +1,5 @@
 import { InformationSquareIcon } from '@navikt/aksel-icons'
-import { BodyShort, Button, Label, Tooltip } from '@navikt/ds-react'
+import { BodyLong, Button, Label, Tooltip } from '@navikt/ds-react'
 
 const LabelWithToolTip = (props: {
   label?: string
@@ -38,9 +38,12 @@ export const LabelWithDescription = (props: {
         <Label>{props.label}</Label>
       </div>
       {props.description && (
-        <BodyShort className='navds-fieldset__description navds-body-short navds-body-short--medium'>
+        <BodyLong
+          className='navds-fieldset__description navds-body-short navds-body-short--medium w-full'
+          style={{ maxWidth: 'none' }}
+        >
           {props.description}
-        </BodyShort>
+        </BodyLong>
       )}
     </div>
   )
