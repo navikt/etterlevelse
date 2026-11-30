@@ -1,12 +1,11 @@
 'use client'
 
-import { TrashIcon } from '@navikt/aksel-icons'
-import { Button, Heading, Table, TextField } from '@navikt/ds-react'
+import { Button, Heading, TextField } from '@navikt/ds-react'
 import { FieldArray, FieldArrayRenderProps } from 'formik'
 import { ChangeEvent, useState } from 'react'
-import { ExternalLink } from '@/components/common/externalLink/externalLink'
 import { FieldWrapper } from '@/components/common/fieldWrapper/fieldWrapper'
 import { Error, FormError } from '@/components/common/modalSchema/formError/formError'
+import { RenderTableList } from '@/components/common/renderTagList/renderTagList'
 
 const ROSEdit = () => {
   const [url, setUrl] = useState('')
@@ -65,43 +64,10 @@ const ROSEdit = () => {
               {error && <Error message={error} />}
               {!error && <FormError fieldName='risikovurderinger' akselStyling />}
 
-              <Table className='mt-2.5 w-3/5' size='small'>
-                <Table.Body>
-                  {fieldArrayRenderProps.form.values.risikovurderinger &&
-                    fieldArrayRenderProps.form.values.risikovurderinger.map(
-                      (ros: string, index: number) => {
-                        const rosReg: RegExp = /\[(.+)]\((.+)\)/i
-                        const rosParts: RegExpMatchArray | null = ros.match(rosReg)
-
-                        if (rosParts)
-                          return (
-                            <Table.Row key={ros}>
-                              <Table.DataCell>
-                                <ExternalLink key={ros} href={rosParts[2]}>
-                                  {rosParts[1]}
-                                </ExternalLink>
-                              </Table.DataCell>
-                              <Table.DataCell className='flex justify-end'>
-                                <Button
-                                  type='button'
-                                  variant='tertiary'
-                                  icon={<TrashIcon aria-hidden aria-label='' />}
-                                  onClick={() => fieldArrayRenderProps.remove(index)}
-                                >
-                                  Slett lenke
-                                </Button>
-                              </Table.DataCell>
-                            </Table.Row>
-                          )
-                        return (
-                          <span className='flex' key={ros}>
-                            {ros}
-                          </span>
-                        )
-                      }
-                    )}
-                </Table.Body>
-              </Table>
+              <RenderTableList
+                fieldArrayRenderProps={fieldArrayRenderProps}
+                name='risikovurderinger'
+              />
 
               <Button
                 className='min-w-[6.688rem] my-2.5 items-end'

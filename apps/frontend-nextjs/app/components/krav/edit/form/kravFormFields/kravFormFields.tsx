@@ -27,8 +27,6 @@ type TProps = {
   isEditingUtgaattKrav?: boolean
 }
 
-const maxInputWidth = '25rem'
-
 const flattenErrors = (errors: FormikErrors<TKravQL>): { key: string; error: string }[] =>
   Object.entries(errors).flatMap(([key, error]) => {
     if (typeof error === 'string') return error ? [{ key, error }] : []
@@ -127,7 +125,7 @@ export const KravFormFields: FunctionComponent<TProps> = ({
             <Heading level='2' size='medium' className='mb-3'>
               Dokumentasjon
             </Heading>
-            <KravEditDokumentasjon maxInputWidth={maxInputWidth} />
+            <KravEditDokumentasjon />
 
             <RegelverkEdit />
 
