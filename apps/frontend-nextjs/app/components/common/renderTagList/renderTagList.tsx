@@ -7,13 +7,13 @@ import { ExternalLink } from '../externalLink/externalLink'
 type TProps = {
   list: string[]
   onRemove?: (remove: number) => void
-  variant?: 'neutral' | 'action'
+  dataColor?: 'accent' | 'neutral' | 'info'
 }
 
 export const RenderTagList: FunctionComponent<TProps> = ({
   list,
   onRemove,
-  variant = 'neutral',
+  dataColor = 'neutral',
 }) => (
   <Chips className='mt-2'>
     {list?.length > 0 &&
@@ -21,11 +21,11 @@ export const RenderTagList: FunctionComponent<TProps> = ({
         <div key={`tags_${item}_${index}`}>
           {item &&
             (onRemove ? (
-              <Chips.Removable variant={variant} onClick={() => onRemove(index)}>
+              <Chips.Removable data-color={dataColor} onClick={() => onRemove(index)}>
                 {item}
               </Chips.Removable>
             ) : (
-              <Chips.Toggle variant={variant} selected>
+              <Chips.Toggle data-color={dataColor} selected>
                 {item}
               </Chips.Toggle>
             ))}
@@ -50,15 +50,15 @@ export const RenderTableList: FunctionComponent<TRenderTableListProps> = ({
       <Table.Body>
         {fieldArrayRenderProps.form.values[name] &&
           fieldArrayRenderProps.form.values[name].map((data: string, index: number) => {
-            const rosReg: RegExp = /\[(.+)]\((.+)\)/i
-            const rosParts: RegExpMatchArray | null = data.match(rosReg)
+            const urlReg: RegExp = /\[(.+)]\((.+)\)/i
+            const urlParts: RegExpMatchArray | null = data.match(urlReg)
 
-            if (rosParts)
+            if (urlParts)
               return (
                 <Table.Row key={data}>
                   <Table.DataCell>
-                    <ExternalLink key={data} href={rosParts[2]}>
-                      {rosParts[1]}
+                    <ExternalLink key={data} href={urlParts[2]}>
+                      {urlParts[1]}
                     </ExternalLink>
                   </Table.DataCell>
                   <Table.DataCell className='flex justify-end'>

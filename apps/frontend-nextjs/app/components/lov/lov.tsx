@@ -103,7 +103,7 @@ const legalBasisLinkProcessor = (
           target={openOnSamePage ? '_self' : '_blank'}
           rel='noopener noreferrer'
         >
-          {result[1]} {result[2]} {openOnSamePage ? '' : ' (åpner i en ny fane)'}
+          {result[1]} {result[2]} {openOnSamePage ? '' : ' (åpner i en ny fane)'} test
         </Link>
       ),
     },
