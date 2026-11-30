@@ -3,7 +3,7 @@
 import { Button, Spacer } from '@navikt/ds-react'
 import { AppRouterInstance } from 'next/dist/shared/lib/app-router-context.shared-runtime'
 import { useRouter } from 'next/navigation'
-import { FunctionComponent, useContext } from 'react'
+import { FunctionComponent, useContext, useMemo } from 'react'
 import { EKravStatus, IKravVersjon, TKravQL } from '@/constants/krav/kravConstants'
 import { UserContext } from '@/provider/user/userProvider'
 import {
@@ -15,11 +15,30 @@ import { hasKravExpired } from '@/util/krav/kravUtil'
 import { KravSlettKnapp } from './kravSlettKnapp/kravSlettKnapp'
 
 type TProps = {
+  alleKravVersjonerUtenUtkast: IKravVersjon[]
   alleKravVersjoner: IKravVersjon[]
   krav: TKravQL
 }
 
-export const KravKnapper: FunctionComponent<TProps> = ({ alleKravVersjoner, krav }) => {
+export const KravKnapper: FunctionComponent<TProps> = ({
+  alleKravVersjonerUtenUtkast,
+  alleKravVersjoner,
+  krav,
+}) => {
+  const nyKravVersjonIUtkast = useMemo(() => {
+    const finnesNyVersjonIUtkast = alleKravVersjoner.filter(
+      (nyKrav) =>
+        Number(nyKrav.kravVersjon) > Number(krav.kravVersjon) &&
+        nyKrav.kravStatus === EKravStatus.UTKAST
+    )
+
+    if (finnesNyVersjonIUtkast.length > 0) {
+      return finnesNyVersjonIUtkast[0]
+    } else {
+      return undefined
+    }
+  }, [alleKravVersjoner])
+
   const router: AppRouterInstance = useRouter()
   const user = useContext(UserContext)
 
@@ -28,10 +47,11 @@ export const KravKnapper: FunctionComponent<TProps> = ({ alleKravVersjoner, krav
   return (
     <div className='mt-8'>
       {krav.id &&
-        ((user.isKraveier() && !hasKravExpired(alleKravVersjoner, krav)) || user.isAdmin()) && (
+        ((user.isKraveier() && !hasKravExpired(alleKravVersjonerUtenUtkast, krav)) ||
+          user.isAdmin()) && (
           <div>
             <div className='flex flex-1'>
-              {(!hasKravExpired(alleKravVersjoner, krav) || user.isAdmin()) && (
+              {(!hasKravExpired(alleKravVersjonerUtenUtkast, krav) || user.isAdmin()) && (
                 <Button
                   type='button'
                   size='small'
@@ -50,11 +70,15 @@ export const KravKnapper: FunctionComponent<TProps> = ({ alleKravVersjoner, krav
                   className='ml-4'
                   size='small'
                   onClick={() => {
-                    router.push(kravNyVersjonIdUrl(krav.id))
+                    if (nyKravVersjonIUtkast) {
+                      router.push(kravRedigeringIdUrl(nyKravVersjonIUtkast.kravId))
+                    } else {
+                      router.push(kravNyVersjonIdUrl(krav.id))
+                    }
                   }}
                   variant='secondary'
                 >
-                  Ny versjon av krav
+                  {nyKravVersjonIUtkast ? 'Rediger ny kravversjon' : 'Ny versjon av krav'}
                 </Button>
               )}
               <Spacer />

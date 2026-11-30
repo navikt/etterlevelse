@@ -1,12 +1,13 @@
 'use client'
 
-import { Heading } from '@navikt/ds-react'
+import { Heading, Link, LocalAlert } from '@navikt/ds-react'
 import { Form, Formik } from 'formik'
 import { AppRouterInstance } from 'next/dist/shared/lib/app-router-context.shared-runtime'
 import { useRouter } from 'next/navigation'
-import { FunctionComponent, RefObject, useContext, useRef, useState } from 'react'
+import { FunctionComponent, RefObject, useContext, useMemo, useRef, useState } from 'react'
 import { getEtterlevelserByKravNumberKravVersion } from '@/api/etterlevelse/etterlevelseApi'
 import { kravMapToFormVal, updateKrav } from '@/api/krav/kravApi'
+import StatusTag from '@/components/common/statusTag/statusTagComponent'
 import { TextAreaField } from '@/components/common/textAreaField/textAreaField'
 import { UnsavedChangesGuard } from '@/components/common/unsavedChangesGuard/unsavedChangesGuard'
 import { PageLayout } from '@/components/others/scaffold/scaffold'
@@ -24,12 +25,14 @@ import { KravEditButtons } from '../kravEditButtons/kravEditButtons'
 
 type TProps = {
   krav: TKravQL
+  alleKravVersjonerUtenUtkast: IKravVersjon[]
   alleKravVersjoner: IKravVersjon[]
   isEditingUtgaattKrav: any
 }
 
 export const KravEdit: FunctionComponent<TProps> = ({
   krav,
+  alleKravVersjonerUtenUtkast,
   alleKravVersjoner,
   isEditingUtgaattKrav,
 }) => {
@@ -39,6 +42,20 @@ export const KravEdit: FunctionComponent<TProps> = ({
   const [showErrorModal, setShowErrorModal] = useState(false)
   const [errorModalMessage, setErrorModalMessage] = useState('')
   const codelist = useContext(CodelistContext)
+
+  const nyKravVersjonIUtkast = useMemo(() => {
+    const finnesNyVersjonIUtkast = alleKravVersjoner.filter(
+      (nyKrav) =>
+        Number(nyKrav.kravVersjon) > Number(krav.kravVersjon) &&
+        nyKrav.kravStatus === EKravStatus.UTKAST
+    )
+
+    if (finnesNyVersjonIUtkast.length > 0) {
+      return finnesNyVersjonIUtkast[0]
+    } else {
+      return undefined
+    }
+  }, [alleKravVersjoner])
 
   const close = (krav: IKrav): void => {
     if (krav) {
@@ -88,7 +105,10 @@ export const KravEdit: FunctionComponent<TProps> = ({
         <Formik
           initialValues={kravMapToFormVal(krav as TKravQL)}
           onSubmit={submit}
-          validationSchema={kravEditValidation({ alleKravVersjoner, isEditingUtgaattKrav })}
+          validationSchema={kravEditValidation({
+            alleKravVersjonerUtenUtkast,
+            isEditingUtgaattKrav,
+          })}
           validateOnChange={false}
           validateOnBlur={false}
           innerRef={formRef}
@@ -101,10 +121,36 @@ export const KravEdit: FunctionComponent<TProps> = ({
                     <Heading level='1' size='large' className='mb-2.5'>
                       Rediger krav
                     </Heading>
-                    <Heading level='2' size='medium'>
-                      {`K${krav.kravNummer}.${krav.kravVersjon} ${krav.navn}`}
-                    </Heading>
+                    <div className='flex items-center gap-2'>
+                      <Heading level='2' size='medium'>
+                        {`K${krav.kravNummer}.${krav.kravVersjon} ${krav.navn}`}{' '}
+                      </Heading>
+
+                      <StatusTag status={initialValues.status} />
+                    </div>
                   </div>
+
+                  {nyKravVersjonIUtkast && (
+                    <LocalAlert status='warning' className='mt-3 mb-6'>
+                      <LocalAlert.Header>
+                        <LocalAlert.Title>
+                          Det finnes et utkast til en nyere versjon av dette kravet.
+                        </LocalAlert.Title>
+                      </LocalAlert.Header>
+                      <LocalAlert.Content>
+                        <Link
+                          href={`/krav/${nyKravVersjonIUtkast.kravId}`}
+                          rel='noopener noreferrer'
+                          target={'_blank'}
+                        >
+                          Gå til K{nyKravVersjonIUtkast.kravNummer}.
+                          {nyKravVersjonIUtkast.kravVersjon} {nyKravVersjonIUtkast.kravNavn} (åpner
+                          i en ny fane)
+                        </Link>
+                      </LocalAlert.Content>
+                    </LocalAlert>
+                  )}
+
                   <KravFormFields
                     mode='edit'
                     kravVersjon={values.kravVersjon}

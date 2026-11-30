@@ -84,11 +84,14 @@ const versjonEndringCheck = yup.string().test({
 })
 
 interface IPropsKravSchema {
-  alleKravVersjoner: IKravVersjon[]
+  alleKravVersjonerUtenUtkast: IKravVersjon[]
   isEditingUtgaattKrav: boolean
 }
 
-export const kravEditValidation = ({ alleKravVersjoner, isEditingUtgaattKrav }: IPropsKravSchema) =>
+export const kravEditValidation = ({
+  alleKravVersjonerUtenUtkast,
+  isEditingUtgaattKrav,
+}: IPropsKravSchema) =>
   yup.object({
     navn: yup.string().required('Du må oppgi et navn til kravet'),
     hensikt: hensiktCheck,
@@ -118,7 +121,7 @@ export const kravEditValidation = ({ alleKravVersjoner, isEditingUtgaattKrav }: 
       test: function (status) {
         const { parent } = this
 
-        const nyesteAktivKravVersjon = alleKravVersjoner.filter(
+        const nyesteAktivKravVersjon = alleKravVersjonerUtenUtkast.filter(
           (krav: IKravVersjon) => krav.kravStatus === EKravStatus.AKTIV
         )
 
