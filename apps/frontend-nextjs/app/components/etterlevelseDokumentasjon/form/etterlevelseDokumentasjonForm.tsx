@@ -537,49 +537,130 @@ const EtterlevelseDokumentasjonForm: FunctionComponent<
             )}
             {/* DONT REMOVE */}
             {/* )} */}
-            <div className={`bg-[${brandBlueSoft}] rounded-lg p-4`}>
-              <Heading size='small' level='2' spacing id='behandling'>
-                {EEtterlevelseDokumentFormConstants.VELG_BEHANDLINGER_OG_SYSTEMER}
-              </Heading>
-              <FieldWrapper>
-                <FieldArray name='behandlinger'>
-                  {(fieldArrayRenderProps: FieldArrayRenderProps) => (
-                    <div className='my-3'>
-                      <LabelWithDescription
-                        label={
-                          EEtterlevelseDokumentFormConstants.VELG_BEHANDLINGER_OG_SYSTEMER_LABEL
-                        }
-                        description={EEtterlevelseDokumentFormConstants.SOK}
+            <Heading className='mt-5' size='small' level='2' spacing id='behandling'>
+              {EEtterlevelseDokumentFormConstants.VELG_BEHANDLINGER_OG_SYSTEMER}
+            </Heading>
+            <FieldWrapper>
+              <FieldArray name='behandlinger'>
+                {(fieldArrayRenderProps: FieldArrayRenderProps) => (
+                  <div className='my-3'>
+                    <LabelWithDescription
+                      label={EEtterlevelseDokumentFormConstants.VELG_BEHANDLINGER_OG_SYSTEMER_LABEL}
+                      description={EEtterlevelseDokumentFormConstants.SOK}
+                    />
+                    <div className='w-full'>
+                      <AsyncSelect
+                        aria-label={EEtterlevelseDokumentFormConstants.SOK_BEHANDLINGER}
+                        placeholder=''
+                        tabSelectsValue={false}
+                        components={{ DropdownIndicator }}
+                        noOptionsMessage={({ inputValue }) => noOptionMessage(inputValue)}
+                        controlShouldRenderValue={false}
+                        loadingMessage={() => EEtterlevelseDokumentFormConstants.SOKER}
+                        isClearable={false}
+                        loadOptions={searchBehandlingOptions}
+                        onChange={(value: any) => {
+                          if (value) {
+                            fieldArrayRenderProps.push(value)
+                          }
+                        }}
+                        styles={selectOverrides}
                       />
-                      <div className='w-full'>
-                        <AsyncSelect
-                          aria-label={EEtterlevelseDokumentFormConstants.SOK_BEHANDLINGER}
-                          placeholder=''
-                          tabSelectsValue={false}
-                          components={{ DropdownIndicator }}
-                          noOptionsMessage={({ inputValue }) => noOptionMessage(inputValue)}
-                          controlShouldRenderValue={false}
-                          loadingMessage={() => EEtterlevelseDokumentFormConstants.SOKER}
-                          isClearable={false}
-                          loadOptions={searchBehandlingOptions}
-                          onChange={(value: any) => {
-                            if (value) {
-                              fieldArrayRenderProps.push(value)
-                            }
-                          }}
-                          styles={selectOverrides}
-                        />
-                      </div>
+                    </div>
+                    <RenderTagList
+                      list={fieldArrayRenderProps.form.values.behandlinger.map(
+                        (behandling: IBehandling) => behandlingName(behandling)
+                      )}
+                      onRemove={fieldArrayRenderProps.remove}
+                    />
+                  </div>
+                )}
+              </FieldArray>
+            </FieldWrapper>
+
+            <ReadMore
+              header={EEtterlevelseDokumentFormConstants.DATABEHANDLER}
+              defaultOpen={values.dpBehandlinger && values.dpBehandlinger.length !== 0}
+            >
+              <FieldArray name='dpBehandlinger'>
+                {(fieldArrayRenderProps: FieldArrayRenderProps) => (
+                  <div className='my-3'>
+                    <LabelWithDescription
+                      label={EEtterlevelseDokumentFormConstants.DATABEHANDLER_LABEL}
+                      description={EEtterlevelseDokumentFormConstants.SOK}
+                    />
+                    <div className='w-full'>
+                      <AsyncSelect
+                        aria-label={EEtterlevelseDokumentFormConstants.SOK_BEHANDLINGER}
+                        placeholder=''
+                        tabSelectsValue={false}
+                        components={{ DropdownIndicator }}
+                        noOptionsMessage={({ inputValue }) => noOptionMessage(inputValue)}
+                        controlShouldRenderValue={false}
+                        loadingMessage={() => EEtterlevelseDokumentFormConstants.SOKER}
+                        isClearable={false}
+                        loadOptions={searchDpBehandlingOptions}
+                        onChange={(value: any) => {
+                          if (value) {
+                            fieldArrayRenderProps.push(value)
+                          }
+                        }}
+                        styles={selectOverrides}
+                      />
+                    </div>
+                    <RenderTagList
+                      list={fieldArrayRenderProps.form.values.dpBehandlinger.map(
+                        (dpBehandling: IDpBehandling) => dpBehandlingName(dpBehandling)
+                      )}
+                      onRemove={fieldArrayRenderProps.remove}
+                    />
+                  </div>
+                )}
+              </FieldArray>
+            </ReadMore>
+
+            <div id='ardoqSystemData' className='flex flex-col lg:flex-row gap-5 my-5'>
+              <FieldArray name='ardoqSystemData'>
+                {(fieldArrayRenderProps: FieldArrayRenderProps) => (
+                  <div className='flex-1'>
+                    <LabelWithDescription label={EEtterlevelseDokumentFormConstants.SYSTEMER} />
+                    <div className='w-full'>
+                      <AsyncSelect
+                        aria-label={EEtterlevelseDokumentFormConstants.SOK_SYSTEMER}
+                        placeholder=''
+                        tabSelectsValue={false}
+                        components={{ DropdownIndicator }}
+                        noOptionsMessage={({ inputValue }) => {
+                          return noOptionMessage(inputValue)
+                        }}
+                        controlShouldRenderValue={false}
+                        loadingMessage={() => EEtterlevelseDokumentFormConstants.SOKER}
+                        isClearable={false}
+                        loadOptions={useArdoqSearch}
+                        onChange={(value: any) => {
+                          if (
+                            value &&
+                            fieldArrayRenderProps.form.values.ardoqSystemData.filter(
+                              (ardoqSystem: IArdoqSystem) => ardoqSystem.ardoqID === value.ardoqID
+                            ).length === 0
+                          ) {
+                            fieldArrayRenderProps.push(value)
+                          }
+                        }}
+                        styles={selectOverrides}
+                      />
                       <RenderTagList
-                        list={fieldArrayRenderProps.form.values.behandlinger.map(
-                          (behandling: IBehandling) => behandlingName(behandling)
+                        list={fieldArrayRenderProps.form.values.ardoqSystemData.map(
+                          (ardoqSystem: IArdoqSystem) => ardoqSystem.navn
                         )}
                         onRemove={fieldArrayRenderProps.remove}
                       />
                     </div>
-                  )}
-                </FieldArray>
-              </FieldWrapper>
+                  </div>
+                )}
+              </FieldArray>
+              <div className='flex-1' />
+            </div>
 
               <ReadMore
                 header={EEtterlevelseDokumentFormConstants.DATABEHANDLER}
