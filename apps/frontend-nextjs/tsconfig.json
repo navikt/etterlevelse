@@ -38,7 +38,9 @@
     "app/api/begrep",
     "next-env.d.ts",
     ".next/types/**/*.ts",
-    ".next/dev/types/**/*.ts"
+    ".next/dev/types/**/*.ts",
+    ".next-playwright/types/**/*.ts",
+    ".next-playwright/dev/types/**/*.ts"
   ],
   "exclude": [
     "node_modules",
@@ -48,6 +50,7 @@
     ".next/dev/types/**/*.ts",
     ".next/dev/types/**/*.tsx",
     ".next/types/**/*.ts",
-    ".next/types/**/*.tsx"
+    ".next/types/**/*.tsx",
+    ".next-playwright"
   ]
 }

@@ -17,9 +17,9 @@ import { TOption, TOr } from '@/constants/commonConstants'
 import { EListName, ICode } from '@/constants/kodeverk/kodeverkConstants'
 import { CodelistContext } from '@/provider/kodeverk/kodeverkProvider'
 import { FieldWrapper } from './fieldWrapper/fieldWrapper'
-import LabelWithTooltip from './labelWithoTootip.tsx/LabelWithTooltip'
+import { LabelWithDescription } from './labelWithoTootip.tsx/LabelWithTooltip'
 import { FormError } from './modalSchema/formError/formError'
-import { RenderTagList } from './renderTagList/renderTagList'
+import { RenderTableList } from './renderTagList/renderTagList'
 
 interface ILabel {
   label: string
@@ -191,24 +191,27 @@ export const DateField = (props: IPropsDateField) => {
   )
 }
 
-const linkReg = /\[(.+)\]\((.+)\)/i
-const linkNameFor = (t: string) => {
-  const groups = t.match(linkReg)
-  if (groups) return groups[1]
-  return t
-}
-
-interface IPropsMultiInputField extends TLabelName, IMarginBottom, ITooltip {
+interface IPropsMultiInputField extends TLabelName, IMarginBottom {
   link?: boolean
   linkLabel?: string
-  linkTooltip?: string
-  maxInputWidth?: string
+  labelDescription?: string
+  linkDescription?: string
+  buttonText?: string
   setErrors?: () => void
   removeErrors?: () => void
 }
 
 export const MultiInputField = (props: IPropsMultiInputField) => {
-  const { label, name, link, linkLabel, linkTooltip, tooltip, maxInputWidth, marginBottom } = props
+  const {
+    label,
+    name,
+    link,
+    linkLabel,
+    linkDescription,
+    labelDescription,
+    marginBottom,
+    buttonText,
+  } = props
   const [val, setVal] = useState<string>('')
   const [linkName, setLinkName] = useState<string>('')
   const [error, setError] = useState<string>('')
@@ -247,55 +250,47 @@ export const MultiInputField = (props: IPropsMultiInputField) => {
 
           return (
             <div>
-              <div className='flex w-full items-end'>
-                {link && (
-                  <div
-                    className={`w-full ${
-                      maxInputWidth ? 'max-w-[' + maxInputWidth + ']' : undefined
-                    }`}
-                  >
-                    <LabelWithTooltip label={linkLabel} tooltip={linkTooltip} />
-                    <TextField
-                      className={`${error !== '' ? 'border-2 rounded-md border-[#c30000]' : undefined}`}
-                      label={label}
-                      hideLabel
-                      onKeyDown={onKey}
-                      value={linkName}
-                      onChange={(e) => setLinkName((e.target as HTMLInputElement).value)}
-                    />
-                  </div>
-                )}
-                <div
-                  className={`w-full ${link ? 'ml-3' : undefined} ${
-                    !link ? 'max-w-[' + maxInputWidth + ']' : undefined
-                  }`}
-                >
-                  <LabelWithTooltip label={label} tooltip={tooltip} />
+              {link && (
+                <div className={`w-full mb-3`}>
+                  <LabelWithDescription label={linkLabel} description={labelDescription} />
                   <TextField
-                    type='url'
+                    className={`${error !== '' ? 'border-2 rounded-md border-[#c30000]' : undefined}`}
                     label={label}
                     hideLabel
                     onKeyDown={onKey}
-                    value={val}
-                    ref={inputRef}
-                    onChange={(e) => setVal((e.target as HTMLInputElement).value)}
-                    onBlur={!link ? add : undefined}
+                    value={linkName}
+                    onChange={(e) => setLinkName((e.target as HTMLInputElement).value)}
                   />
                 </div>
+              )}
 
-                <div className='min-w-[6.688rem] ml-2.5'>
-                  <Button type='button' onClick={() => add()} variant='secondary'>
-                    Legg til
-                  </Button>
-                </div>
+              <div className={`w-full mb-3`}>
+                <LabelWithDescription label={label} description={linkDescription} />
+                <TextField
+                  type='url'
+                  label={label}
+                  hideLabel
+                  onKeyDown={onKey}
+                  value={val}
+                  ref={inputRef}
+                  onChange={(e) => setVal((e.target as HTMLInputElement).value)}
+                  onBlur={!link ? add : undefined}
+                />
+              </div>
+
+              <RenderTableList
+                fieldArrayRenderProps={fieldArrayRenderProps}
+                name={name}
+                fullWidth
+              />
+
+              <div className='min-w-[6.688rem] mt-3'>
+                <Button type='button' onClick={() => add()} variant='secondary'>
+                  {buttonText ? buttonText : 'Legg til'}
+                </Button>
               </div>
 
               {error && <Error message={error} />}
-
-              <RenderTagList
-                list={(fieldArrayRenderProps.form.values[name] as string[]).map(linkNameFor)}
-                onRemove={fieldArrayRenderProps.remove}
-              />
             </div>
           )
         }}

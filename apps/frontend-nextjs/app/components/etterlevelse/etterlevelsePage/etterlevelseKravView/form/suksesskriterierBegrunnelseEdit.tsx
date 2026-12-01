@@ -1,12 +1,14 @@
 'use client'
 
+import { InformationSquareIcon } from '@navikt/aksel-icons'
 import {
-  Alert,
   BodyShort,
   Box,
   Checkbox,
   CheckboxGroup,
   Heading,
+  InfoCard,
+  InlineMessage,
   Label,
   List,
   Radio,
@@ -27,9 +29,11 @@ import {
   ESuksesskriterieStatus,
   IEtterlevelse,
   ISuksesskriterieBegrunnelse,
+  suksesskriterieStatusOptions,
 } from '@/constants/etterlevelseDokumentasjon/etterlevelse/etterlevelseConstants'
 import { ISuksesskriterie } from '@/constants/krav/kravConstants'
 import {
+  getHoppetOverFlags,
   getLabelForSuksessKriterie,
   getSuksesskriterieBegrunnelse,
 } from '@/util/etterlevelseUtil/etterlevelseUtil'
@@ -83,6 +87,23 @@ const KriterieBegrunnelseList: FunctionComponent<TPropsKriterieBegrunnelseList> 
   const suksesskriterieBegrunnelser = fieldArrayRenderProps.form.values
     .suksesskriterieBegrunnelser as ISuksesskriterieBegrunnelse[]
 
+  useEffect(() => {
+    const hoppetOverFlags = getHoppetOverFlags(suksesskriterier, suksesskriterieBegrunnelser)
+    const isSuksesskriterierInSync = suksesskriterieBegrunnelser.every(
+      (begrunnelse, index) => !!begrunnelse.hoppetOverPgaKontrollertFlylt === hoppetOverFlags[index]
+    )
+    if (isSuksesskriterierInSync) return
+
+    fieldArrayRenderProps.form.setFieldValue(
+      'suksesskriterieBegrunnelser',
+      suksesskriterieBegrunnelser.map((begrunnelse, index) =>
+        !!begrunnelse.hoppetOverPgaKontrollertFlylt === hoppetOverFlags[index]
+          ? begrunnelse
+          : { ...begrunnelse, hoppetOverPgaKontrollertFlylt: hoppetOverFlags[index] }
+      )
+    )
+  }, [])
+
   return (
     <div>
       {suksesskriterier.map((suksesskriterium, index) => (
@@ -91,6 +112,7 @@ const KriterieBegrunnelseList: FunctionComponent<TPropsKriterieBegrunnelseList> 
             status={fieldArrayRenderProps.form.values.status}
             disableEdit={disableEdit}
             suksesskriterie={suksesskriterium}
+            suksesskriterier={suksesskriterier}
             index={index}
             suksesskriterieBegrunnelser={suksesskriterieBegrunnelser}
             update={(updated) => fieldArrayRenderProps.replace(index, updated)}
@@ -108,6 +130,7 @@ const KriterieBegrunnelseList: FunctionComponent<TPropsKriterieBegrunnelseList> 
 
 type TPropsKriterieBegrunnelse = {
   suksesskriterie: ISuksesskriterie
+  suksesskriterier: ISuksesskriterie[]
   index: number
   suksesskriterieBegrunnelser: ISuksesskriterieBegrunnelse[]
   disableEdit: boolean
@@ -122,6 +145,7 @@ type TPropsKriterieBegrunnelse = {
 
 const KriterieBegrunnelse: FunctionComponent<TPropsKriterieBegrunnelse> = ({
   suksesskriterie,
+  suksesskriterier,
   index,
   suksesskriterieBegrunnelser,
   disableEdit,
@@ -158,6 +182,20 @@ const KriterieBegrunnelse: FunctionComponent<TPropsKriterieBegrunnelse> = ({
 
   const [veiledningsTekstMode, setVeiledningsTekstMode] = useState('edit')
   const [veiledningsTekst2Mode, setVeiledningsTekst2Mode] = useState('edit')
+  const hoppetOverPgaKontrollertFlylt =
+    !!feildArrayRenderProps.form.values.suksesskriterieBegrunnelser[index]
+      ?.hoppetOverPgaKontrollertFlylt
+  const [isUtfyllendeReadMoreOpen, setIsUtfyllendeReadMoreOpen] = useState<boolean>(
+    !hoppetOverPgaKontrollertFlylt
+  )
+  const [prevHoppetOverPgaKontrollertFlylt, setPrevHoppetOverPgaKontrollertFlylt] = useState(
+    hoppetOverPgaKontrollertFlylt
+  )
+
+  if (prevHoppetOverPgaKontrollertFlylt !== hoppetOverPgaKontrollertFlylt) {
+    setPrevHoppetOverPgaKontrollertFlylt(hoppetOverPgaKontrollertFlylt)
+    setIsUtfyllendeReadMoreOpen(!hoppetOverPgaKontrollertFlylt)
+  }
 
   const getVeiledningsTekstFromMorEtterlevelse = (
     morEtterlevelse: IEtterlevelse,
@@ -241,6 +279,7 @@ const KriterieBegrunnelse: FunctionComponent<TPropsKriterieBegrunnelse> = ({
       veiledning: veiledning,
       veiledningsTekst: veiledningTekst,
       veiledningsTekst2: veiledningTekst2,
+      hoppetOverPgaKontrollertFlylt: hoppetOverPgaKontrollertFlylt,
     })
   }, [begrunnelse, suksessKriterieStatus, veiledning, veiledningTekst, veiledningTekst2])
 
@@ -259,40 +298,87 @@ const KriterieBegrunnelse: FunctionComponent<TPropsKriterieBegrunnelse> = ({
     }
   }
 
+  const begrunnelser = feildArrayRenderProps.form.values
+    .suksesskriterieBegrunnelser as ISuksesskriterieBegrunnelse[]
+
+  const hoppetOverAvIndex = begrunnelser[index]?.hoppetOverPgaKontrollertFlylt
+    ? begrunnelser.findLastIndex(
+        (begrunnelse, begrunnelseIndex) =>
+          begrunnelseIndex < index && !begrunnelse.hoppetOverPgaKontrollertFlylt
+      )
+    : -1
+
+  const hoppetOverAvStatusLabel =
+    hoppetOverAvIndex !== -1
+      ? suksesskriterieStatusOptions
+          .find((option) => option.value === begrunnelser[hoppetOverAvIndex].suksesskriterieStatus)
+          ?.label.toLowerCase()
+      : undefined
+
+  const checkForKontrollertFlyt = (newStatus: ESuksesskriterieStatus) => {
+    const hoppetOverFlags = getHoppetOverFlags(
+      suksesskriterier,
+      begrunnelser.map((begrunnelse, begrunnelseIndex) =>
+        begrunnelseIndex === index
+          ? { ...begrunnelse, suksesskriterieStatus: newStatus }
+          : begrunnelse
+      )
+    )
+
+    if (
+      begrunnelser.every(
+        (begrunnelse, begrunnelseIndex) =>
+          !!begrunnelse.hoppetOverPgaKontrollertFlylt === hoppetOverFlags[begrunnelseIndex]
+      )
+    ) {
+      return
+    }
+
+    feildArrayRenderProps.form.setFieldValue(
+      'suksesskriterieBegrunnelser',
+      begrunnelser.map((begrunnelse, begrunnelseIndex) =>
+        !!begrunnelse.hoppetOverPgaKontrollertFlylt === hoppetOverFlags[begrunnelseIndex]
+          ? begrunnelse
+          : { ...begrunnelse, hoppetOverPgaKontrollertFlylt: hoppetOverFlags[begrunnelseIndex] }
+      )
+    )
+  }
+
   return (
     <Box
       className='mb-4'
+      background={hoppetOverPgaKontrollertFlylt ? 'neutral-soft' : undefined}
       borderColor={getBorderColor()}
       padding='space-8'
       borderWidth='3'
       borderRadius='8'
     >
-      <div className='flex flex-wrap items-center gap-3 mb-4'>
-        <BodyShort>
-          Suksesskriterium {index + 1} av {totalSuksesskriterie}
-        </BodyShort>
-        <SuksesskriterieEndringTag
-          suksesskriterie={suksesskriterie}
-          sammenlignMed={forrigeSuksesskriterier}
-          versjon='gjeldende'
-        />
-      </div>
-
       <div className='flex flex-col gap-4 mb-4'>
         <Heading size='xsmall' level='3'>
+          <span className='flex flex-wrap items-center gap-3 mb-4'>
+            <BodyShort as='span'>
+              Suksesskriterium {index + 1} av {totalSuksesskriterie}
+            </BodyShort>
+
+            <SuksesskriterieEndringTag
+              suksesskriterie={suksesskriterie}
+              sammenlignMed={forrigeSuksesskriterier}
+              versjon='gjeldende'
+            />
+          </span>
           {suksesskriterie.navn}
         </Heading>
 
+        {hoppetOverAvIndex !== -1 && (
+          <InlineMessage status='info' className='my-5'>
+            Fordi suksesskriterium {hoppetOverAvIndex + 1} av {totalSuksesskriterie} er vurdert som{' '}
+            {hoppetOverAvStatusLabel}, trenger dere ikke dokumentere dette suksesskriteriet.
+          </InlineMessage>
+        )}
+
         <ReadMore
-          defaultOpen
-          // onOpenChange={(isOpen) => {
-          //   if (isOpen) {
-          //     ampli.logEvent('knapp klikket', {
-          //       tekst: `Utfyllende om kriteriet ${index + 1} av ${totalSuksesskriterie}`,
-          //       pagePath: location.pathname,
-          //     })
-          //   }
-          // }}
+          open={isUtfyllendeReadMoreOpen}
+          onOpenChange={setIsUtfyllendeReadMoreOpen}
           header='Utfyllende om kriteriet'
         >
           <Markdown source={suksesskriterie.beskrivelse} />
@@ -333,13 +419,16 @@ const KriterieBegrunnelse: FunctionComponent<TPropsKriterieBegrunnelse> = ({
                     width='100%'
                   />
                 )}
+
                 {veiledningsTekstMode === 'view' && (
-                  <Alert variant='info'>
-                    <Label>
-                      Navs tolkning av loven og besluttede praksiser i denne konteksten:
-                    </Label>
-                    <Markdown source={veiledningTekst} />
-                  </Alert>
+                  <InfoCard data-color='info' className='mb-5'>
+                    <InfoCard.Message icon={<InformationSquareIcon aria-hidden />}>
+                      <Label>
+                        Navs tolkning av loven og besluttede praksiser i denne konteksten:
+                      </Label>
+                      <Markdown source={veiledningTekst} />
+                    </InfoCard.Message>
+                  </InfoCard>
                 )}
                 <div className='flex-col flex items-end justify-end -mt-px'>
                   <ToggleGroup defaultValue='edit' onChange={setVeiledningsTekstMode} size='small'>
@@ -364,11 +453,14 @@ const KriterieBegrunnelse: FunctionComponent<TPropsKriterieBegrunnelse> = ({
                     width='100%'
                   />
                 )}
+
                 {veiledningsTekst2Mode === 'view' && (
-                  <Alert variant='info'>
-                    <Label>Slik kan suksesskriteriet etterleves:</Label>
-                    <Markdown source={veiledningTekst2} />
-                  </Alert>
+                  <InfoCard data-color='info' className='mb-5'>
+                    <InfoCard.Message icon={<InformationSquareIcon aria-hidden />}>
+                      <Label>Slik kan suksesskriteriet etterleves:</Label>
+                      <Markdown source={veiledningTekst2} />
+                    </InfoCard.Message>
+                  </InfoCard>
                 )}
                 <div className='flex-col flex items-end justify-end -mt-px'>
                   <ToggleGroup defaultValue='edit' onChange={setVeiledningsTekst2Mode} size='small'>
@@ -384,139 +476,157 @@ const KriterieBegrunnelse: FunctionComponent<TPropsKriterieBegrunnelse> = ({
 
       {morEtterlevelse &&
         hasVeildningTekstFromMorEtterlevelse(morEtterlevelse, suksesskriterie.id) && (
-          <Alert variant='info' className='mb-5'>
-            <Label>
-              Følgende veiledning er skrevet av{' '}
-              {morEtterlevelse.changeStamp.lastModifiedBy.split(' - ')[1]}
-            </Label>
-            <br />
-            <Label>Navs tolkning av loven og besluttede praksiser i denne konteksten:</Label>
-            <Markdown
-              source={getVeiledningsTekstFromMorEtterlevelse(morEtterlevelse, suksesskriterie.id)}
-            />
-          </Alert>
+          <InfoCard data-color='info' className='mb-5'>
+            <InfoCard.Message icon={<InformationSquareIcon aria-hidden />}>
+              <Label>
+                Følgende veiledning er skrevet av{' '}
+                {morEtterlevelse.changeStamp.lastModifiedBy.split(' - ')[1]}
+              </Label>
+              <br />
+              <Label>Navs tolkning av loven og besluttede praksiser i denne konteksten:</Label>
+              <Markdown
+                source={getVeiledningsTekstFromMorEtterlevelse(morEtterlevelse, suksesskriterie.id)}
+              />
+            </InfoCard.Message>
+          </InfoCard>
         )}
 
       {morEtterlevelse &&
         hasVeildningTekst2FromMorEtterlevelse(morEtterlevelse, suksesskriterie.id) && (
-          <Alert variant='info' className='mb-5'>
-            <Label>
-              Følgende veiledning er skrevet av{' '}
-              {morEtterlevelse.changeStamp.lastModifiedBy.split(' - ')[1]}
-            </Label>
-            <br />
-            <Label>Slik kan suksesskriteriet etterleves:</Label>
-            <Markdown
-              source={getVeiledningsTekst2FromMorEtterlevelse(morEtterlevelse, suksesskriterie.id)}
-            />
-          </Alert>
+          <InfoCard data-color='info' className='mb-5'>
+            <InfoCard.Message icon={<InformationSquareIcon aria-hidden />}>
+              <Label>
+                Følgende veiledning er skrevet av{' '}
+                {morEtterlevelse.changeStamp.lastModifiedBy.split(' - ')[1]}
+              </Label>
+              <br />
+              <Label>Slik kan suksesskriteriet etterleves:</Label>
+              <Markdown
+                source={getVeiledningsTekst2FromMorEtterlevelse(
+                  morEtterlevelse,
+                  suksesskriterie.id
+                )}
+              />
+            </InfoCard.Message>
+          </InfoCard>
         )}
 
-      <div className='w-full mt-5 bg-blue-50 rounded-lg p-4'>
-        <div>
-          <RadioGroup
-            id={'suksesskriterieStatus_' + index}
-            value={suksessKriterieStatus}
-            legend='Oppgi status på suksesskriteriet'
-            onChange={(val) => setSuksessKriterieStatus(val as ESuksesskriterieStatus)}
-            name={'suksesskriterieStatus' + suksesskriterie.id}
-          >
-            <div>
+      {feildArrayRenderProps.form.values.suksesskriterieBegrunnelser[index]
+        .hoppetOverPgaKontrollertFlylt !== true && (
+        <div className='w-full mt-5 bg-blue-50 rounded-lg p-4'>
+          <div>
+            <RadioGroup
+              id={'suksesskriterieStatus_' + index}
+              value={suksessKriterieStatus}
+              legend='Oppgi status på suksesskriteriet'
+              onChange={(val) => {
+                setSuksessKriterieStatus(val as ESuksesskriterieStatus)
+                checkForKontrollertFlyt(val as ESuksesskriterieStatus)
+              }}
+              name={'suksesskriterieStatus' + suksesskriterie.id}
+            >
               <div>
+                <div>
+                  {veiledning && (
+                    <ReadMore
+                      size='medium'
+                      header='Skal jeg som har skrevet veiledning endre på status?'
+                    >
+                      Når noen gjenbruker etterlevelsesdokumentet ditt, vil de arve statusen du
+                      setter her.
+                      <List>
+                        <List.Item>
+                          Som hovedregel burde statusen settes til “Ikke oppfylt” fram til
+                          etterleveren har gjort sin egen vurdering.
+                        </List.Item>
+                        <List.Item>
+                          Hvis kravet er svart ut sentralt, kan det være aktuelt å sette status til
+                          “Oppfylt” eller “Ikke relevant”.
+                        </List.Item>
+                      </List>
+                    </ReadMore>
+                  )}
+                </div>
+                <div className='block lg:flex lg:flex-wrap lg:gap-x-4 [&_label]:whitespace-nowrap'>
+                  {suksesskriterieStatusOptions
+                    .filter(
+                      (option) =>
+                        !suksesskriterie.deaktiverteSuksesskriterieStatus?.includes(option.value)
+                    )
+                    .map((option) => (
+                      <Radio key={option.value} value={option.value}>
+                        {option.label}
+                      </Radio>
+                    ))}
+                </div>
+              </div>
+            </RadioGroup>
+          </div>
+          {!disableEdit && suksesskriterie.behovForBegrunnelse && suksessKriterieStatus && (
+            <div id={'begrunnelse_' + index} className='w-full mt-8'>
+              <div className='flex w-full justify-between items-center mb-1'>
+                <Label>{getLabelForSuksessKriterie(suksessKriterieStatus)}</Label>
+              </div>
+              <div className='mb-3'>
                 {veiledning && (
-                  <ReadMore
-                    size='medium'
-                    header='Skal jeg som har skrevet veiledning endre på status?'
-                  >
-                    Når noen gjenbruker etterlevelsesdokumentet ditt, vil de arve statusen du setter
-                    her.
-                    <List>
-                      <List.Item>
-                        Som hovedregel burde statusen settes til “Ikke oppfylt” fram til
-                        etterleveren har gjort sin egen vurdering.
-                      </List.Item>
-                      <List.Item>
-                        Hvis kravet er svart ut sentralt, kan det være aktuelt å sette status til
-                        “Oppfylt” eller “Ikke relevant”.
-                      </List.Item>
-                    </List>
+                  <ReadMore size='medium' header='Skal jeg som har skrevet veiledning svare her?'>
+                    De som gjenbruker vurderingen din skal svare i fritekstfeltet under. I noen
+                    tilfeller kan det likevel være aktuelt for deg å skrive i feltet, for eksempel
+                    hvis du skal forklare hvorfor du har satt status til “Ikke relevant”. Du kan
+                    også velge å skrive i feltet dersom du vil kladde et svar som etterleveren kan
+                    bygge på selv. Ikke skriv veiledning i denne boksen.
                   </ReadMore>
                 )}
               </div>
-              <div className='block lg:flex lg:flex-wrap lg:gap-x-4 [&_label]:whitespace-nowrap'>
-                <Radio value={ESuksesskriterieStatus.IKKE_PAABEGYNT}>Ikke påbegynt</Radio>
-                <Radio value={ESuksesskriterieStatus.UNDER_ARBEID}>Under arbeid</Radio>
-                <Radio value={ESuksesskriterieStatus.OPPFYLT}>Oppfylt</Radio>
-                <Radio value={ESuksesskriterieStatus.IKKE_OPPFYLT}>Ikke oppfylt</Radio>
-                <Radio value={ESuksesskriterieStatus.IKKE_RELEVANT}>Ikke relevant</Radio>
-              </div>
-            </div>
-          </RadioGroup>
-        </div>
-        {!disableEdit && suksesskriterie.behovForBegrunnelse && suksessKriterieStatus && (
-          <div id={'begrunnelse_' + index} className='w-full mt-8'>
-            <div className='flex w-full justify-between items-center mb-1'>
-              <Label>{getLabelForSuksessKriterie(suksessKriterieStatus)}</Label>
-            </div>
-            <div className='mb-3'>
-              {veiledning && (
-                <ReadMore size='medium' header='Skal jeg som har skrevet veiledning svare her?'>
-                  De som gjenbruker vurderingen din skal svare i fritekstfeltet under. I noen
-                  tilfeller kan det likevel være aktuelt for deg å skrive i feltet, for eksempel
-                  hvis du skal forklare hvorfor du har satt status til “Ikke relevant”. Du kan også
-                  velge å skrive i feltet dersom du vil kladde et svar som etterleveren kan bygge på
-                  selv. Ikke skriv veiledning i denne boksen.
-                </ReadMore>
+              {mode === 'edit' && (
+                <TextEditor
+                  initialValue={begrunnelse}
+                  setValue={setBegrunnelse}
+                  height='11.75rem'
+                  errors={feildArrayRenderProps.form.errors}
+                  simple
+                  maxWidth='49.375rem'
+                  width='100%'
+                />
               )}
-            </div>
-            {mode === 'edit' && (
-              <TextEditor
-                initialValue={begrunnelse}
-                setValue={setBegrunnelse}
-                height='11.75rem'
-                errors={feildArrayRenderProps.form.errors}
-                simple
-                maxWidth='49.375rem'
-                width='100%'
-              />
-            )}
 
-            {mode === 'view' && (
-              <div className='p-8 border-border-subtle-hover border border-solid rounded-md'>
-                <Markdown source={begrunnelse} />
+              {mode === 'view' && (
+                <div className='p-8 border-border-subtle-hover border border-solid rounded-md'>
+                  <Markdown source={begrunnelse} />
+                </div>
+              )}
+              <div className='flex justify-end -mt-px'>
+                <ToggleGroup defaultValue='edit' onChange={setMode} size='small'>
+                  <ToggleGroup.Item value='edit'>Redigering</ToggleGroup.Item>
+                  <ToggleGroup.Item value='view'>Forhåndsvisning</ToggleGroup.Item>
+                </ToggleGroup>
               </div>
-            )}
-            <div className='flex justify-end -mt-px'>
-              <ToggleGroup defaultValue='edit' onChange={setMode} size='small'>
-                <ToggleGroup.Item value='edit'>Redigering</ToggleGroup.Item>
-                <ToggleGroup.Item value='view'>Forhåndsvisning</ToggleGroup.Item>
-              </ToggleGroup>
-            </div>
 
-            <div className='mt-1'>
-              <FormError
-                fieldName={`suksesskriterieBegrunnelser[${index}].begrunnelse`}
-                akselStyling
+              <div className='mt-1'>
+                <FormError
+                  fieldName={`suksesskriterieBegrunnelser[${index}].begrunnelse`}
+                  akselStyling
+                />
+              </div>
+            </div>
+          )}
+
+          {!disableEdit && !suksesskriterie.behovForBegrunnelse && suksessKriterieStatus && (
+            <div className='w-full mt-4'>
+              <Label>Suksesskriteriet har ikke behov for begrunnelse.</Label>
+            </div>
+          )}
+          {disableEdit && (
+            <div className='w-full mt-4'>
+              <LabelAboveContent
+                fullWidth
+                title={getLabelForSuksessKriterie()}
+                markdown={begrunnelse}
               />
             </div>
-          </div>
-        )}
-
-        {!disableEdit && !suksesskriterie.behovForBegrunnelse && suksessKriterieStatus && (
-          <div className='w-full mt-4'>
-            <Label>Suksesskriteriet har ikke behov for begrunnelse.</Label>
-          </div>
-        )}
-        {disableEdit && (
-          <div className='w-full mt-4'>
-            <LabelAboveContent
-              fullWidth
-              title={getLabelForSuksessKriterie()}
-              markdown={begrunnelse}
-            />
-          </div>
-        )}
-      </div>
+          )}
+        </div>
+      )}
       <FormError
         fieldName={`suksesskriterieBegrunnelser[${index}].suksesskriterieStatus`}
         akselStyling

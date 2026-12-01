@@ -18,7 +18,7 @@ export const BeskrivelseAvGjenbruk = () => (
       height='150px'
       markdown
       noPlaceholder
-      caption={<>Hvem skal gjenbruke? Ved hvilken type arbeid blir gjenbruk passende?</>}
+      caption='Hvem skal gjenbruke? Ved hvilken type arbeid blir gjenbruk passende?'
     />
   </>
 )

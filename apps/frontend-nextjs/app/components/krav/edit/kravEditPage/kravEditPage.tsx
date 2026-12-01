@@ -23,8 +23,10 @@ export const KravEditPage = () => {
   const kravLoading: boolean | undefined = kravData?.kravLoading
 
   const [krav, setKrav] = useState<TKravQL | undefined>()
-  const [alleKravVersjoner, setAlleKravVersjoner] = useState<IKravVersjon[]>([
-    { kravNummer: 0, kravVersjon: 0, kravStatus: 'Utkast' },
+  const [alleKravVersjoner, setAlleKravVersjoner] = useState<IKravVersjon[]>([])
+
+  const [alleKravVersjonerUtenUtkast, setAlleKravVersjonerUtenUtkast] = useState<IKravVersjon[]>([
+    { kravNummer: 0, kravVersjon: 0, kravStatus: 'Utkast', kravId: '' },
   ])
   const [isEditingUtgaattKrav, setIsEditingUtgaattKrav] = useState<boolean>(false)
   const [loading, setLoading] = useState<boolean>(true)
@@ -39,16 +41,18 @@ export const KravEditPage = () => {
                 kravVersjon: krav.kravVersjon,
                 kravNummer: krav.kravNummer,
                 kravStatus: krav.status,
+                kravId: krav.id,
+                kravNavn: krav.navn,
               }
             })
             .sort((a: IKravVersjon, b: IKravVersjon) => (a.kravVersjon > b.kravVersjon ? -1 : 1))
-
+          setAlleKravVersjoner(alleVersjoner)
           const filteredVersjoner = alleVersjoner.filter(
             (krav: IKravVersjon) => krav.kravStatus !== EKravStatus.UTKAST
           )
 
           if (filteredVersjoner.length) {
-            setAlleKravVersjoner(filteredVersjoner)
+            setAlleKravVersjonerUtenUtkast(filteredVersjoner)
           }
         }
       })
@@ -88,6 +92,7 @@ export const KravEditPage = () => {
               {(krav.status !== EKravStatus.UTGAATT || user.isAdmin()) && (
                 <KravEdit
                   krav={krav}
+                  alleKravVersjonerUtenUtkast={alleKravVersjonerUtenUtkast}
                   alleKravVersjoner={alleKravVersjoner}
                   isEditingUtgaattKrav={isEditingUtgaattKrav}
                 />

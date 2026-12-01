@@ -1,7 +1,8 @@
 import * as yup from 'yup'
 import { IRegelverk } from '@/constants/kodeverk/kodeverkConstants'
-import { EKravStatus, IKravVersjon, ISuksesskriterie } from '@/constants/krav/kravConstants'
+import { EKravStatus, IKravVersjon } from '@/constants/krav/kravConstants'
 import { IVarslingsadresse } from '@/constants/teamkatalogen/varslingsadresse/varslingsadresseConstants'
+import { suksesskriterierCheck } from '@/test/krav/schemaValidation/suksesskriterierValidation'
 
 const isKravActiveStatus = (status: EKravStatus): boolean => status === EKravStatus.AKTIV
 
@@ -22,25 +23,6 @@ const hensiktCheck = yup.string().test({
   test: function (hensikt) {
     const { parent } = this
     return activeStatusValueValidation(parent.status, checkIfHensiktHasValue(hensikt as string))
-  },
-})
-
-const checkIfAllSuksesskriterieHasName = (suksesskriterier: ISuksesskriterie[]): boolean => {
-  return (
-    suksesskriterier.length > 0 &&
-    suksesskriterier.every((suksesskriterium) => suksesskriterium.navn)
-  )
-}
-
-const suksesskriterierCheck = yup.array().test({
-  name: 'suksesskriterierCheck',
-  message: 'Alle sukesskriterie må ha en tittel',
-  test: function (suksesskriterier) {
-    const { parent } = this
-    return activeStatusValueValidation(
-      parent.status,
-      !!checkIfAllSuksesskriterieHasName(suksesskriterier as ISuksesskriterie[])
-    )
   },
 })
 
@@ -102,11 +84,14 @@ const versjonEndringCheck = yup.string().test({
 })
 
 interface IPropsKravSchema {
-  alleKravVersjoner: IKravVersjon[]
+  alleKravVersjonerUtenUtkast: IKravVersjon[]
   isEditingUtgaattKrav: boolean
 }
 
-export const kravEditValidation = ({ alleKravVersjoner, isEditingUtgaattKrav }: IPropsKravSchema) =>
+export const kravEditValidation = ({
+  alleKravVersjonerUtenUtkast,
+  isEditingUtgaattKrav,
+}: IPropsKravSchema) =>
   yup.object({
     navn: yup.string().required('Du må oppgi et navn til kravet'),
     hensikt: hensiktCheck,
@@ -136,7 +121,7 @@ export const kravEditValidation = ({ alleKravVersjoner, isEditingUtgaattKrav }: 
       test: function (status) {
         const { parent } = this
 
-        const nyesteAktivKravVersjon = alleKravVersjoner.filter(
+        const nyesteAktivKravVersjon = alleKravVersjonerUtenUtkast.filter(
           (krav: IKravVersjon) => krav.kravStatus === EKravStatus.AKTIV
         )
 

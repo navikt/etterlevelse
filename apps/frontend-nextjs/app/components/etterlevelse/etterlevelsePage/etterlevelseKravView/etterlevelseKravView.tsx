@@ -85,7 +85,7 @@ export const EtterlevelseKravView: FunctionComponent<TProps> = ({
   const [disableEdit, setDisableEdit] = useState<boolean>(false)
   const etterlevelseFormRef: React.Ref<FormikProps<IEtterlevelse> | undefined> = useRef(undefined)
   const [alleKravVersjoner, setAlleKravVersjoner] = useState<IKravVersjon[]>([
-    { kravNummer: 0, kravVersjon: 0, kravStatus: 'Utkast' },
+    { kravNummer: 0, kravVersjon: 0, kravStatus: 'Utkast', kravId: '' },
   ])
 
   const [isSavingChanges, setIsSavingChanges] = useState<boolean>(false)
@@ -167,6 +167,7 @@ export const EtterlevelseKravView: FunctionComponent<TProps> = ({
                   kravVersjon: krav.kravVersjon,
                   kravNummer: krav.kravNummer,
                   kravStatus: krav.status,
+                  kravId: krav.id,
                 }
               })
               .sort((a, b) => (a.kravVersjon > b.kravVersjon ? -1 : 1))

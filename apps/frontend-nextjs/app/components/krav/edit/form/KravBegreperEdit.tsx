@@ -40,6 +40,7 @@ export const EditBegreper = () => (
           <RenderTagList
             list={fieldArrayRenderProps.form.values.begreper.map((begrep: IBegrep) => begrep.navn)}
             onRemove={fieldArrayRenderProps.remove}
+            dataColor='accent'
           />
         </div>
       )}

@@ -54,7 +54,7 @@ export const VarslingsadresserEdit = (props: IVarslingsadresserEditProps) => {
           }
           return (
             <div>
-              <LabelWithDescription label='Velg varslingskanal (slack og/eller epost) for spørsmål eller tilbakemeldinger på kravet.' />
+              <LabelWithDescription label='Du må velge minst 1 varslingskanal (slack og/eller epost) slik at etterlevere kan ta kontakt ved spørsmål, eller sende tilbakemeldinger.' />
               <div>
                 <div className='mb-2.5 flex gap-5'>
                   <Button
