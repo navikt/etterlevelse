@@ -1862,7 +1862,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@tiptap/extension-link@npm:3.34.0, @tiptap/extension-link@npm:^3.34.0":
+"@tiptap/extension-link@npm:3.34.0":
   version: 3.34.0
   resolution: "@tiptap/extension-link@npm:3.34.0"
   dependencies:
@@ -1871,6 +1871,18 @@ __metadata:
     "@tiptap/core": 3.34.0
     "@tiptap/pm": 3.34.0
   checksum: 10c0/fb0ed72df6394f0ce3694e44891a3bd5448be86e759f1f01bdbe96a45616476390e832d32846a035abcdfa219eb3a00668baf96ecac0839a834156c578f2a1c2
+  languageName: node
+  linkType: hard
+
+"@tiptap/extension-link@npm:^3.35.1":
+  version: 3.35.1
+  resolution: "@tiptap/extension-link@npm:3.35.1"
+  dependencies:
+    linkifyjs: "npm:^4.3.3"
+  peerDependencies:
+    "@tiptap/core": 3.35.1
+    "@tiptap/pm": 3.35.1
+  checksum: 10c0/5c808fd87f3d60ac62adf1c87341010ca9deed09aff1cb8820b3b5069b102f85477ba266bdee44dc71ae1ce21a589d9db5ee2c9bc565822cff839772aeab2613
   languageName: node
   linkType: hard
 
@@ -3944,7 +3956,7 @@ __metadata:
     "@tailwindcss/postcss": "npm:^4.3.5"
     "@tiptap/core": "npm:^3.34.0"
     "@tiptap/extension-image": "npm:^3.35.0"
-    "@tiptap/extension-link": "npm:^3.34.0"
+    "@tiptap/extension-link": "npm:^3.35.1"
     "@tiptap/extension-list": "npm:^3.34.0"
     "@tiptap/extension-ordered-list": "npm:^3.34.0"
     "@tiptap/extension-underline": "npm:^3.34.0"
