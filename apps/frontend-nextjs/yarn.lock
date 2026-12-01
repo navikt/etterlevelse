@@ -1902,12 +1902,21 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@tiptap/extension-ordered-list@npm:3.34.0, @tiptap/extension-ordered-list@npm:^3.34.0":
+"@tiptap/extension-ordered-list@npm:3.34.0":
   version: 3.34.0
   resolution: "@tiptap/extension-ordered-list@npm:3.34.0"
   peerDependencies:
     "@tiptap/extension-list": 3.34.0
   checksum: 10c0/f09e35742d5a06677025f660577fc7908ff2b4052da31864624963549455b99763df47872512066c099c3d37caf3da330652ade82d80cafb9cce4e9bea365152
+  languageName: node
+  linkType: hard
+
+"@tiptap/extension-ordered-list@npm:^3.35.1":
+  version: 3.35.1
+  resolution: "@tiptap/extension-ordered-list@npm:3.35.1"
+  peerDependencies:
+    "@tiptap/extension-list": 3.35.1
+  checksum: 10c0/3e031b997bdf7aba429f58034f85b9048855994e7b50c604575601c720fdf968bb4ab671ec6e61ea29f86cd2515619381d5c3b9d16bc07080259f84e8627a8f3
   languageName: node
   linkType: hard
 
@@ -3946,7 +3955,7 @@ __metadata:
     "@tiptap/extension-image": "npm:^3.35.0"
     "@tiptap/extension-link": "npm:^3.34.0"
     "@tiptap/extension-list": "npm:^3.34.0"
-    "@tiptap/extension-ordered-list": "npm:^3.34.0"
+    "@tiptap/extension-ordered-list": "npm:^3.35.1"
     "@tiptap/extension-underline": "npm:^3.34.0"
     "@tiptap/pm": "npm:^3.34.0"
     "@tiptap/react": "npm:^3.34.0"
