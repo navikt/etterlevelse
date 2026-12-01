@@ -35,6 +35,7 @@ import {
   ESuksesskriteriumFlyt,
   ISuksesskriterie,
 } from '@/constants/krav/kravConstants'
+import { env } from '@/util/env/env'
 import { useDebouncedState } from '@/util/hooks/customHooks/customHooks'
 import KravSuksesskriterieFlytRadioField from './kravSuksesskriterieFlytRadioField'
 
@@ -457,63 +458,66 @@ const Kriterie = ({
         </Box>
 
         <Accordion className='mb-2.5'>
-          <AccordionItem className='mb-2'>
-            <AccordionHeader className='sticky z-9 bg-white' style={{ top: headerHeight }}>
-              <Heading level='4' size='small'>
-                Obligatorisk: velg om suksesskriteriet også skal ha status “ikke relevant”.
-              </Heading>
-            </AccordionHeader>
-            <Accordion.Content>
-              <Box
-                padding='space-16'
-                background='brand-blue-soft'
-                borderRadius='0 0 0 8'
-                className='flex flex-1 mt-1'
-              >
-                <CheckboxGroup
-                  legend='Velg om suksesskriteriet også skal ha status "Ikke relevant".'
-                  description='Alle suksesskriterier må ha statusene Ikke påbegynt, Under arbeid, Oppfylt og Ikke oppfylt.'
-                  value={suksesskriterieStatusOptions
-                    .map((option) => option.value)
-                    .filter((status) => !deaktiverteSuksesskriterieStatus.includes(status))}
-                  onChange={(aktiveStatuser: ESuksesskriterieStatus[]) => {
-                    setDeaktiverteSuksesskriterieStatus(
-                      suksesskriterieStatusOptions
-                        .filter(
-                          (option) => !option.obligatorisk && !aktiveStatuser.includes(option.value)
-                        )
-                        .map((option) => option.value)
-                    )
-                  }}
+          {env.isDev && (
+            <AccordionItem className='mb-2'>
+              <AccordionHeader className='sticky z-9 bg-white' style={{ top: headerHeight }}>
+                <Heading level='4' size='small'>
+                  Obligatorisk: velg om suksesskriteriet også skal ha status “ikke relevant”.
+                </Heading>
+              </AccordionHeader>
+              <Accordion.Content>
+                <Box
+                  padding='space-16'
+                  background='brand-blue-soft'
+                  borderRadius='0 0 0 8'
+                  className='flex flex-1 mt-1'
                 >
-                  <ReadMore
-                    header='Når du vurderer om et suksesskriterium burde ha status “Ikke relevant”.'
-                    className='mb-4 mt-3'
+                  <CheckboxGroup
+                    legend='Velg om suksesskriteriet også skal ha status "Ikke relevant".'
+                    description='Alle suksesskriterier må ha statusene Ikke påbegynt, Under arbeid, Oppfylt og Ikke oppfylt.'
+                    value={suksesskriterieStatusOptions
+                      .map((option) => option.value)
+                      .filter((status) => !deaktiverteSuksesskriterieStatus.includes(status))}
+                    onChange={(aktiveStatuser: ESuksesskriterieStatus[]) => {
+                      setDeaktiverteSuksesskriterieStatus(
+                        suksesskriterieStatusOptions
+                          .filter(
+                            (option) =>
+                              !option.obligatorisk && !aktiveStatuser.includes(option.value)
+                          )
+                          .map((option) => option.value)
+                      )
+                    }}
                   >
-                    I seksjonen Styr flyt kan du bestemme om du vil rute etterleveren forbi
-                    suksesskriterier eller krav som ikke vil være relevant basert på svar de har
-                    oppgitt, slik at de slipper unødig kravdokumentasjon. Dersom du tilrettelegger
-                    slikt, kan det hende at du ikke har behov for “Ikke relevant” på enkelte
-                    suksesskriterier.
-                  </ReadMore>
-
-                  {suksesskriterieStatusOptions.map((option) => (
-                    <Checkbox
-                      key={option.value}
-                      value={option.value}
-                      readOnly={option.obligatorisk}
-                      className='flex items-center'
+                    <ReadMore
+                      header='Når du vurderer om et suksesskriterium burde ha status “Ikke relevant”.'
+                      className='mb-4 mt-3'
                     >
-                      <BodyLong className='flex justify-center items-center'>
-                        {option.obligatorisk && <PadlockLockedFillIcon aria-hidden />}{' '}
-                        {option.label}
-                      </BodyLong>
-                    </Checkbox>
-                  ))}
-                </CheckboxGroup>
-              </Box>
-            </Accordion.Content>
-          </AccordionItem>
+                      I seksjonen Styr flyt kan du bestemme om du vil rute etterleveren forbi
+                      suksesskriterier eller krav som ikke vil være relevant basert på svar de har
+                      oppgitt, slik at de slipper unødig kravdokumentasjon. Dersom du tilrettelegger
+                      slikt, kan det hende at du ikke har behov for “Ikke relevant” på enkelte
+                      suksesskriterier.
+                    </ReadMore>
+
+                    {suksesskriterieStatusOptions.map((option) => (
+                      <Checkbox
+                        key={option.value}
+                        value={option.value}
+                        readOnly={option.obligatorisk}
+                        className='flex items-center'
+                      >
+                        <BodyLong className='flex justify-center items-center'>
+                          {option.obligatorisk && <PadlockLockedFillIcon aria-hidden />}{' '}
+                          {option.label}
+                        </BodyLong>
+                      </Checkbox>
+                    ))}
+                  </CheckboxGroup>
+                </Box>
+              </Accordion.Content>
+            </AccordionItem>
+          )}
           <AccordionItem className='mb-2'>
             <AccordionHeader className='sticky z-9 bg-white' style={{ top: headerHeight }}>
               <Heading level='4' size='small'>
@@ -544,88 +548,90 @@ const Kriterie = ({
               </Box>
             </Accordion.Content>
           </AccordionItem>
-          <AccordionItem open={flytAccordionOpen} onOpenChange={setFlytAccordionOpen}>
-            <AccordionHeader
-              ref={flytAccordionHeaderRef}
-              className='sticky z-9 bg-white'
-              style={{ top: headerHeight }}
-            >
-              <Heading level='4' size='small'>
-                Obligatorisk: styr flyt etter hvorvidt suksesskriteriet vurderes som oppfylt
-              </Heading>
-            </AccordionHeader>
-            <Accordion.Content>
-              <InlineMessage status='info' className='mb-3'>
-                Det anbefales at styring av flyt tas sist, etter at alle suksesskriterier er
-                opprettet og beskrevet.
-              </InlineMessage>
+          {env.isDev && (
+            <AccordionItem open={flytAccordionOpen} onOpenChange={setFlytAccordionOpen}>
+              <AccordionHeader
+                ref={flytAccordionHeaderRef}
+                className='sticky z-9 bg-white'
+                style={{ top: headerHeight }}
+              >
+                <Heading level='4' size='small'>
+                  Obligatorisk: styr flyt etter hvorvidt suksesskriteriet vurderes som oppfylt
+                </Heading>
+              </AccordionHeader>
+              <Accordion.Content>
+                <InlineMessage status='info' className='mb-3'>
+                  Det anbefales at styring av flyt tas sist, etter at alle suksesskriterier er
+                  opprettet og beskrevet.
+                </InlineMessage>
 
-              {flytVelgesPaNyttAlert && (
-                <LocalAlert status='warning' className='mb-3'>
-                  <LocalAlert.Header>
-                    <LocalAlert.Title>
-                      Fordi du har endret rekkefølgen til noen suksesskriterier, må du velge
-                      konsekvens for flyt på nytt.
-                    </LocalAlert.Title>
-                  </LocalAlert.Header>
-                </LocalAlert>
-              )}
+                {flytVelgesPaNyttAlert && (
+                  <LocalAlert status='warning' className='mb-3'>
+                    <LocalAlert.Header>
+                      <LocalAlert.Title>
+                        Fordi du har endret rekkefølgen til noen suksesskriterier, må du velge
+                        konsekvens for flyt på nytt.
+                      </LocalAlert.Title>
+                    </LocalAlert.Header>
+                  </LocalAlert>
+                )}
 
-              <KravSuksesskriterieFlytRadioField
-                index={index}
-                suksesskriterier={fieldArrayRenderProps.form.values.suksesskriterier}
-                fieldArrayRenderProps={fieldArrayRenderProps}
-                fieldName='oppfyltStatusFlyt'
-                hopperOverTilFieldName='hopperOverTilSuksesskriterieIndexForOppfyltFlyt'
-                hopperOverTilError={hopperOverTilOppfyltFeil}
-                scrollMarginTop={headerHeight + flytAccordionHeaderHeight}
-                error={oppfyltStatusFlytFeil}
-                suksesskriterieStatus='Oppfylt'
-                value={oppfyltStatusFlyt}
-                setValue={setOppflytStatusFlyt}
-                hopperOverTilIndex={hopperOverTilSuksesskriterieIndexForOppfyltFlyt}
-                setHopperOverTilIndex={setHopperOverTilSuksesskriterieIndexForOppfyltFlyt}
-                marginTop
-                marginBottom
-              />
+                <KravSuksesskriterieFlytRadioField
+                  index={index}
+                  suksesskriterier={fieldArrayRenderProps.form.values.suksesskriterier}
+                  fieldArrayRenderProps={fieldArrayRenderProps}
+                  fieldName='oppfyltStatusFlyt'
+                  hopperOverTilFieldName='hopperOverTilSuksesskriterieIndexForOppfyltFlyt'
+                  hopperOverTilError={hopperOverTilOppfyltFeil}
+                  scrollMarginTop={headerHeight + flytAccordionHeaderHeight}
+                  error={oppfyltStatusFlytFeil}
+                  suksesskriterieStatus='Oppfylt'
+                  value={oppfyltStatusFlyt}
+                  setValue={setOppflytStatusFlyt}
+                  hopperOverTilIndex={hopperOverTilSuksesskriterieIndexForOppfyltFlyt}
+                  setHopperOverTilIndex={setHopperOverTilSuksesskriterieIndexForOppfyltFlyt}
+                  marginTop
+                  marginBottom
+                />
 
-              <KravSuksesskriterieFlytRadioField
-                index={index}
-                suksesskriterier={fieldArrayRenderProps.form.values.suksesskriterier}
-                fieldArrayRenderProps={fieldArrayRenderProps}
-                fieldName='ikkeOppfyltStatusFlyt'
-                hopperOverTilFieldName='hopperOverTilSuksesskriterieIndexForIkkeOppfyltFlyt'
-                hopperOverTilError={hopperOverTilIkkeOppfyltFeil}
-                scrollMarginTop={headerHeight + flytAccordionHeaderHeight}
-                error={ikkeOppfyltStatusFlytFeil}
-                suksesskriterieStatus='Ikke oppfylt'
-                value={ikkeOppfyltStatusFlyt}
-                setValue={setIkkeOppflytStatusFlyt}
-                hopperOverTilIndex={hopperOverTilSuksesskriterieIndexForIkkeOppfyltFlyt}
-                setHopperOverTilIndex={setHopperOverTilSuksesskriterieIndexForIkkeOppfyltFlyt}
-                marginTop
-                marginBottom
-              />
+                <KravSuksesskriterieFlytRadioField
+                  index={index}
+                  suksesskriterier={fieldArrayRenderProps.form.values.suksesskriterier}
+                  fieldArrayRenderProps={fieldArrayRenderProps}
+                  fieldName='ikkeOppfyltStatusFlyt'
+                  hopperOverTilFieldName='hopperOverTilSuksesskriterieIndexForIkkeOppfyltFlyt'
+                  hopperOverTilError={hopperOverTilIkkeOppfyltFeil}
+                  scrollMarginTop={headerHeight + flytAccordionHeaderHeight}
+                  error={ikkeOppfyltStatusFlytFeil}
+                  suksesskriterieStatus='Ikke oppfylt'
+                  value={ikkeOppfyltStatusFlyt}
+                  setValue={setIkkeOppflytStatusFlyt}
+                  hopperOverTilIndex={hopperOverTilSuksesskriterieIndexForIkkeOppfyltFlyt}
+                  setHopperOverTilIndex={setHopperOverTilSuksesskriterieIndexForIkkeOppfyltFlyt}
+                  marginTop
+                  marginBottom
+                />
 
-              <KravSuksesskriterieFlytRadioField
-                index={index}
-                suksesskriterier={fieldArrayRenderProps.form.values.suksesskriterier}
-                fieldArrayRenderProps={fieldArrayRenderProps}
-                fieldName='ikkeRelevantStatusFlyt'
-                hopperOverTilFieldName='hopperOverTilSuksesskriterieIndexForIkkeRelevantFlyt'
-                hopperOverTilError={hopperOverTilIkkeRelevantFeil}
-                scrollMarginTop={headerHeight + flytAccordionHeaderHeight}
-                error={ikkeRelevantStatusFlytFeil}
-                suksesskriterieStatus='Ikke relevant'
-                value={ikkeRelevantStatusFlyt}
-                setValue={setIkkeRelevantStatusFlyt}
-                hopperOverTilIndex={hopperOverTilSuksesskriterieIndexForIkkeRelevantFlyt}
-                setHopperOverTilIndex={setHopperOverTilSuksesskriterieIndexForIkkeRelevantFlyt}
-                marginTop
-                marginBottom
-              />
-            </Accordion.Content>
-          </AccordionItem>
+                <KravSuksesskriterieFlytRadioField
+                  index={index}
+                  suksesskriterier={fieldArrayRenderProps.form.values.suksesskriterier}
+                  fieldArrayRenderProps={fieldArrayRenderProps}
+                  fieldName='ikkeRelevantStatusFlyt'
+                  hopperOverTilFieldName='hopperOverTilSuksesskriterieIndexForIkkeRelevantFlyt'
+                  hopperOverTilError={hopperOverTilIkkeRelevantFeil}
+                  scrollMarginTop={headerHeight + flytAccordionHeaderHeight}
+                  error={ikkeRelevantStatusFlytFeil}
+                  suksesskriterieStatus='Ikke relevant'
+                  value={ikkeRelevantStatusFlyt}
+                  setValue={setIkkeRelevantStatusFlyt}
+                  hopperOverTilIndex={hopperOverTilSuksesskriterieIndexForIkkeRelevantFlyt}
+                  setHopperOverTilIndex={setHopperOverTilSuksesskriterieIndexForIkkeRelevantFlyt}
+                  marginTop
+                  marginBottom
+                />
+              </Accordion.Content>
+            </AccordionItem>
+          )}
         </Accordion>
 
         {(fieldArrayRenderProps.form.initialValues.status !== EKravStatus.AKTIV || newVersion) && (
