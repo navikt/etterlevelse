@@ -457,7 +457,7 @@ const Kriterie = ({
         </Box>
 
         <Accordion className='mb-2.5'>
-          <AccordionItem>
+          <AccordionItem className='mb-2'>
             <AccordionHeader className='sticky z-9 bg-white' style={{ top: headerHeight }}>
               <Heading level='4' size='small'>
                 Obligatorisk: velg om suksesskriteriet også skal ha status “ikke relevant”.
@@ -517,7 +517,7 @@ const Kriterie = ({
               </Box>
             </Accordion.Content>
           </AccordionItem>
-          <AccordionItem>
+          <AccordionItem className='mb-2'>
             <AccordionHeader className='sticky z-9 bg-white' style={{ top: headerHeight }}>
               <Heading level='4' size='small'>
                 Obligatorisk: velg hvordan etterlever skal kunne besvare suksesskriteriet

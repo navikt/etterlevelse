@@ -200,9 +200,9 @@ export const KravFormFields: FunctionComponent<TProps> = ({
             <div id='varslingsadresserQl'>
               <VarslingsadresserEdit fieldName='varslingsadresserQl' />
             </div>
-          </Box>
 
-          <FormError fieldName='varslingsadresserQl' akselStyling />
+            <FormError fieldName='varslingsadresserQl' akselStyling />
+          </Box>
 
           <div className='w-full'>
             {!_.isEmpty(errors) && (

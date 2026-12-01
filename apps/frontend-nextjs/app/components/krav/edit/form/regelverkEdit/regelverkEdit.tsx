@@ -93,6 +93,9 @@ export const RegelverkEdit = () => {
                         }) as CSSObjectWithLabel,
                     }}
                   />
+
+                  {error && <Error message={error} />}
+                  {!error && <FormError fieldName='regelverk' akselStyling />}
                 </div>
                 <div className='w-full mb-3'>
                   <LabelWithDescription label='Legg inn paragraf, kapittel eller artikkel fra regelverk du har valgt.' />
@@ -137,8 +140,6 @@ export const RegelverkEdit = () => {
                   </Button>
                 </div>
 
-                {error && <Error message={error} />}
-                {!error && <FormError fieldName='regelverk' akselStyling />}
                 {!!lov && text && (
                   <div className='flex items-center mt-2.5'>
                     <Label className='mr-6'>Forhåndsvisning: </Label>

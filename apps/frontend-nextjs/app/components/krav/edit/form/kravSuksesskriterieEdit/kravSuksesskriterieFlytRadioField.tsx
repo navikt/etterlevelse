@@ -93,7 +93,7 @@ const KravSuksesskriterieFlytRadioField: FunctionComponent<TProps> = ({
                 )
               }
             >
-              <option value=''>Velg suksesskriterium</option>
+              <option value=''></option>
               {etterfolgendeSuksesskriterier.map(({ suksesskriterium, suksesskriteriumIndex }) => (
                 <option key={suksesskriterium.id} value={suksesskriteriumIndex}>
                   {`${suksesskriteriumIndex + 1} av ${suksesskriterier.length} ${suksesskriterium.navn ? `: ${suksesskriterium.navn}` : ''}`}
