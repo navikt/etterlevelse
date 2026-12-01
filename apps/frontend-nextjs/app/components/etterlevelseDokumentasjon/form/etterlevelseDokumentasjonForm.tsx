@@ -617,50 +617,48 @@ const EtterlevelseDokumentasjonForm: FunctionComponent<
               </FieldArray>
             </ReadMore>
 
-            {user.isAdmin() && (
-              <div id='ardoqSystemData' className='flex flex-col lg:flex-row gap-5 my-5'>
-                <FieldArray name='ardoqSystemData'>
-                  {(fieldArrayRenderProps: FieldArrayRenderProps) => (
-                    <div className='flex-1'>
-                      <LabelWithDescription label={EEtterlevelseDokumentFormConstants.SYSTEMER} />
-                      <div className='w-full'>
-                        <AsyncSelect
-                          aria-label={EEtterlevelseDokumentFormConstants.SOK_SYSTEMER}
-                          placeholder=''
-                          tabSelectsValue={false}
-                          components={{ DropdownIndicator }}
-                          noOptionsMessage={({ inputValue }) => {
-                            return noOptionMessage(inputValue)
-                          }}
-                          controlShouldRenderValue={false}
-                          loadingMessage={() => EEtterlevelseDokumentFormConstants.SOKER}
-                          isClearable={false}
-                          loadOptions={useArdoqSearch}
-                          onChange={(value: any) => {
-                            if (
-                              value &&
-                              fieldArrayRenderProps.form.values.ardoqSystemData.filter(
-                                (ardoqSystem: IArdoqSystem) => ardoqSystem.ardoqID === value.ardoqID
-                              ).length === 0
-                            ) {
-                              fieldArrayRenderProps.push(value)
-                            }
-                          }}
-                          styles={selectOverrides}
-                        />
-                        <RenderTagList
-                          list={fieldArrayRenderProps.form.values.ardoqSystemData.map(
-                            (ardoqSystem: IArdoqSystem) => ardoqSystem.navn
-                          )}
-                          onRemove={fieldArrayRenderProps.remove}
-                        />
-                      </div>
+            <div id='ardoqSystemData' className='flex flex-col lg:flex-row gap-5 my-5'>
+              <FieldArray name='ardoqSystemData'>
+                {(fieldArrayRenderProps: FieldArrayRenderProps) => (
+                  <div className='flex-1'>
+                    <LabelWithDescription label={EEtterlevelseDokumentFormConstants.SYSTEMER} />
+                    <div className='w-full'>
+                      <AsyncSelect
+                        aria-label={EEtterlevelseDokumentFormConstants.SOK_SYSTEMER}
+                        placeholder=''
+                        tabSelectsValue={false}
+                        components={{ DropdownIndicator }}
+                        noOptionsMessage={({ inputValue }) => {
+                          return noOptionMessage(inputValue)
+                        }}
+                        controlShouldRenderValue={false}
+                        loadingMessage={() => EEtterlevelseDokumentFormConstants.SOKER}
+                        isClearable={false}
+                        loadOptions={useArdoqSearch}
+                        onChange={(value: any) => {
+                          if (
+                            value &&
+                            fieldArrayRenderProps.form.values.ardoqSystemData.filter(
+                              (ardoqSystem: IArdoqSystem) => ardoqSystem.ardoqID === value.ardoqID
+                            ).length === 0
+                          ) {
+                            fieldArrayRenderProps.push(value)
+                          }
+                        }}
+                        styles={selectOverrides}
+                      />
+                      <RenderTagList
+                        list={fieldArrayRenderProps.form.values.ardoqSystemData.map(
+                          (ardoqSystem: IArdoqSystem) => ardoqSystem.navn
+                        )}
+                        onRemove={fieldArrayRenderProps.remove}
+                      />
                     </div>
-                  )}
-                </FieldArray>
-                <div className='flex-1' />
-              </div>
-            )}
+                  </div>
+                )}
+              </FieldArray>
+              <div className='flex-1' />
+            </div>
 
             <ROSEdit />
             <Heading level='2' size='small' spacing>

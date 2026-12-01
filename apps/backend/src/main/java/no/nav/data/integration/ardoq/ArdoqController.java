@@ -82,7 +82,7 @@ public class ArdoqController {
         List<ArdoqSystemRelationField> systems = ardoqExportService.getArdoqSystemEtterlevelseDocRelationData();
         log.info("Successfully created export data");
         log.info("Sending export data to ardoq");
-        ardoqExportService.ardoqExportSystemRelationDataToExcel(systems);
+        ardoqExportService.ardoqExportSystemRelationData(systems);
     }
 
 
@@ -94,7 +94,7 @@ public class ArdoqController {
         List<ArdoqExportEtterlevelseDokumentField> edocs= ardoqExportService.getEtterlevelseDocData();
         log.info("Successfully created export data");
         log.info("Sending export data to ardoq");
-        ardoqExportService.ardoqExportEtterlevelseDokumentDataToExcel(edocs);
+        ardoqExportService.ardoqExportEtterlevelseDokumentData(edocs);
     }
 
     @Operation(summary = "Sync ardoq data")

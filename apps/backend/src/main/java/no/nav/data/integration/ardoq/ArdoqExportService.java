@@ -12,12 +12,18 @@ import no.nav.data.etterlevelse.krav.KravService;
 import no.nav.data.etterlevelse.krav.domain.Krav;
 import no.nav.data.etterlevelse.krav.domain.KravStatus;
 import no.nav.data.etterlevelse.krav.domain.dto.KravFilter;
+import no.nav.data.etterlevelse.varsel.VarselService;
+import no.nav.data.etterlevelse.varsel.domain.AdresseType;
+import no.nav.data.etterlevelse.varsel.domain.Varsel;
+import no.nav.data.etterlevelse.varsel.domain.Varslingsadresse;
 import no.nav.data.integration.ardoq.domain.ArdoqExportEtterlevelseDokumentField;
 import no.nav.data.integration.ardoq.domain.ArdoqSystemRelationField;
 import no.nav.data.integration.ardoq.domain.ArdoqTeamRelation;
 import no.nav.data.integration.ardoq.dto.ArdoqPostPayload;
 import no.nav.data.integration.ardoq.dto.ArdoqSystemResponse;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.core.env.Environment;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
@@ -39,9 +45,13 @@ public class ArdoqExportService {
     private final EtterlevelseService etterlevelseService;
     private final ArdoqClient ardoqClient;
     private final SecurityProperties securityProperties;
+    private final VarselService varselService;
 
     @Value("${etterlev.frontend.url}")
     private String frontendUrl;
+
+    @Autowired
+    private Environment env;
 
 
     public List<ArdoqSystemRelationField> getArdoqSystemEtterlevelseDocRelationData() {
@@ -129,68 +139,74 @@ public class ArdoqExportService {
         return result;
     }
 
-    public void ardoqExportEtterlevelseDokumentDataToExcel(List<ArdoqExportEtterlevelseDokumentField> ardoqExportEtterlevelseDokumentFields) {
+    public void ardoqExportEtterlevelseDokumentData(List<ArdoqExportEtterlevelseDokumentField> ardoqExportEtterlevelseDokumentFields) {
         if (securityProperties.isDev()) {
             log.info("Ignoring request to export ardoq data in dev environment");
             return;
         } else {
             // config id for referanse mellom Etterlevelse og system
             //ikke sensitiv data
-            final String configIdEtterlevelse = "cd645f7f3589042edfc50ce0";
-            final String configIdTeam = "1a2fd08cbcb9ddd8b0b815cf";
 
-            List<ArdoqTeamRelation> ardoqTeamRelations = new ArrayList<>();
-            for (ArdoqExportEtterlevelseDokumentField ardoqExportEtterlevelseDokumentField : ardoqExportEtterlevelseDokumentFields) {
-                List<String> teams = ardoqExportEtterlevelseDokumentField.getTeams();
-                if (teams != null) {
-                    for (String teamId : teams) {
-                        ardoqTeamRelations.add(ArdoqTeamRelation.builder()
-                                .etterlevelseDokumentId(ardoqExportEtterlevelseDokumentField.getEtterlevelseDokumentId())
-                                .teamId(teamId)
-                                .build());
+            try {
+                final String configIdEtterlevelse = "cd645f7f3589042edfc50ce0";
+                final String configIdTeam = "1a2fd08cbcb9ddd8b0b815cf";
 
+                List<ArdoqTeamRelation> ardoqTeamRelations = new ArrayList<>();
+                for (ArdoqExportEtterlevelseDokumentField ardoqExportEtterlevelseDokumentField : ardoqExportEtterlevelseDokumentFields) {
+                    List<String> teams = ardoqExportEtterlevelseDokumentField.getTeams();
+                    if (teams != null) {
+                        for (String teamId : teams) {
+                            ardoqTeamRelations.add(ArdoqTeamRelation.builder()
+                                    .etterlevelseDokumentId(ardoqExportEtterlevelseDokumentField.getEtterlevelseDokumentId())
+                                    .teamId(teamId)
+                                    .build());
+
+                        }
                     }
                 }
+
+                ArdoqPostPayload<ArdoqExportEtterlevelseDokumentField> payload = ArdoqPostPayload.<ArdoqExportEtterlevelseDokumentField>builder()
+                        .config(
+                                ArdoqPostPayload.ArdoqConfig.builder()
+                                        .id(configIdEtterlevelse)
+                                        .name("API Import component Etterlevelsesdokument.xlsx")
+                                        .build()
+                        ).tables(
+                                List.of(
+                                        ArdoqPostPayload.ArdoqTable.<ArdoqExportEtterlevelseDokumentField>builder()
+                                                .id("1")
+                                                .rows(ardoqExportEtterlevelseDokumentFields)
+                                                .build()
+                                )
+                        ).build();
+
+                ardoqClient.postArdoqData(payload);
+
+                ArdoqPostPayload<ArdoqTeamRelation> teamPayload = ArdoqPostPayload.<ArdoqTeamRelation>builder()
+                        .config(
+                                ArdoqPostPayload.ArdoqConfig.builder()
+                                        .id(configIdTeam)
+                                        .name("API Import relasjon etterlevelse mot team.xlsx")
+                                        .build()
+                        ).tables(
+                                List.of(
+                                        ArdoqPostPayload.ArdoqTable.<ArdoqTeamRelation>builder()
+                                                .id("1")
+                                                .rows(ardoqTeamRelations)
+                                                .build()
+                                )
+                        ).build();
+
+                ardoqClient.postArdoqData(teamPayload);
+            } catch (Exception e) {
+                errorVarsling("Feil ved eksport av etterlevelse dokument data til ardoq", "Feil ved eksport av etterlevelse dokument data: " + e.getMessage());
+                log.error("Feil ved eksport av etterlevelse dokument data: " + e.getMessage(), e);
+                throw new RuntimeException(e);
             }
-
-            ArdoqPostPayload<ArdoqExportEtterlevelseDokumentField> payload = ArdoqPostPayload.<ArdoqExportEtterlevelseDokumentField>builder()
-                    .config(
-                            ArdoqPostPayload.ArdoqConfig.builder()
-                                    .id(configIdEtterlevelse)
-                                    .name("API Import component Etterlevelsesdokument.xlsx")
-                                    .build()
-                    ).tables(
-                            List.of(
-                                    ArdoqPostPayload.ArdoqTable.<ArdoqExportEtterlevelseDokumentField>builder()
-                                            .id("1")
-                                            .rows(ardoqExportEtterlevelseDokumentFields)
-                                            .build()
-                            )
-                    ).build();
-
-            ardoqClient.postArdoqData(payload);
-
-            ArdoqPostPayload<ArdoqTeamRelation> teamPayload = ArdoqPostPayload.<ArdoqTeamRelation>builder()
-                    .config(
-                            ArdoqPostPayload.ArdoqConfig.builder()
-                                    .id(configIdTeam)
-                                    .name("API Import relasjon etterlevelse mot team.xlsx")
-                                    .build()
-                    ).tables(
-                            List.of(
-                                    ArdoqPostPayload.ArdoqTable.<ArdoqTeamRelation>builder()
-                                            .id("1")
-                                            .rows(ardoqTeamRelations)
-                                            .build()
-                            )
-                    ).build();
-
-            ardoqClient.postArdoqData(teamPayload);
-
         }
     }
 
-    public void ardoqExportSystemRelationDataToExcel(List<ArdoqSystemRelationField> ardoqExportSystemRelationFields) {
+    public void ardoqExportSystemRelationData(List<ArdoqSystemRelationField> ardoqExportSystemRelationFields) {
 
         if (securityProperties.isDev()) {
             log.info("Ignoring request to export ardoq data in dev environment");
@@ -198,24 +214,46 @@ public class ArdoqExportService {
         } else {
         // config id for referanse mellom Etterlevelse og system
         //ikke sensitiv data
-        final String configId = "6d60048160a5309117c13f4f";
 
-        ArdoqPostPayload<ArdoqSystemRelationField> payload = ArdoqPostPayload.<ArdoqSystemRelationField>builder()
-                .config(
-                        ArdoqPostPayload.ArdoqConfig.builder()
-                                .id(configId)
-                                .name("API import referanse Etterlevelse mot system")
-                                .build()
-                    ).tables(
-                            List.of(
-                                    ArdoqPostPayload.ArdoqTable.<ArdoqSystemRelationField>builder()
-                                            .id("1")
-                                            .rows(ardoqExportSystemRelationFields)
-                                            .build()
-                            )
-                    ).build();
+            try {
+                final String configId = "6d60048160a5309117c13f4f";
 
-        ardoqClient.postArdoqData(payload);
+                ArdoqPostPayload<ArdoqSystemRelationField> payload = ArdoqPostPayload.<ArdoqSystemRelationField>builder()
+                        .config(
+                                ArdoqPostPayload.ArdoqConfig.builder()
+                                        .id(configId)
+                                        .name("API import referanse Etterlevelse mot system")
+                                        .build()
+                        ).tables(
+                                List.of(
+                                        ArdoqPostPayload.ArdoqTable.<ArdoqSystemRelationField>builder()
+                                                .id("1")
+                                                .rows(ardoqExportSystemRelationFields)
+                                                .build()
+                                )
+                        ).build();
+
+                ardoqClient.postArdoqData(payload);
+
+            } catch (Exception e) {
+                errorVarsling("Feil ved eksport av ardoq system relasjon data til ardoq", "Feil ved eksport av ardoq system relasjon data: " + e.getMessage());
+                log.error("Feil ved eksport av ardoq system relasjon data: " + e.getMessage(), e);
+                throw new RuntimeException(e);
+            }
 
     }}
+
+    private void errorVarsling (String title, String melding) {
+        String channelToRecieve = env.getProperty("client.prodmail.slack-channel-id");
+
+        var varselBuilder = Varsel.builder()
+                .title(title)
+                .paragraph(new Varsel.Paragraph(melding))
+                .build();
+
+        varselService.varsleWithNoEtterlevelseDokumentasjonId(List.of(Varslingsadresse.builder()
+                .type(AdresseType.SLACK)
+                .adresse(channelToRecieve)
+                .build()), varselBuilder);
+    }
 }
