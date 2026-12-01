@@ -26,8 +26,8 @@
         <graphql.version>24.1</graphql.version>
         <flexmark.version>0.64.8</flexmark.version>
         <microsoft-graph.version>6.74.0</microsoft-graph.version>
-        <microsoft-kiota.version>1.10.4</microsoft-kiota.version>
-        <msal4j.version>1.26.0</msal4j.version>
+        <microsoft-kiota.version>1.11.0</microsoft-kiota.version>
+        <msal4j.version>1.26.1</msal4j.version>
         <flyway-database-postgresql.version>10.16.0</flyway-database-postgresql.version>
         <azure-core.version>1.61.0</azure-core.version>
 
@@ -37,6 +37,7 @@
         <guava.version>33.8.0-jre</guava.version>
         <jna.version>5.19.1</jna.version>
         <jetbrains.annotation.version>26.1.0</jetbrains.annotation.version>
+        <okhttp.version>4.12.1</okhttp.version>
 
         <!-- Test -->
         <testcontainers.version>2.0.5</testcontainers.version>
@@ -422,6 +423,11 @@
                 <groupId>com.microsoft.kiota</groupId>
                 <artifactId>microsoft-kiota-http-okHttp</artifactId>
                 <version>${microsoft-kiota.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.squareup.okhttp3</groupId>
+                <artifactId>okhttp</artifactId>
+                <version>${okhttp.version}</version>
             </dependency>
 
             <!-- Align Azure SDK versions pulled by graph-core vs kiota-authentication-azure -->
