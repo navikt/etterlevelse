@@ -153,12 +153,6 @@ export const KravNyVersjonPage = () => {
                               kravet som gjør at teamene må revurdere sin besvarelse av kravet. Ved
                               alle mindre justeringer, endre i det aktive kravet, og da slipper
                               teamene å revurdere sin besvarelse.
-                              <br />
-                              <br />
-                              Vær dessuten obs på at alle endringer du lagrer i den aktive
-                              kravversjonen, vil overkjøre eventuelle endringer i denne kladden. Det
-                              kan være lurt å avvente før du gjør omfattende endringer i kladden
-                              dersom det er sannsynlig at den kan overskrives.
                             </LocalAlert.Content>
                           </LocalAlert>
                         </div>

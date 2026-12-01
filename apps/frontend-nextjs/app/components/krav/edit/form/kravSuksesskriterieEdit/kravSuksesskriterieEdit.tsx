@@ -425,7 +425,6 @@ const Kriterie = ({
               onChange={(event: ChangeEvent<HTMLInputElement>) =>
                 setNavn((event.target as HTMLInputElement).value)
               }
-              placeholder='Navn'
               error={navnFeil}
             />
           </div>
