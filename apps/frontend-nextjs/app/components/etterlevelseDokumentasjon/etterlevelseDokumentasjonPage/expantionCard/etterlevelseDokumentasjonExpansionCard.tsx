@@ -17,7 +17,6 @@ import { CodelistContext } from '@/provider/kodeverk/kodeverkProvider'
 import { UserContext } from '@/provider/user/userProvider'
 import { etterlevelsesDokumentasjonEditUrl } from '@/routes/etterlevelseDokumentasjon/etterlevelseDokumentasjonRoutes'
 import { p360Url } from '@/routes/p360/p360Routes'
-import { env } from '@/util/env/env'
 import { ettlevColors } from '@/util/theme/theme'
 
 type TProps = {
@@ -103,19 +102,17 @@ export const EtterlevelseDokumentasjonExpansionCard: FunctionComponent<TProps> =
               <DpBehandlingList dpBehandlingIds={dpBehandlingIds} dpBehandlinger={dpBehandlinger} />
             )}
 
-            {env.isDev && (
-              <div className='mb-2.5'>
-                {ardoqSystemData.length > 0 && (
-                  <ArdoqSystemerView ardoqSystemData={ardoqSystemData} link />
-                )}
-                {ardoqSystemData.length === 0 && (
-                  <div className='flex flex-wrap gap-2 items-center'>
-                    <Label size='medium'>Systemer:</Label>
-                    <BodyLong size='medium'>Ikke angitt</BodyLong>
-                  </div>
-                )}
-              </div>
-            )}
+            <div className='mb-2.5'>
+              {ardoqSystemData.length > 0 && (
+                <ArdoqSystemerView ardoqSystemData={ardoqSystemData} link />
+              )}
+              {ardoqSystemData.length === 0 && (
+                <div className='flex flex-wrap gap-2 items-center'>
+                  <Label size='medium'>Systemer:</Label>
+                  <BodyLong size='medium'>Ikke angitt</BodyLong>
+                </div>
+              )}
+            </div>
 
             <div className='flex items-start gap-2 mb-2.5'>
               <div>

@@ -122,36 +122,43 @@ export const KravFormFields: FunctionComponent<TProps> = ({
             borderRadius='0 0 0 8'
             className='mt-5 mb-10'
           >
-            <Heading level='2' size='medium' className='mb-3'>
-              Dokumentasjon
-            </Heading>
-            <KravEditDokumentasjon />
-
             <div className='mb-6'>
-              <Heading level='3' size='small'>
-                Relevante regelverk
+              <Heading level='2' size='medium' className='mb-3'>
+                Gruppering
               </Heading>
-              <ReadMore header='Slik legger du inn regelverk på riktig måte' className='mt-3 mb-6'>
-                Når du legger inn regelverket, peker dette på Lovdata. I første meny velger du det
-                relevante regelverket. Her må du velge det regelverket som du selv har ansvar for. I
-                det andre feltet angir du bestemmelse(r), paragraf, kapittel eller artikkel. Det er
-                ikke mulig å legge inn henvsining til bokstaver eller til undernummer.
-                <br />
-                <br />
-                <strong>Husk å sjekke at lenkene virker.</strong> Dersom det blir feil, ta kontakt
-                med Datajegerne.
-              </ReadMore>
-              <RegelverkEdit />
+
+              <div className='mb-6'>
+                <ReadMore
+                  header='Slik legger du inn regelverk på riktig måte'
+                  className='mt-6 mb-3'
+                >
+                  Når du legger inn regelverket, peker dette på Lovdata. I første meny velger du det
+                  relevante regelverket. Her må du velge det regelverket som du selv har ansvar for.
+                  I det andre feltet angir du bestemmelse(r), paragraf, kapittel eller artikkel. Det
+                  er ikke mulig å legge inn henvsining til bokstaver eller til undernummer.
+                  <br />
+                  <br />
+                  <strong>Husk å sjekke at lenkene virker.</strong> Dersom det blir feil, ta kontakt
+                  med Datajegerne.
+                </ReadMore>
+                <RegelverkEdit />
+              </div>
+
+              <KravEditMultiOptionField
+                marginBottom
+                name='relevansFor'
+                label='Velg kategori(er) kravet er relevant for'
+                listName={EListName.RELEVANS}
+              />
             </div>
 
-            {kravVersjon > 1 && mode === 'edit' && (
-              <div className='w-full' id='versjonEndringer'>
-                <TextAreaField
-                  label='Endringer siden siste versjon'
-                  name='versjonEndringer'
-                  height='15.625rem'
-                  markdown
-                />
+            <div className='mb-6'>
+              <KravEditRelasjoner />
+            </div>
+
+            {user.isAdmin() && (
+              <div className='w-full my-3'>
+                <KravEditTags />
               </div>
             )}
           </Box>
@@ -162,28 +169,23 @@ export const KravFormFields: FunctionComponent<TProps> = ({
             borderRadius='0 0 0 8'
             className='mt-5 mb-10'
           >
-            <div className='mb-6'>
-              <Heading level='2' size='medium' className='mb-3'>
-                Gruppering
-              </Heading>
-              <KravEditMultiOptionField
-                marginBottom
-                name='relevansFor'
-                label='Velg kategori(er) kravet er relevant for'
-                listName={EListName.RELEVANS}
-              />
-            </div>
+            <Heading level='2' size='medium' className='mb-3'>
+              Dokumentasjon
+            </Heading>
+            <KravEditDokumentasjon />
 
             <div className='mb-6'>
               <EditBegreper />
             </div>
-            <div className='mb-6'>
-              <KravEditRelasjoner />
-            </div>
 
-            {user.isAdmin() && (
-              <div className='w-full my-3'>
-                <KravEditTags />
+            {kravVersjon > 1 && mode === 'edit' && (
+              <div className='w-full' id='versjonEndringer'>
+                <TextAreaField
+                  label='Endringer siden siste versjon'
+                  name='versjonEndringer'
+                  height='15.625rem'
+                  markdown
+                />
               </div>
             )}
           </Box>
