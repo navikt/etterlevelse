@@ -90,6 +90,8 @@ export interface IKravVersjon {
   kravNummer: string | number
   kravVersjon: string | number
   kravStatus: string
+  kravId: string
+  kravNavn?: string
 }
 
 export type TKravIdParams = TOr<{ kravId?: string }, { kravNummer: string; kravVersjon: string }>

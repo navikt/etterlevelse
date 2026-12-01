@@ -1,8 +1,5 @@
-import { BodyLong } from '@navikt/ds-react'
+import { UNSAFE_Combobox } from '@navikt/ds-react'
 import { FieldArray, FieldArrayRenderProps } from 'formik'
-import Select, { CSSObjectWithLabel } from 'react-select'
-import LabelWithToolTip from '@/components/common/labelWithoTootip.tsx/LabelWithTooltip'
-import { ettlevColors } from '@/util/theme/theme'
 
 export const KravEditTags = () => {
   const options = [
@@ -18,34 +15,23 @@ export const KravEditTags = () => {
 
         return (
           <div>
-            <LabelWithToolTip label='Tagger' />
-            <BodyLong className='text-(--a-text-subtle)'>
-              Tilgjengelig for admin til å sette på tagger
-            </BodyLong>
-            <Select
-              aria-label='Tagger'
-              isMulti
+            <UNSAFE_Combobox
+              label='Tagger'
+              description='Tilgjengelig for admin til å sette på tagger'
               options={options}
-              value={selectedIds.map((value: any) =>
-                options.find((option: { value: string; label: string }) => option.value === value)
-              )}
-              onChange={(values) => {
-                if (values.length) {
-                  fieldArrayRenderProps.form.setFieldValue(
-                    'tagger',
-                    values.map((value) => value && value.value)
-                  )
+              isMultiSelect
+              selectedOptions={options.filter((option) => selectedIds.includes(option.value))}
+              onToggleSelected={(option: string, isSelected: boolean) => {
+                if (isSelected) {
+                  if (!selectedIds.includes(option)) {
+                    fieldArrayRenderProps.push(option)
+                  }
                 } else {
-                  fieldArrayRenderProps.form.setFieldValue('tagger', [])
+                  const index = selectedIds.indexOf(option)
+                  if (index !== -1) {
+                    fieldArrayRenderProps.remove(index)
+                  }
                 }
-              }}
-              styles={{
-                control: (baseStyles) =>
-                  ({
-                    ...baseStyles,
-                    minHeight: '3rem',
-                    borderColor: ettlevColors.textAreaBorder,
-                  }) as CSSObjectWithLabel,
               }}
             />
           </div>

@@ -5,7 +5,7 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>4.1.2</version>
+        <version>4.2.0</version>
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
     <groupId>no.nav.data</groupId>
@@ -18,14 +18,14 @@
         <java.version>25</java.version>
         <lombok.version>1.18.48</lombok.version>
 
-        <springdoc-openapi-starter-webmvc-ui.version>3.2.0</springdoc-openapi-starter-webmvc-ui.version>
+        <springdoc-openapi-starter-webmvc-ui.version>3.2.1</springdoc-openapi-starter-webmvc-ui.version>
         <logstash-logback-encoder.version>9.0</logstash-logback-encoder.version>
-        <shedlock.version>7.11.0</shedlock.version>
+        <shedlock.version>7.12.0</shedlock.version>
         <commons-collections4.version>4.6.0</commons-collections4.version>
         <graphql-spring-boot-starter.version>15.1.0</graphql-spring-boot-starter.version>
-        <graphql.version>24.0</graphql.version>
+        <graphql.version>24.1</graphql.version>
         <flexmark.version>0.64.8</flexmark.version>
-        <microsoft-graph.version>6.72.0</microsoft-graph.version>
+        <microsoft-graph.version>6.74.0</microsoft-graph.version>
         <microsoft-kiota.version>1.10.4</microsoft-kiota.version>
         <msal4j.version>1.26.0</msal4j.version>
         <flyway-database-postgresql.version>10.16.0</flyway-database-postgresql.version>
@@ -41,7 +41,7 @@
         <!-- Test -->
         <testcontainers.version>2.0.5</testcontainers.version>
         <wiremock.version>3.0.1</wiremock.version>
-        <docx4j.version>17.3.6</docx4j.version>
+        <docx4j.version>17.3.7</docx4j.version>
     </properties>
 
     <dependencies>

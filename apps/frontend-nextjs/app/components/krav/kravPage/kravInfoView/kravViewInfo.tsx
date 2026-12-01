@@ -8,22 +8,28 @@ import { ExternalLink } from '@/components/common/externalLink/externalLink'
 import { LabelAboveContent } from '@/components/common/labelAboveContent/labelAboveContent'
 import { LabelWrapper } from '@/components/common/labelWrapper/labelWrapper'
 import { Markdown } from '@/components/common/markdown/markdown'
+import StatusTag from '@/components/common/statusTag/StatusTag'
 import { LovViewList } from '@/components/lov/lov'
 import { VarslingsadresserView } from '@/components/varslingsadresse/varslingsAddresseView'
 import { EListName } from '@/constants/kodeverk/kodeverkConstants'
-import { IKrav, IKravVersjon, TKravViewInfoProps } from '@/constants/krav/kravConstants'
+import {
+  EKravStatus,
+  IKrav,
+  IKravVersjon,
+  TKravViewInfoProps,
+} from '@/constants/krav/kravConstants'
 import { UserContext } from '@/provider/user/userProvider'
 import { kravUrl } from '@/routes/krav/kravRoutes'
 import { termUrl } from '@/util/config/config'
 
 interface IProps extends TKravViewInfoProps {
-  alleKravVersjoner: IKravVersjon[]
+  alleKravVersjonerUtenUtkast: IKravVersjon[]
   noLastModifiedDate?: boolean
 }
 
 export const KravInfoView: FunctionComponent<IProps> = ({
   krav,
-  alleKravVersjoner,
+  alleKravVersjonerUtenUtkast,
   noLastModifiedDate,
 }) => {
   const user = useContext(UserContext)
@@ -73,18 +79,25 @@ export const KravInfoView: FunctionComponent<IProps> = ({
         </LabelAboveContent>
       </LabelWrapper>
 
-      {alleKravVersjoner.length !== 0 && krav.kravVersjon > 1 && (
+      {alleKravVersjonerUtenUtkast.length !== 0 && krav.kravVersjon > 1 && (
         <LabelWrapper>
           <LabelAboveContent title='Tidligere versjoner' header>
-            {alleKravVersjoner.map((kravRelasjon: IKravVersjon, index: number) => (
+            {alleKravVersjonerUtenUtkast.map((kravRelasjon: IKravVersjon, index: number) => (
               <div key={`${kravRelasjon.kravStatus}_${index}`}>
                 {kravRelasjon.kravVersjon &&
                   parseInt(kravRelasjon.kravVersjon.toString()) < krav.kravVersjon && (
-                    <BodyShort key={`kravVersjon_list_${index}`} className='break-words'>
+                    <div
+                      key={`kravVersjon_list_${index}`}
+                      className='wrap-break-word flex gap-2 items-center'
+                    >
                       <ExternalLink
                         href={`${kravUrl}/${kravRelasjon.kravNummer}/${kravRelasjon.kravVersjon}`}
                       >{`K${kravRelasjon.kravNummer}.${kravRelasjon.kravVersjon}`}</ExternalLink>
-                    </BodyShort>
+
+                      {kravRelasjon.kravStatus === EKravStatus.AKTIV && (
+                        <StatusTag status={kravRelasjon.kravStatus} />
+                      )}
+                    </div>
                   )}
               </div>
             ))}

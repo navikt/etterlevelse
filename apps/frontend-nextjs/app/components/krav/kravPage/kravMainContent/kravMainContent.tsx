@@ -45,9 +45,10 @@ export const KravMainContent: FunctionComponent<TProps> = ({
   kravTema,
   setKravTema,
 }) => {
-  const [alleKravVersjoner, setAlleKravVersjoner] = useState<IKravVersjon[]>([
-    { kravNummer: 0, kravVersjon: 0, kravStatus: 'Utkast' },
+  const [alleKravVersjonerUtenUtkast, setAlleKravVersjonerUtenUtkast] = useState<IKravVersjon[]>([
+    { kravNummer: 0, kravVersjon: 0, kravStatus: 'Utkast', kravId: '' },
   ])
+  const [alleKravVerjsoner, setAlleKravVersjoner] = useState<IKravVersjon[]>([])
   const [allKrav, setAllKrav] = useState<IKrav[]>([])
   const [allKravPriority, setAllKravPriority] = useState<IKravPriorityList[]>([])
   const codelist = useContext(CodelistContext)
@@ -63,16 +64,18 @@ export const KravMainContent: FunctionComponent<TProps> = ({
                 kravNummer: krav.kravNummer,
                 kravVersjon: krav.kravVersjon,
                 kravStatus: krav.status,
+                kravId: krav.id,
               }
             })
             .sort((a, b) => (a.kravVersjon > b.kravVersjon ? -1 : 1))
 
+          setAlleKravVersjoner(alleVersjoner)
           const filteredVersjoner: IKravVersjon[] = alleVersjoner.filter(
             (krav: IKravVersjon) => krav.kravStatus !== EKravStatus.UTKAST
           )
 
           if (filteredVersjoner.length) {
-            setAlleKravVersjoner(filteredVersjoner)
+            setAlleKravVersjonerUtenUtkast(filteredVersjoner)
           }
         }
       })
@@ -147,9 +150,9 @@ export const KravMainContent: FunctionComponent<TProps> = ({
   return (
     <ContentLayout>
       <MainPanelLayout>
-        {hasKravExpired(alleKravVersjoner, krav) && krav && (
+        {hasKravExpired(alleKravVersjonerUtenUtkast, krav) && krav && (
           <ExpiredAlert
-            alleKravVersjoner={alleKravVersjoner}
+            alleKravVersjoner={alleKravVersjonerUtenUtkast}
             statusName={krav.status}
             description={
               krav.status === EKravStatus.UTGAATT &&
@@ -171,7 +174,11 @@ export const KravMainContent: FunctionComponent<TProps> = ({
           <Markdown source={krav.hensikt} />
         </div>
 
-        <KravTabMeny krav={krav} kravLoading={kravLoading} alleKravVersjoner={alleKravVersjoner} />
+        <KravTabMeny
+          krav={krav}
+          kravLoading={kravLoading}
+          alleKravVersjonerUtenUtkast={alleKravVersjonerUtenUtkast}
+        />
 
         <KravNavigationButtons
           forrigeKravUrl={forrigeKravUrl}
@@ -185,7 +192,11 @@ export const KravMainContent: FunctionComponent<TProps> = ({
           }
         />
       </MainPanelLayout>
-      <KravRightSidePanel krav={krav} alleKravVersjoner={alleKravVersjoner} />
+      <KravRightSidePanel
+        krav={krav}
+        alleKravVersjonerUtenUtkast={alleKravVersjonerUtenUtkast}
+        alleKravVersjoner={alleKravVerjsoner}
+      />
     </ContentLayout>
   )
 }

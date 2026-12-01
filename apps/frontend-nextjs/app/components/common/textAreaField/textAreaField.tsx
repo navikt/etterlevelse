@@ -1,9 +1,10 @@
 'use client'
 
-import { BodyShort, Label, Textarea, ToggleGroup } from '@navikt/ds-react'
+import { Textarea, ToggleGroup } from '@navikt/ds-react'
 import { Field, FieldProps } from 'formik'
-import { CSSProperties, ChangeEvent, ReactNode, useEffect, useRef, useState } from 'react'
+import { CSSProperties, ChangeEvent, useEffect, useRef, useState } from 'react'
 import { FieldWrapper } from '../fieldWrapper/fieldWrapper'
+import { LabelWithDescription } from '../labelWithoTootip.tsx/LabelWithTooltip'
 import { Markdown } from '../markdown/markdown'
 import { FormError } from '../modalSchema/formError/formError'
 import TextEditor from '../textEditor/TextEditor'
@@ -22,7 +23,7 @@ interface IPropsTextAreaField {
   withUnderline?: boolean
   withTextColor?: boolean
   marginBottom?: boolean
-  caption?: ReactNode
+  caption?: string
 }
 
 export const TextAreaField = ({
@@ -64,10 +65,7 @@ export const TextAreaField = ({
             {markdown && (
               <div style={{ '--pvo-label-h': `${labelHeight}px` } as CSSProperties}>
                 <div ref={labelRef} className='pvo-sticky-label flex w-full justify-between mb-1'>
-                  <div>
-                    <Label>{label}</Label>
-                    <BodyShort className='text-(--a-text-subtle)'>{caption}</BodyShort>
-                  </div>
+                  <LabelWithDescription label={label} description={caption} />
                 </div>
                 {mode === 'edit' && (
                   <TextEditor

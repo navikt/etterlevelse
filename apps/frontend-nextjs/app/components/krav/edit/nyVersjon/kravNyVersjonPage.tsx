@@ -9,6 +9,7 @@ import { RefObject, useContext, useEffect, useRef, useState } from 'react'
 import { GetKravData } from '@/api/krav/edit/kravEditApi'
 import { createKrav, getKravByKravNummer, kravMapToFormVal } from '@/api/krav/kravApi'
 import { FormError } from '@/components/common/modalSchema/formError/formError'
+import StatusTag from '@/components/common/statusTag/StatusTag'
 import { TextAreaField } from '@/components/common/textAreaField/textAreaField'
 import { UnsavedChangesGuard } from '@/components/common/unsavedChangesGuard/unsavedChangesGuard'
 import { ContentLayout } from '@/components/others/layout/content/content'
@@ -122,7 +123,7 @@ export const KravNyVersjonPage = () => {
                 validateOnBlur={false}
                 innerRef={formRef}
               >
-                {({ values, errors, isSubmitting, submitForm }) => (
+                {({ values, errors, isSubmitting, initialValues, submitForm }) => (
                   <>
                     <Form>
                       <div>
@@ -130,24 +131,34 @@ export const KravNyVersjonPage = () => {
                           <Heading level='1' size='large' className='mb-2.5'>
                             Ny versjon
                           </Heading>
-                          <Heading
-                            level='2'
-                            size='medium'
-                            className='mb-2.5'
-                          >{`K${krav?.kravNummer}.${krav?.kravVersjon} ${krav?.navn}`}</Heading>
 
-                          <LocalAlert status='warning'>
+                          <div className='flex align-center gap-2'>
+                            <Heading
+                              level='2'
+                              size='medium'
+                              className='mb-2.5'
+                            >{`K${krav?.kravNummer}.${krav?.kravVersjon} ${krav?.navn}`}</Heading>
+
+                            <StatusTag status={initialValues.status} />
+                          </div>
+
+                          <LocalAlert status='warning' className='mt-3 mb-6'>
                             <LocalAlert.Header>
                               <LocalAlert.Title>
                                 Sikker på at du vil opprette en ny versjon?
                               </LocalAlert.Title>
                             </LocalAlert.Header>
                             <LocalAlert.Content>
-                              Ny versjon av kravet skal opprettes når det er{' '}
-                              <strong>vesentlige endringer</strong> i kravet som gjør at{' '}
-                              <strong>teamene må revurdere</strong> sin besvarelse av kravet. Ved
+                              Ny versjon av kravet skal opprettes når det er vesentlige endringer i
+                              kravet som gjør at teamene må revurdere sin besvarelse av kravet. Ved
                               alle mindre justeringer, endre i det aktive kravet, og da slipper
                               teamene å revurdere sin besvarelse.
+                              <br />
+                              <br />
+                              Vær dessuten obs på at alle endringer du lagrer i den aktive
+                              kravversjonen, vil overkjøre eventuelle endringer i denne kladden. Det
+                              kan være lurt å avvente før du gjør omfattende endringer i kladden
+                              dersom det er sannsynlig at den kan overskrives.
                             </LocalAlert.Content>
                           </LocalAlert>
                         </div>
@@ -210,7 +221,7 @@ export const KravNyVersjonPage = () => {
             <LocalAlert status='warning'>
               <LocalAlert.Header>
                 <LocalAlert.Title>
-                  Det finnes allerde en ny versjon av dette kravet i status utkast
+                  Det finnes allerede en ny versjon av dette kravet i status utkast
                 </LocalAlert.Title>
               </LocalAlert.Header>
               <LocalAlert.Content>

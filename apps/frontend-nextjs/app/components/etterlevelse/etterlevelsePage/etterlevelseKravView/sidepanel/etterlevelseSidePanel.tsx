@@ -189,7 +189,7 @@ const EtterlevelseSidePanel: FunctionComponent<TProps> = ({
           </Tabs.List>
           <Tabs.Panel value='mer'>
             <div className='mt-2 p-4'>
-              <KravInfoView krav={krav} alleKravVersjoner={alleKravVersjoner} />
+              <KravInfoView krav={krav} alleKravVersjonerUtenUtkast={alleKravVersjoner} />
             </div>
           </Tabs.Panel>
 

@@ -1,21 +1,16 @@
 import { FunctionComponent } from 'react'
 import { MultiInputField } from '@/components/common/inputs'
 
-type TProps = {
-  maxInputWidth: string
-}
-
-export const KravEditDokumentasjon: FunctionComponent<TProps> = ({ maxInputWidth }) => (
+export const KravEditDokumentasjon: FunctionComponent = () => (
   <>
     <MultiInputField
       marginBottom
-      maxInputWidth={maxInputWidth}
-      linkLabel='Navn på kilde'
+      linkLabel='Navn på dokument/kilde'
       name='dokumentasjon'
       link
-      label='Lenke'
-      tooltip='Lenke til dokumentasjon'
-      linkTooltip='Legg inn referanse til utdypende dokumentasjon (lenke). Eksempelvis til navet, eksterne nettsider eller WebSak.'
+      label='Lenken (url) til kilden'
+      linkDescription='For eksempel Navet, Public 360, åpne sider på Sharepoint, eller eksterne sider.'
+      buttonText='Legg til kilde'
     />
   </>
 )

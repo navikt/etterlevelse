@@ -41,7 +41,7 @@ export const KravEditRelasjoner = () => (
               (kravRelasjon: any, index: number) => (
                 <Chips.Removable
                   key={kravRelasjon.id}
-                  variant='neutral'
+                  data-color='accent'
                   onDelete={() => fieldArrayRenderProps.remove(index)}
                 >
                   {`K${kravRelasjon.kravNummer}.${kravRelasjon.kravVersjon}`}

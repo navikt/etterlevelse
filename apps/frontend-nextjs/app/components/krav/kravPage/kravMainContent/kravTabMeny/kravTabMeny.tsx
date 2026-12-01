@@ -13,21 +13,25 @@ type TSection = 'krav' | 'etterlevelser' | 'tilbakemeldinger'
 type TProps = {
   krav: TKravQL
   kravLoading: boolean
-  alleKravVersjoner: IKravVersjon[]
+  alleKravVersjonerUtenUtkast: IKravVersjon[]
 }
 
 export const KravTabMeny: FunctionComponent<TProps> = ({
   krav,
   kravLoading,
-  alleKravVersjoner,
+  alleKravVersjonerUtenUtkast: alleKravVersjoner,
 }) => (
-  <KravTabMenyContent krav={krav} kravLoading={kravLoading} alleKravVersjoner={alleKravVersjoner} />
+  <KravTabMenyContent
+    krav={krav}
+    kravLoading={kravLoading}
+    alleKravVersjonerUtenUtkast={alleKravVersjoner}
+  />
 )
 
 const KravTabMenyContent: FunctionComponent<TProps> = ({
   krav,
   kravLoading,
-  alleKravVersjoner,
+  alleKravVersjonerUtenUtkast: alleKravVersjoner,
 }) => {
   const tilbakemeldingId = useQueryParam('tilbakemeldingId')
   const etterlevelserLoading: boolean = kravLoading

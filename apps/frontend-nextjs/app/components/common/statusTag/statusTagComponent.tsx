@@ -22,7 +22,7 @@ const StatusTag = ({ status, variant, icon }: IStatusTagProps) => {
   if (variant) {
     return getStatusDisplay(variant)
   } else if (status === EKravStatus.UTKAST) {
-    return getStatusDisplay('neutral')
+    return getStatusDisplay('warning')
   } else if (status === EKravStatus.AKTIV) {
     return getStatusDisplay('success')
   } else if (status === EKravStatus.UTGAATT) {

@@ -883,7 +883,7 @@ const TemaDetailPage = ({ temaCode }: IProps) => {
           </div>
           <RenderTagList
             list={selectedTeams.map((team) => team.name || teamName(team.id)[0])}
-            variant='action'
+            dataColor='accent'
             onRemove={(index) => {
               setIsLoading(true)
               setIsTableLoading(true)
