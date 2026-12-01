@@ -93,11 +93,26 @@ const AddSuksessKriterieButton: FunctionComponent<TAddSuksessKriterieButtonProps
       variant='secondary'
       disabled={suksesskriterier.length >= 15}
       onClick={() =>
+        //TODO KRAV fjern isDev check når den er klar til å prod settes,
+        // verdi skal være UNDEFINED
         fieldArrayRenderProps.push({
           id: nextId(suksesskriterier),
           navn: '',
           beskrivelse: '',
           behovForBegrunnelse: 'true',
+          deaktiverteSuksesskriterieStatus: [],
+          oppfyltStatusFlyt: env.isDev
+            ? ESuksesskriteriumFlyt.UNDEFINED
+            : ESuksesskriteriumFlyt.INGEN_KONSEKVENS,
+          hopperOverTilSuksesskriterieIndexForOppfyltFlyt: undefined,
+          ikkeOppfyltStatusFlyt: env.isDev
+            ? ESuksesskriteriumFlyt.UNDEFINED
+            : ESuksesskriteriumFlyt.INGEN_KONSEKVENS,
+          hopperOverTilSuksesskriterieIndexForIkkeOppfyltFlyt: undefined,
+          ikkeRelevantStatusFlyt: env.isDev
+            ? ESuksesskriteriumFlyt.UNDEFINED
+            : ESuksesskriteriumFlyt.INGEN_KONSEKVENS,
+          hopperOverTilSuksesskriterieIndexForIkkeRelevantFlyt: undefined,
         })
       }
     >

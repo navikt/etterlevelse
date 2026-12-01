@@ -167,17 +167,25 @@ export const kravMapToFormVal = (krav: Partial<TKravQL>): TKravQL => ({
   relevansFor: krav.relevansFor || [],
   status: krav.status || EKravStatus.UTKAST,
   suksesskriterier: krav.suksesskriterier || [
+    //TODO KRAV fjern isDev check når den er klar til å prod settes,
+    // verdi skal være UNDEFINED
     {
       id: 0,
       navn: '',
       beskrivelse: '',
       behovForBegrunnelse: true,
       deaktiverteSuksesskriterieStatus: [],
-      oppfyltStatusFlyt: ESuksesskriteriumFlyt.UNDEFINED,
+      oppfyltStatusFlyt: env.isDev
+        ? ESuksesskriteriumFlyt.UNDEFINED
+        : ESuksesskriteriumFlyt.INGEN_KONSEKVENS,
       hopperOverTilSuksesskriterieIndexForOppfyltFlyt: undefined,
-      ikkeOppfyltStatusFlyt: ESuksesskriteriumFlyt.UNDEFINED,
+      ikkeOppfyltStatusFlyt: env.isDev
+        ? ESuksesskriteriumFlyt.UNDEFINED
+        : ESuksesskriteriumFlyt.INGEN_KONSEKVENS,
       hopperOverTilSuksesskriterieIndexForIkkeOppfyltFlyt: undefined,
-      ikkeRelevantStatusFlyt: ESuksesskriteriumFlyt.UNDEFINED,
+      ikkeRelevantStatusFlyt: env.isDev
+        ? ESuksesskriteriumFlyt.UNDEFINED
+        : ESuksesskriteriumFlyt.INGEN_KONSEKVENS,
       hopperOverTilSuksesskriterieIndexForIkkeRelevantFlyt: undefined,
     },
   ],
