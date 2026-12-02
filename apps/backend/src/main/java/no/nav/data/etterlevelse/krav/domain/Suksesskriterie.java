@@ -1,5 +1,7 @@
 package no.nav.data.etterlevelse.krav.domain;
 
+import com.fasterxml.jackson.annotation.JsonSetter;
+import com.fasterxml.jackson.annotation.Nulls;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -12,6 +14,7 @@ import no.nav.data.etterlevelse.krav.dto.SuksesskriterieResponse;
 import java.util.ArrayList;
 import java.util.List;
 
+import static no.nav.data.common.utils.StreamUtils.convert;
 import static no.nav.data.common.utils.StreamUtils.copyOf;
 
 @Data
@@ -37,6 +40,7 @@ public class Suksesskriterie {
     private Integer hopperOverTilSuksesskriterieIndexForIkkeRelevantFlyt;
 
     @Builder.Default
+    @JsonSetter(nulls = Nulls.AS_EMPTY)
     private List<EgenDefinertSporsmal> egenDefinertSporsmaler = new ArrayList<>();
 
     public static Suksesskriterie fromRequest(SuksesskriterieRequest request) {
@@ -52,7 +56,7 @@ public class Suksesskriterie {
                 .hopperOverTilSuksesskriterieIndexForIkkeOppfyltFlyt(request.getHopperOverTilSuksesskriterieIndexForIkkeOppfyltFlyt())
                 .ikkeRelevantStatusFlyt(request.getIkkeRelevantStatusFlyt())
                 .hopperOverTilSuksesskriterieIndexForIkkeRelevantFlyt(request.getHopperOverTilSuksesskriterieIndexForIkkeRelevantFlyt())
-                .egenDefinertSporsmaler(request.getEgenDefinertSporsmaler().stream().map(EgenDefinertSporsmal::fromRequest).toList())
+                .egenDefinertSporsmaler(convert(request.getEgenDefinertSporsmaler(), EgenDefinertSporsmal::fromRequest))
                 .build();
     }
 
@@ -69,7 +73,7 @@ public class Suksesskriterie {
                 .hopperOverTilSuksesskriterieIndexForIkkeOppfyltFlyt(hopperOverTilSuksesskriterieIndexForIkkeOppfyltFlyt)
                 .ikkeRelevantStatusFlyt(ikkeRelevantStatusFlyt)
                 .hopperOverTilSuksesskriterieIndexForIkkeRelevantFlyt(hopperOverTilSuksesskriterieIndexForIkkeRelevantFlyt)
-                .egenDefinertSporsmaler(egenDefinertSporsmaler.stream().map(EgenDefinertSporsmal::toResponse).toList())
+                .egenDefinertSporsmaler(convert(egenDefinertSporsmaler, EgenDefinertSporsmal::toResponse))
                 .build();
     }
 
