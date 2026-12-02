@@ -106,7 +106,6 @@ export const RegelverkEdit = () => {
                     onChange={(event: ChangeEvent<HTMLInputElement>) =>
                       setText((event.target as HTMLInputElement).value)
                     }
-                    placeholder='Beskrivelse, paragraf, artikkel eller kapittel i regelverk'
                   />
                 </div>
 

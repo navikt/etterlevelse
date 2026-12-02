@@ -74,7 +74,7 @@ export const KravFormFields: FunctionComponent<TProps> = ({
         <Heading size='medium' level='2' className='mb-3'>
           Om kravet
         </Heading>
-        <InputField marginBottom label='Navn på krav' name='navn' />
+        <InputField marginBottom label='Navn på krav' name='navn' disablePlaceHolder />
         {isEditingUtgaattKrav && (
           <div className='mb-10'>
             <TextAreaField

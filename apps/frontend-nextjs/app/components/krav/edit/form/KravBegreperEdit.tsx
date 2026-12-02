@@ -21,7 +21,7 @@ export const EditBegreper = () => (
           />
           <AsyncSelect
             aria-label='Søk etter begrep'
-            placeholder='Søk etter begrep'
+            placeholder=''
             tabSelectsValue={false}
             components={{ DropdownIndicator }}
             noOptionsMessage={({ inputValue }) => noOptionMessage(inputValue)}
