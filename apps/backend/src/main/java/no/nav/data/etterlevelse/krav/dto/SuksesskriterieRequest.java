@@ -9,6 +9,7 @@ import no.nav.data.common.validator.Validated;
 import no.nav.data.common.validator.Validator;
 import no.nav.data.etterlevelse.etterlevelse.domain.SuksesskriterieStatus;
 import no.nav.data.etterlevelse.krav.domain.SuksesskriteriumFlyt;
+import no.nav.data.etterlevelse.krav.dto.egenDefinertSporsmal.EgenDefinertSporsmalRequest;
 
 import java.util.List;
 
@@ -33,6 +34,7 @@ public class SuksesskriterieRequest implements Validated {
     private Integer hopperOverTilSuksesskriterieIndexForIkkeOppfyltFlyt;
     private SuksesskriteriumFlyt ikkeRelevantStatusFlyt;
     private Integer hopperOverTilSuksesskriterieIndexForIkkeRelevantFlyt;
+    private List<EgenDefinertSporsmalRequest> egenDefinertSporsmaler;
 
     @Override
     public void format() {

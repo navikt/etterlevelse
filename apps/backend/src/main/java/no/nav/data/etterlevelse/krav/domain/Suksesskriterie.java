@@ -5,9 +5,11 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import no.nav.data.etterlevelse.etterlevelse.domain.SuksesskriterieStatus;
+import no.nav.data.etterlevelse.krav.domain.egenDefinertSporsmal.EgenDefinertSporsmal;
 import no.nav.data.etterlevelse.krav.dto.SuksesskriterieRequest;
 import no.nav.data.etterlevelse.krav.dto.SuksesskriterieResponse;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import static no.nav.data.common.utils.StreamUtils.copyOf;
@@ -34,6 +36,9 @@ public class Suksesskriterie {
     private SuksesskriteriumFlyt ikkeRelevantStatusFlyt = SuksesskriteriumFlyt.UNDEFINED;
     private Integer hopperOverTilSuksesskriterieIndexForIkkeRelevantFlyt;
 
+    @Builder.Default
+    private List<EgenDefinertSporsmal> egenDefinertSporsmaler = new ArrayList<>();
+
     public static Suksesskriterie fromRequest(SuksesskriterieRequest request) {
         return Suksesskriterie.builder()
                 .id(request.getId())
@@ -47,6 +52,7 @@ public class Suksesskriterie {
                 .hopperOverTilSuksesskriterieIndexForIkkeOppfyltFlyt(request.getHopperOverTilSuksesskriterieIndexForIkkeOppfyltFlyt())
                 .ikkeRelevantStatusFlyt(request.getIkkeRelevantStatusFlyt())
                 .hopperOverTilSuksesskriterieIndexForIkkeRelevantFlyt(request.getHopperOverTilSuksesskriterieIndexForIkkeRelevantFlyt())
+                .egenDefinertSporsmaler(request.getEgenDefinertSporsmaler().stream().map(EgenDefinertSporsmal::fromRequest).toList())
                 .build();
     }
 
@@ -63,6 +69,7 @@ public class Suksesskriterie {
                 .hopperOverTilSuksesskriterieIndexForIkkeOppfyltFlyt(hopperOverTilSuksesskriterieIndexForIkkeOppfyltFlyt)
                 .ikkeRelevantStatusFlyt(ikkeRelevantStatusFlyt)
                 .hopperOverTilSuksesskriterieIndexForIkkeRelevantFlyt(hopperOverTilSuksesskriterieIndexForIkkeRelevantFlyt)
+                .egenDefinertSporsmaler(egenDefinertSporsmaler.stream().map(EgenDefinertSporsmal::toResponse).toList())
                 .build();
     }
 

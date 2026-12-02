@@ -146,6 +146,39 @@ type Suksesskriterie {
     hopperOverTilSuksesskriterieIndexForIkkeOppfyltFlyt: Int
     ikkeRelevantStatusFlyt: SuksesskriteriumFlyt!
     hopperOverTilSuksesskriterieIndexForIkkeRelevantFlyt: Int
+    egenDefinertSporsmaler: [EgenDefinertSporsmal!]!
+}
+
+type EgenDefinertSporsmal {
+    id: NonNegativeInt!
+    sporsmalType: SporsmalType!
+    sporsmal: String
+    konsekvensVedJa: KonsekvensType
+    kreverBegrunnelseVedJa: Boolean
+    konsekvensVedNei: KonsekvensType
+    kreverBegrunnelseVedNei: Boolean
+    svaralternativer: [EgenDefinertSvar!]
+}
+
+type EgenDefinertSvar {
+    id: NonNegativeInt!
+    egenDefinertSvar: String
+    konsekvensAvSvar: KonsekvensType
+    kreverBegrunnelse: Boolean
+}
+
+enum SporsmalType {
+    UNDEFINED,
+    JA_NEI,
+    FLER_VALG_MED_ET_SVAR,
+    FLER_VALG_MED_FLERE_SVAR
+}
+
+enum KonsekvensType {
+    INGEN_KONSEKVENS,
+    OPPFYLT,
+    IKKE_RELEVANT,
+    IKKE_OPPFYLT
 }
 
 type Regelverk {

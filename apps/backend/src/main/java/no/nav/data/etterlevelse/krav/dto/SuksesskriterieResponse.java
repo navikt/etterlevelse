@@ -7,6 +7,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import no.nav.data.etterlevelse.etterlevelse.domain.SuksesskriterieStatus;
 import no.nav.data.etterlevelse.krav.domain.SuksesskriteriumFlyt;
+import no.nav.data.etterlevelse.krav.dto.egenDefinertSporsmal.EgenDefinertSporsmalResponse;
 
 import java.util.List;
 
@@ -29,5 +30,6 @@ public class SuksesskriterieResponse {
     private Integer hopperOverTilSuksesskriterieIndexForIkkeOppfyltFlyt;
     private SuksesskriteriumFlyt ikkeRelevantStatusFlyt;
     private Integer hopperOverTilSuksesskriterieIndexForIkkeRelevantFlyt;
+    private List<EgenDefinertSporsmalResponse> egenDefinertSporsmaler;
 
 }
