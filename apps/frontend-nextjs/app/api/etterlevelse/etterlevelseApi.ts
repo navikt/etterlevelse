@@ -91,7 +91,12 @@ export const mapEtterlevelseToFormValue = (
   etterlevelse: Partial<IEtterlevelse>,
   krav?: IKrav
 ): IEtterlevelse => {
-  const suksesskriterieBegrunnelser = etterlevelse.suksesskriterieBegrunnelser || []
+  const suksesskriterieBegrunnelser = (etterlevelse.suksesskriterieBegrunnelser || []).map(
+    (begrunnelse) => ({
+      ...begrunnelse,
+      hoppetOverPgaKontrollertFlylt: begrunnelse.hoppetOverPgaKontrollertFlylt ?? false,
+    })
+  )
 
   if (krav) {
     krav.suksesskriterier.forEach((suksesskriterium: ISuksesskriterie) => {
