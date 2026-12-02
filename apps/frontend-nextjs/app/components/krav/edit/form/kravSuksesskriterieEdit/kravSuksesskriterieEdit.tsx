@@ -511,7 +511,7 @@ const Kriterie = ({
                       I seksjonen Styr flyt kan du bestemme om du vil rute etterleveren forbi
                       suksesskriterier eller krav som ikke vil være relevant basert på svar de har
                       oppgitt, slik at de slipper unødig kravdokumentasjon. Dersom du tilrettelegger
-                      slikt, kan det hende at du ikke har behov for “Ikke relevant” på enkelte
+                      slik, kan det hende at du ikke har behov for “Ikke relevant” på enkelte
                       suksesskriterier.
                     </ReadMore>
 
