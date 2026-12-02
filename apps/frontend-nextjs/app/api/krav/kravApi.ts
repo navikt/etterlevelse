@@ -187,6 +187,7 @@ export const kravMapToFormVal = (krav: Partial<TKravQL>): TKravQL => ({
         ? ESuksesskriteriumFlyt.UNDEFINED
         : ESuksesskriteriumFlyt.INGEN_KONSEKVENS,
       hopperOverTilSuksesskriterieIndexForIkkeRelevantFlyt: undefined,
+      egenDefinertSporsmaler: [],
     },
   ],
   nyKravVersjon: krav.nyKravVersjon || false,

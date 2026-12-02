@@ -29,7 +29,7 @@ public class EgenDefinertSporsmal {
     private KonsekvensType konsekvensVedNei = KonsekvensType.INGEN_KONSEKVENS;
     private Boolean kreverBegrunnelseVedNei;
 
-    private List<EgenDefinertSvar> svaralternativer;
+    private List<EgenDefinertSvar> svarAlternativer;
 
     public static EgenDefinertSporsmal fromRequest(EgenDefinertSporsmalRequest request) {
         return EgenDefinertSporsmal.builder()
@@ -40,7 +40,7 @@ public class EgenDefinertSporsmal {
                 .kreverBegrunnelseVedJa(request.getKreverBegrunnelseVedJa())
                 .konsekvensVedNei(request.getKonsekvensVedNei() != null ? request.getKonsekvensVedNei() : KonsekvensType.INGEN_KONSEKVENS)
                 .kreverBegrunnelseVedNei(request.getKreverBegrunnelseVedNei())
-                .svaralternativer(request.getSvaralternativer())
+                .svarAlternativer(request.getSvarAlternativer())
                 .build();
     }
 
@@ -53,7 +53,7 @@ public class EgenDefinertSporsmal {
                 .kreverBegrunnelseVedJa(kreverBegrunnelseVedJa)
                 .konsekvensVedNei(konsekvensVedNei)
                 .kreverBegrunnelseVedNei(kreverBegrunnelseVedNei)
-                .svaralternativer(svaralternativer)
+                .svarAlternativer(svarAlternativer)
                 .build();
     }
 }

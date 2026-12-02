@@ -66,6 +66,7 @@ export interface ISuksesskriterie {
   hopperOverTilSuksesskriterieIndexForIkkeOppfyltFlyt?: number
   ikkeRelevantStatusFlyt: ESuksesskriteriumFlyt
   hopperOverTilSuksesskriterieIndexForIkkeRelevantFlyt?: number
+  egenDefinertSporsmaler: IEgenDefinertSporsmal[]
 }
 
 export enum ESuksesskriteriumFlyt {
@@ -73,6 +74,38 @@ export enum ESuksesskriteriumFlyt {
   INGEN_KONSEKVENS = 'INGEN_KONSEKVENS',
   GA_OVER_NOEN_SUKSESSKRITERIER = 'GA_OVER_NOEN_SUKSESSKRITERIER',
   GA_OVER_RESTERENDE_SUKSESSKRITERIER = 'GA_OVER_RESTERENDE_SUKSESSKRITERIER',
+}
+
+export interface IEgenDefinertSporsmal {
+  id: number
+  sporsmalType: ESporsmalType
+  sporsmal: string
+  konsekvensVedJa?: EKonsekvensType
+  kreverBegrunnelseVedJa: boolean
+  konsekvensVedNei?: EKonsekvensType
+  kreverBegrunnelseVedNei: boolean
+  svarAlternativer?: IEgenDefinertSvar[]
+}
+
+export interface IEgenDefinertSvar {
+  id: number
+  egenDefinertSvar: string
+  konsekvensAvSvar: EKonsekvensType
+  kreverBegrunnelse: boolean
+}
+
+export enum ESporsmalType {
+  UNDEFINED = 'UNDEFINED',
+  JA_NEI = 'JA_NEI',
+  FLER_VALG_MED_ET_SVAR = 'FLER_VALG_MED_ET_SVAR',
+  FLER_VALG_MED_FLERE_SVAR = 'FLER_VALG_MED_FLERE_SVAR',
+}
+
+export enum EKonsekvensType {
+  INGEN_KONSEKVENS = 'INGEN_KONSEKVENS',
+  OPPFYLT = 'OPPFYLT',
+  IKKE_RELEVANT = 'IKKE_RELEVANT',
+  IKKE_OPPFYLT = 'IKKE_OPPFYLT',
 }
 
 export type TKravQL = TReplace<

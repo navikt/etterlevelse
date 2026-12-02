@@ -34,7 +34,7 @@ public class EgenDefinertSporsmalRequest implements Validated {
     private KonsekvensType konsekvensVedNei;
     private Boolean kreverBegrunnelseVedNei;
 
-    private List<EgenDefinertSvar> svaralternativer;
+    private List<EgenDefinertSvar> svarAlternativer;
 
     @Override
     public void format() {
@@ -50,8 +50,8 @@ public class EgenDefinertSporsmalRequest implements Validated {
         if (sporsmalType == null || sporsmalType == SporsmalType.UNDEFINED) {
             validator.addError(Fields.sporsmalType, "NULL_SPORSMAL_TYPE", "SporsmalType cannot be null or UNDEFINED");
         } else if (sporsmalType == SporsmalType.FLER_VALG_MED_ET_SVAR || sporsmalType == SporsmalType.FLER_VALG_MED_FLERE_SVAR) {
-            if (svaralternativer == null || svaralternativer.isEmpty()) {
-                validator.addError(Fields.svaralternativer, "NULL_SVARALTERNATIVER", "Svaralternativer cannot be null or empty for FLER_VALG sporsmal");
+            if (svarAlternativer == null || svarAlternativer.isEmpty()) {
+                validator.addError(Fields.svarAlternativer, "NULL_SVARALTERNATIVER", "Svaralternativer cannot be null or empty for FLER_VALG sporsmal");
             }
         }
     }

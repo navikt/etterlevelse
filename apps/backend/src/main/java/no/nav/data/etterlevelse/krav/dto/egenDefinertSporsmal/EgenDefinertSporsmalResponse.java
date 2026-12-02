@@ -28,5 +28,5 @@ public class EgenDefinertSporsmalResponse {
     private KonsekvensType konsekvensVedNei;
     private Boolean kreverBegrunnelseVedNei;
 
-    private List<EgenDefinertSvar> svaralternativer;
+    private List<EgenDefinertSvar> svarAlternativer;
 }
