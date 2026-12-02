@@ -163,16 +163,11 @@ const KriterieList = ({ fieldArrayRenderProps, newVersion, newKrav }: IPropsKrit
           suksesskriterium={suksesskriterium}
           index={index}
           arrayLength={suksesskriterier.length}
-          update={(felter) => {
-            const entries = Object.entries(felter)
-            entries.forEach(([felt, verdi], i) =>
-              fieldArrayRenderProps.form.setFieldValue(
-                `suksesskriterier[${index}].${felt}`,
-                verdi,
-                i === entries.length - 1
-              )
+          update={(felter) =>
+            Object.entries(felter).forEach(([felt, verdi]) =>
+              fieldArrayRenderProps.form.setFieldValue(`suksesskriterier[${index}].${felt}`, verdi)
             )
-          }}
+          }
           remove={() => {
             fieldArrayRenderProps.remove(index)
           }}
