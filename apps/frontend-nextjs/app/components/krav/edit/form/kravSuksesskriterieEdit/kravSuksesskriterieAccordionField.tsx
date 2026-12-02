@@ -1,8 +1,9 @@
-import { PadlockLockedFillIcon } from '@navikt/aksel-icons'
+import { PadlockLockedFillIcon, PlusCircleIcon } from '@navikt/aksel-icons'
 import {
   Accordion,
   BodyLong,
   Box,
+  Button,
   Checkbox,
   CheckboxGroup,
   Heading,
@@ -23,6 +24,7 @@ import { ESuksesskriteriumFlyt, ISuksesskriterie } from '@/constants/krav/kravCo
 import { env } from '@/util/env/env'
 import { feilmelding } from '@/util/krav/suksesskriterie/suksesskriterieUtil'
 import KravSuksesskriterieFlytRadioField from './kravSuksesskriterieFlytRadioField'
+import ReadMoreForEgenDefinertSporsmal from './readMoreForEgenDefinertSporsmal'
 
 const suksesskriterieStatusOptions = statusOptions.map((option) => ({
   ...option,
@@ -199,7 +201,7 @@ const KravSuksesskriterieAccordionField = ({
               padding='space-16'
               background='brand-blue-soft'
               borderRadius='0 0 0 8'
-              className='flex flex-1 mt-1'
+              className='mt-1'
             >
               <CheckboxGroup
                 legend='Velg om suksesskriteriet også skal ha status "Ikke relevant".'
@@ -245,6 +247,35 @@ const KravSuksesskriterieAccordionField = ({
           </Accordion.Content>
         </AccordionItem>
       )}
+
+      {env.isDev && (
+        <AccordionItem className='mb-2'>
+          <AccordionHeader className='sticky z-9 bg-white' style={{ top: headerHeight }}>
+            <Heading level='4' size='small'>
+              Valgfritt: legge inn egendefinert spørsmål
+            </Heading>
+          </AccordionHeader>
+          <Accordion.Content>
+            <Box
+              padding='space-16'
+              background='brand-blue-soft'
+              borderRadius='0 0 0 8'
+              className='mt-1'
+            >
+              <ReadMoreForEgenDefinertSporsmal />
+
+              <Button
+                as='button'
+                variant='secondary'
+                icon={<PlusCircleIcon aria-hidden />}
+                className='mt-6'
+              >
+                Legg til et spørsmål
+              </Button>
+            </Box>
+          </Accordion.Content>
+        </AccordionItem>
+      )}
       <AccordionItem className='mb-2'>
         <AccordionHeader className='sticky z-9 bg-white' style={{ top: headerHeight }}>
           <Heading level='4' size='small'>
@@ -256,7 +287,7 @@ const KravSuksesskriterieAccordionField = ({
             padding='space-16'
             background='brand-blue-soft'
             borderRadius='0 0 0 8'
-            className='flex flex-1 mt-1'
+            className='mt-1'
           >
             <RadioGroup
               legend='Velg type besvarelse:'
