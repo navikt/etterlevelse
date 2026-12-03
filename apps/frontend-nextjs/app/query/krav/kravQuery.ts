@@ -126,6 +126,21 @@ export const getKravWithEtterlevelseQuery = gql`
         hopperOverTilSuksesskriterieIndexForIkkeOppfyltFlyt
         ikkeRelevantStatusFlyt
         hopperOverTilSuksesskriterieIndexForIkkeRelevantFlyt
+        egenDefinertSporsmaler {
+          id
+          sporsmalType
+          sporsmal
+          konsekvensVedJa
+          kreverBegrunnelseVedJa
+          konsekvensVedNei
+          kreverBegrunnelseVedNei
+          svarAlternativer {
+            id
+            egenDefinertSvar
+            konsekvensAvSvar
+            kreverBegrunnelse
+          }
+        }
       }
 
       kravIdRelasjoner

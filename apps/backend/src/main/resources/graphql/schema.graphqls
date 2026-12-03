@@ -157,7 +157,7 @@ type EgenDefinertSporsmal {
     kreverBegrunnelseVedJa: Boolean
     konsekvensVedNei: KonsekvensType
     kreverBegrunnelseVedNei: Boolean
-    svaralternativer: [EgenDefinertSvar!]
+    svarAlternativer: [EgenDefinertSvar!]
 }
 
 type EgenDefinertSvar {

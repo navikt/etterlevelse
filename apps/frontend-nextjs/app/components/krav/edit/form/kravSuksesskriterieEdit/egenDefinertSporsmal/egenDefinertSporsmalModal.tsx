@@ -107,9 +107,12 @@ const EgenDefinertSporsmalModal: FunctionComponent<TProps> = ({
     ],
   }
 
-  const submit = async (submitedValue: IEgenDefinertSporsmal) => {
-    fieldArrayRenderProps.push()
-    update()
+  const submit = (submitedValue: IEgenDefinertSporsmal) => {
+    const eksisterendeSporsmaler: IEgenDefinertSporsmal[] =
+      fieldArrayRenderProps.form.values.suksesskriterier[index].egenDefinertSporsmaler || []
+
+    update({ egenDefinertSporsmaler: [...eksisterendeSporsmaler, submitedValue] })
+    setIsOpen(false)
   }
 
   useEffect(() => {
