@@ -1,5 +1,6 @@
 'use client'
 
+import { ArrowDownIcon, ArrowUpIcon, PlusCircleIcon, TrashIcon } from '@navikt/aksel-icons'
 import {
   Box,
   Button,
@@ -10,15 +11,25 @@ import {
   RadioGroup,
   TextField,
 } from '@navikt/ds-react'
-import { Field, FieldArrayRenderProps, FieldProps, Form, Formik } from 'formik'
+import {
+  Field,
+  FieldArray,
+  FieldArrayRenderProps,
+  FieldProps,
+  Form,
+  Formik,
+  FormikErrors,
+} from 'formik'
 import _ from 'lodash'
 import { FunctionComponent, RefObject, useEffect, useRef, useState } from 'react'
 import * as yup from 'yup'
 import {
   ESporsmalType,
   IEgenDefinertSporsmal,
+  IEgenDefinertSvar,
   ISuksesskriterie,
 } from '@/constants/krav/kravConstants'
+import { isFlerValg } from '@/util/krav/suksesskriterie/egenDefinertUtil'
 import { KonsekvensSelect, KreverBegrunnelseCheckbox } from './egenDefinertSporsmalCommon'
 
 type TProps = {
@@ -63,6 +74,25 @@ const egenDefinertSporsmalSchema = yup.object({
   }),
 })
 
+const flattenErrors = (
+  errors: FormikErrors<IEgenDefinertSporsmal>
+): { key: string; error: string }[] =>
+  Object.entries(errors as Record<string, unknown>).flatMap(([key, error]) => {
+    if (typeof error === 'string') return error ? [{ key, error }] : []
+    if (!Array.isArray(error)) return []
+
+    return error.flatMap((item: unknown, index: number) => {
+      if (!item || typeof item !== 'object') return []
+
+      return Object.entries(item)
+        .filter((entry): entry is [string, string] => typeof entry[1] === 'string' && !!entry[1])
+        .map(([felt, feilmelding]) => ({
+          key: `${key}[${index}].${felt}`,
+          error: `Svaralternativ ${index + 1}: ${feilmelding}`,
+        }))
+    })
+  })
+
 const EgenDefinertSporsmalModal: FunctionComponent<TProps> = ({
   isOpen,
   setIsOpen,
@@ -81,7 +111,20 @@ const EgenDefinertSporsmalModal: FunctionComponent<TProps> = ({
     kreverBegrunnelseVedJa: false,
     konsekvensVedNei: undefined,
     kreverBegrunnelseVedNei: false,
-    svarAlternativer: [],
+    svarAlternativer: [
+      {
+        id: 0,
+        egenDefinertSvar: '',
+        konsekvensAvSvar: undefined,
+        kreverBegrunnelse: false,
+      },
+      {
+        id: 1,
+        egenDefinertSvar: '',
+        konsekvensAvSvar: undefined,
+        kreverBegrunnelse: false,
+      },
+    ],
   }
 
   const submit = async (submitedValue: IEgenDefinertSporsmal) => {
@@ -160,11 +203,14 @@ const EgenDefinertSporsmalModal: FunctionComponent<TProps> = ({
                     </Field>
                   </Box>
 
+                  {values.sporsmalType !== ESporsmalType.UNDEFINED && (
+                    <Heading level='2' size='small' className='mb-7 mt-6'>
+                      Legg inn svar
+                    </Heading>
+                  )}
+
                   {values.sporsmalType === ESporsmalType.JA_NEI && (
-                    <div className='mt-6'>
-                      <Heading level='2' size='small' className='mb-7'>
-                        Legg inn svar
-                      </Heading>
+                    <div>
                       <Box
                         padding='space-16'
                         background='brand-blue-soft'
@@ -193,19 +239,21 @@ const EgenDefinertSporsmalModal: FunctionComponent<TProps> = ({
                     </div>
                   )}
 
+                  {isFlerValg(values.sporsmalType) && (
+                    <EgenDefinertSvarList suksesskriterium={suksesskriterium} />
+                  )}
+
                   {!_.isEmpty(errors) && (
                     <ErrorSummary
                       ref={errorSummaryRef}
                       heading='For å lagre dette spørsmålet, må du rette opp følgende:'
                       className='mt-7.5'
                     >
-                      {Object.entries(errors)
-                        .filter(([, error]) => error)
-                        .map(([key, error]) => (
-                          <ErrorSummary.Item href={`#${key}`} key={key}>
-                            {error as string}
-                          </ErrorSummary.Item>
-                        ))}
+                      {flattenErrors(errors).map(({ key, error }) => (
+                        <ErrorSummary.Item href={`#${key}`} key={key}>
+                          {error}
+                        </ErrorSummary.Item>
+                      ))}
                     </ErrorSummary>
                   )}
                 </Dialog.Body>
@@ -233,5 +281,112 @@ const EgenDefinertSporsmalModal: FunctionComponent<TProps> = ({
     </Dialog>
   )
 }
+
+const nextIdEgenDefinertSvar = (egenDefinertSvar: IEgenDefinertSvar[]): number => {
+  const max = _.max(egenDefinertSvar.map((svar) => svar.id)) || 0
+  return max + 1
+}
+
+type TEgenDefinertSvarViewProps = {
+  suksesskriterium: ISuksesskriterie
+}
+
+const EgenDefinertSvarList: FunctionComponent<TEgenDefinertSvarViewProps> = ({
+  suksesskriterium,
+}) => (
+  <FieldArray name='svarAlternativer'>
+    {({ form, push, remove, move }: FieldArrayRenderProps) => {
+      const svarAlternativer: IEgenDefinertSvar[] = form.values.svarAlternativer || []
+      const svarAlternativAntall = form.values.svarAlternativer.length || 0
+
+      return (
+        <div id='svarAlternativer'>
+          {svarAlternativer.map((svarAlternativ, svarIndex) => {
+            const name = `svarAlternativer[${svarIndex}]`
+
+            return (
+              <Box
+                key={svarAlternativ.id}
+                padding='space-16'
+                background='brand-blue-soft'
+                borderRadius='0 0 0 8'
+                className='mb-8 relative'
+              >
+                <div className='flex items-center absolute right-4 top-5 gap-2'>
+                  {svarAlternativAntall - 1 > svarIndex && (
+                    <Button
+                      type='button'
+                      variant='secondary'
+                      icon={<ArrowDownIcon title={`Flytt svar ${svarIndex + 1} ned`} />}
+                      onClick={() => move(svarIndex, svarIndex + 1)}
+                    />
+                  )}
+
+                  {svarIndex > 0 && (
+                    <Button
+                      type='button'
+                      variant='secondary'
+                      icon={<ArrowUpIcon title={`Flytt svar ${svarIndex + 1} opp`} />}
+                      onClick={() => move(svarIndex, svarIndex - 1)}
+                    />
+                  )}
+
+                  <Button
+                    type='button'
+                    variant='tertiary'
+                    size='small'
+                    icon={<TrashIcon aria-hidden />}
+                    onClick={() => remove(svarIndex)}
+                    className='ml-4'
+                  >
+                    Slett svar
+                  </Button>
+                </div>
+
+                <Field name={`${name}.egenDefinertSvar`}>
+                  {({ field, meta }: FieldProps<string>) => (
+                    <TextField
+                      {...field}
+                      id={field.name}
+                      label='Legg inn et svar som etterlever kan velge'
+                      autoComplete='off'
+                      className='mb-5 mt-8'
+                      error={meta.error}
+                    />
+                  )}
+                </Field>
+
+                <KonsekvensSelect
+                  name={`${name}.konsekvensAvSvar`}
+                  label='Dersom etterleveren markerer dette valget, hvilken konsekvens vil det ha for oppfyllelse av suksesskriteriet?'
+                  suksesskriterium={suksesskriterium}
+                  marginBottom
+                />
+
+                <KreverBegrunnelseCheckbox name={`${name}.kreverBegrunnelse`} />
+              </Box>
+            )
+          })}
+
+          <Button
+            type='button'
+            variant='secondary'
+            icon={<PlusCircleIcon aria-hidden />}
+            onClick={() =>
+              push({
+                id: nextIdEgenDefinertSvar(svarAlternativer),
+                egenDefinertSvar: '',
+                konsekvensAvSvar: undefined,
+                kreverBegrunnelse: false,
+              })
+            }
+          >
+            Legg til svaralternativ
+          </Button>
+        </div>
+      )
+    }}
+  </FieldArray>
+)
 
 export default EgenDefinertSporsmalModal

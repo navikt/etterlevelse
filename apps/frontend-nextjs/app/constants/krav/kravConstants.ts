@@ -90,7 +90,7 @@ export interface IEgenDefinertSporsmal {
 export interface IEgenDefinertSvar {
   id: number
   egenDefinertSvar: string
-  konsekvensAvSvar: EKonsekvensType
+  konsekvensAvSvar?: EKonsekvensType
   kreverBegrunnelse: boolean
 }
 
