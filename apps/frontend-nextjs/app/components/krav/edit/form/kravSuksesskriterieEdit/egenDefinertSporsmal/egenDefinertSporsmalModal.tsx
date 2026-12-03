@@ -331,16 +331,18 @@ const EgenDefinertSvarList: FunctionComponent<TEgenDefinertSvarViewProps> = ({
                     />
                   )}
 
-                  <Button
-                    type='button'
-                    variant='tertiary'
-                    size='small'
-                    icon={<TrashIcon aria-hidden />}
-                    onClick={() => remove(svarIndex)}
-                    className='ml-4'
-                  >
-                    Slett svar
-                  </Button>
+                  {svarAlternativAntall > 2 && (
+                    <Button
+                      type='button'
+                      variant='tertiary'
+                      size='small'
+                      icon={<TrashIcon aria-hidden />}
+                      onClick={() => remove(svarIndex)}
+                      className='ml-4'
+                    >
+                      Slett svar
+                    </Button>
+                  )}
                 </div>
 
                 <Field name={`${name}.egenDefinertSvar`}>
@@ -381,7 +383,7 @@ const EgenDefinertSvarList: FunctionComponent<TEgenDefinertSvarViewProps> = ({
               })
             }
           >
-            Legg til svaralternativ
+            Legg til flere alternative valg
           </Button>
         </div>
       )
