@@ -15,11 +15,11 @@ import _ from 'lodash'
 import { FunctionComponent, RefObject, useEffect, useRef, useState } from 'react'
 import * as yup from 'yup'
 import {
-  EKonsekvensType,
   ESporsmalType,
   IEgenDefinertSporsmal,
   ISuksesskriterie,
 } from '@/constants/krav/kravConstants'
+import { KonsekvensSelect, KreverBegrunnelseCheckbox } from './egenDefinertSporsmalCommon'
 
 type TProps = {
   isOpen: boolean
@@ -45,6 +45,22 @@ const egenDefinertSporsmalSchema = yup.object({
       'Du må velge hvilken type spørsmål etterlever skal besvare'
     ),
   sporsmal: yup.string().trim().required('Du må fylle ut spørsmålet som etterlever skal besvare'),
+  konsekvensVedJa: yup.string().when('sporsmalType', {
+    is: ESporsmalType.JA_NEI,
+    then: (schema) =>
+      schema.required(
+        'Du må velge hvilken konsekvens svaret vil ha for oppfyllelse av suksesskriteriet'
+      ),
+    otherwise: (schema) => schema.notRequired(),
+  }),
+  konsekvensVedNei: yup.string().when('sporsmalType', {
+    is: ESporsmalType.JA_NEI,
+    then: (schema) =>
+      schema.required(
+        'Du må velge hvilken konsekvens svaret vil ha for oppfyllelse av suksesskriteriet'
+      ),
+    otherwise: (schema) => schema.notRequired(),
+  }),
 })
 
 const EgenDefinertSporsmalModal: FunctionComponent<TProps> = ({
@@ -61,9 +77,9 @@ const EgenDefinertSporsmalModal: FunctionComponent<TProps> = ({
     id: nextId(suksesskriterium.egenDefinertSporsmaler || []),
     sporsmalType: ESporsmalType.UNDEFINED,
     sporsmal: '',
-    konsekvensVedJa: EKonsekvensType.INGEN_KONSEKVENS,
+    konsekvensVedJa: undefined,
     kreverBegrunnelseVedJa: false,
-    konsekvensVedNei: EKonsekvensType.INGEN_KONSEKVENS,
+    konsekvensVedNei: undefined,
     kreverBegrunnelseVedNei: false,
     svarAlternativer: [],
   }
@@ -93,7 +109,7 @@ const EgenDefinertSporsmalModal: FunctionComponent<TProps> = ({
           onSubmit={submit}
           innerRef={formRef}
         >
-          {({ errors, submitForm }) => {
+          {({ errors, submitForm, values }) => {
             return (
               <Form className='flex min-h-0 flex-col'>
                 <Dialog.Header>
@@ -143,6 +159,39 @@ const EgenDefinertSporsmalModal: FunctionComponent<TProps> = ({
                       )}
                     </Field>
                   </Box>
+
+                  {values.sporsmalType === ESporsmalType.JA_NEI && (
+                    <div className='mt-6'>
+                      <Heading level='2' size='small' className='mb-7'>
+                        Legg inn svar
+                      </Heading>
+                      <Box
+                        padding='space-16'
+                        background='brand-blue-soft'
+                        borderRadius='0 0 0 8'
+                        className='mb-5'
+                      >
+                        <KonsekvensSelect
+                          name='konsekvensVedJa'
+                          label='Hvilken konsekvens vil Ja ha for oppfyllelse av sukseskriteriet?'
+                          suksesskriterium={suksesskriterium}
+                          marginBottom
+                        />
+
+                        <KreverBegrunnelseCheckbox name='kreverBegrunnelseVedJa' />
+                      </Box>
+                      <Box padding='space-16' background='brand-blue-soft' borderRadius='0 0 0 8'>
+                        <KonsekvensSelect
+                          name='konsekvensVedNei'
+                          label='Hvilken konsekvens vil Nei ha for oppfyllelse av sukseskriteriet?'
+                          suksesskriterium={suksesskriterium}
+                          marginBottom
+                        />
+
+                        <KreverBegrunnelseCheckbox name='kreverBegrunnelseVedNei' />
+                      </Box>
+                    </div>
+                  )}
 
                   {!_.isEmpty(errors) && (
                     <ErrorSummary
