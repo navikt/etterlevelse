@@ -303,6 +303,7 @@ const Kriterie = ({
             <TextField
               label={`Navngi suksesskriterium ${nummer}`}
               value={navn}
+              autoComplete='off'
               onChange={(event: ChangeEvent<HTMLInputElement>) =>
                 setNavn((event.target as HTMLInputElement).value)
               }

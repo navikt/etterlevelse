@@ -71,6 +71,7 @@ export const InputField = (props: IPropsInputField) => {
             <TextField
               label={label}
               description={description}
+              autoComplete='off'
               {...fieldProps.field}
               placeholder={!disablePlaceHolder ? label : undefined}
               error={fieldProps.form.errors[name] ? <FormError fieldName={name} /> : undefined}
@@ -256,6 +257,7 @@ export const MultiInputField = (props: IPropsMultiInputField) => {
                   <TextField
                     className={`${error !== '' ? 'border-2 rounded-md border-[#c30000]' : undefined}`}
                     label={label}
+                    autoComplete='off'
                     hideLabel
                     onKeyDown={onKey}
                     value={linkName}
@@ -270,6 +272,7 @@ export const MultiInputField = (props: IPropsMultiInputField) => {
                   type='url'
                   label={label}
                   hideLabel
+                  autoComplete='off'
                   onKeyDown={onKey}
                   value={val}
                   ref={inputRef}
