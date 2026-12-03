@@ -1,9 +1,8 @@
-import { PadlockLockedFillIcon, PlusCircleIcon } from '@navikt/aksel-icons'
+import { PadlockLockedFillIcon } from '@navikt/aksel-icons'
 import {
   Accordion,
   BodyLong,
   Box,
-  Button,
   Checkbox,
   CheckboxGroup,
   Heading,
@@ -23,8 +22,8 @@ import {
 import { ESuksesskriteriumFlyt, ISuksesskriterie } from '@/constants/krav/kravConstants'
 import { env } from '@/util/env/env'
 import { feilmelding } from '@/util/krav/suksesskriterie/suksesskriterieUtil'
+import EgenDefinertSporsmalAccordionContent from './egenDefinertSporsmal/egenDefinertSporsmalAccordionContent'
 import KravSuksesskriterieFlytRadioField from './kravSuksesskriterieFlytRadioField'
-import ReadMoreForEgenDefinertSporsmal from './readMoreForEgenDefinertSporsmal'
 
 const suksesskriterieStatusOptions = statusOptions.map((option) => ({
   ...option,
@@ -256,23 +255,12 @@ const KravSuksesskriterieAccordionField = ({
             </Heading>
           </AccordionHeader>
           <Accordion.Content>
-            <Box
-              padding='space-16'
-              background='brand-blue-soft'
-              borderRadius='0 0 0 8'
-              className='mt-1'
-            >
-              <ReadMoreForEgenDefinertSporsmal />
-
-              <Button
-                as='button'
-                variant='secondary'
-                icon={<PlusCircleIcon aria-hidden />}
-                className='mt-6'
-              >
-                Legg til et spørsmål
-              </Button>
-            </Box>
+            <EgenDefinertSporsmalAccordionContent
+              suksesskriterium={suksesskriterium}
+              index={index}
+              fieldArrayRenderProps={fieldArrayRenderProps}
+              update={update}
+            />
           </Accordion.Content>
         </AccordionItem>
       )}
