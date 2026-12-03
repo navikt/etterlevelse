@@ -22,7 +22,6 @@ import {
 } from 'formik'
 import _ from 'lodash'
 import { FunctionComponent, RefObject, useEffect, useRef, useState } from 'react'
-import * as yup from 'yup'
 import {
   ESporsmalType,
   IEgenDefinertSporsmal,
@@ -30,6 +29,7 @@ import {
   ISuksesskriterie,
 } from '@/constants/krav/kravConstants'
 import { isFlerValg } from '@/util/krav/suksesskriterie/egenDefinertUtil'
+import { egenDefinertSporsmalSchema } from '../../schema/egenDefinertSposmalSchema'
 import { KonsekvensSelect, KreverBegrunnelseCheckbox } from './egenDefinertSporsmalCommon'
 
 type TProps = {
@@ -46,33 +46,6 @@ const nextId = (egenDefinertSporsmaler: IEgenDefinertSporsmal[]): number => {
     _.max(egenDefinertSporsmaler.map((egenDefinertSporsmal) => egenDefinertSporsmal.id)) || 0
   return max + 1
 }
-
-const egenDefinertSporsmalSchema = yup.object({
-  sporsmalType: yup
-    .mixed<ESporsmalType>()
-    .required('Du må velge hvilken type spørsmål etterlever skal besvare')
-    .notOneOf(
-      [ESporsmalType.UNDEFINED],
-      'Du må velge hvilken type spørsmål etterlever skal besvare'
-    ),
-  sporsmal: yup.string().trim().required('Du må fylle ut spørsmålet som etterlever skal besvare'),
-  konsekvensVedJa: yup.string().when('sporsmalType', {
-    is: ESporsmalType.JA_NEI,
-    then: (schema) =>
-      schema.required(
-        'Du må velge hvilken konsekvens svaret vil ha for oppfyllelse av suksesskriteriet'
-      ),
-    otherwise: (schema) => schema.notRequired(),
-  }),
-  konsekvensVedNei: yup.string().when('sporsmalType', {
-    is: ESporsmalType.JA_NEI,
-    then: (schema) =>
-      schema.required(
-        'Du må velge hvilken konsekvens svaret vil ha for oppfyllelse av suksesskriteriet'
-      ),
-    otherwise: (schema) => schema.notRequired(),
-  }),
-})
 
 const flattenErrors = (
   errors: FormikErrors<IEgenDefinertSporsmal>

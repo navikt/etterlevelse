@@ -358,23 +358,27 @@ const KravSuksesskriterieAccordionField = ({
               marginBottom
             />
 
-            <KravSuksesskriterieFlytRadioField
-              fieldName='ikkeRelevantStatusFlyt'
-              hopperOverTilFieldName='hopperOverTilSuksesskriterieIndexForIkkeRelevantFlyt'
-              hopperOverTilError={hopperOverTilIkkeRelevantFeil}
-              error={ikkeRelevantStatusFlytFeil}
-              suksesskriterieStatus='Ikke relevant'
-              value={ikkeRelevantStatusFlyt}
-              setValue={setIkkeRelevantStatusFlyt}
-              hopperOverTilIndex={hopperOverTilSuksesskriterieIndexForIkkeRelevantFlyt}
-              setHopperOverTilIndex={setHopperOverTilSuksesskriterieIndexForIkkeRelevantFlyt}
-              index={index}
-              suksesskriterier={fieldArrayRenderProps.form.values.suksesskriterier}
-              fieldArrayRenderProps={fieldArrayRenderProps}
-              scrollMarginTop={headerHeight + flytAccordionHeaderHeight}
-              marginTop
-              marginBottom
-            />
+            {!suksesskriterium.deaktiverteSuksesskriterieStatus.includes(
+              ESuksesskriterieStatus.IKKE_RELEVANT
+            ) && (
+              <KravSuksesskriterieFlytRadioField
+                fieldName='ikkeRelevantStatusFlyt'
+                hopperOverTilFieldName='hopperOverTilSuksesskriterieIndexForIkkeRelevantFlyt'
+                hopperOverTilError={hopperOverTilIkkeRelevantFeil}
+                error={ikkeRelevantStatusFlytFeil}
+                suksesskriterieStatus='Ikke relevant'
+                value={ikkeRelevantStatusFlyt}
+                setValue={setIkkeRelevantStatusFlyt}
+                hopperOverTilIndex={hopperOverTilSuksesskriterieIndexForIkkeRelevantFlyt}
+                setHopperOverTilIndex={setHopperOverTilSuksesskriterieIndexForIkkeRelevantFlyt}
+                index={index}
+                suksesskriterier={fieldArrayRenderProps.form.values.suksesskriterier}
+                fieldArrayRenderProps={fieldArrayRenderProps}
+                scrollMarginTop={headerHeight + flytAccordionHeaderHeight}
+                marginTop
+                marginBottom
+              />
+            )}
           </Accordion.Content>
         </AccordionItem>
       )}

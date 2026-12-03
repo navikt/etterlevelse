@@ -1,8 +1,9 @@
 import * as yup from 'yup'
+import { suksesskriterierCheck } from '@/components/krav/edit/form/schema/suksesskriterierValidation'
 import { IRegelverk } from '@/constants/kodeverk/kodeverkConstants'
-import { EKravStatus, IKravVersjon } from '@/constants/krav/kravConstants'
+import { EKravStatus } from '@/constants/krav/kravConstants'
+import { EYupErrorMessage } from '@/constants/krav/test/testConstants'
 import { IVarslingsadresse } from '@/constants/teamkatalogen/varslingsadresse/varslingsadresseConstants'
-import { suksesskriterierCheck } from '@/test/krav/schemaValidation/suksesskriterierValidation'
 
 const isKravActiveStatus = (status: EKravStatus): boolean => status === EKravStatus.AKTIV
 
@@ -60,10 +61,6 @@ const varslingsadresserCheck = yup.array().test({
   },
 })
 
-enum EYupErrorMessage {
-  PAAKREVD = 'Feltet er påkrevd',
-}
-
 const checkIfVersjonEndringIsEmpty = (versjonEndringer: string, kravVersjon: number) => {
   if (kravVersjon > 1) {
     return versjonEndringer ? true : false
@@ -83,15 +80,7 @@ const versjonEndringCheck = yup.string().test({
   },
 })
 
-interface IPropsKravSchema {
-  alleKravVersjonerUtenUtkast: IKravVersjon[]
-  isEditingUtgaattKrav: boolean
-}
-
-export const kravEditValidation = ({
-  alleKravVersjonerUtenUtkast,
-  isEditingUtgaattKrav,
-}: IPropsKravSchema) =>
+export const kravNewVersionValidation = () =>
   yup.object({
     navn: yup.string().required('Du må oppgi et navn til kravet'),
     hensikt: hensiktCheck,
@@ -99,40 +88,13 @@ export const kravEditValidation = ({
     regelverk: regelverkCheck,
     varslingsadresserQl: varslingsadresserCheck,
     versjonEndringer: versjonEndringCheck,
+  })
 
-    beskrivelse: yup.string().test({
-      name: 'beskrivelseCheck',
-      message: 'Begrunn hvorfor kravet er utgått',
-      test: function (beskrivelse) {
-        const { parent } = this
-
-        if (parent.status === EKravStatus.UTGAATT && !isEditingUtgaattKrav) {
-          return beskrivelse ? true : false
-        }
-
-        return true
-      },
-    }),
-
-    status: yup.string().test({
-      name: 'statusCheck',
-      message:
-        'Det er ikke lov å sette versjonen til utgått. Det eksistere en aktiv versjon som er lavere enn denne versjonen',
-      test: function (status) {
-        const { parent } = this
-
-        const nyesteAktivKravVersjon = alleKravVersjonerUtenUtkast.filter(
-          (krav: IKravVersjon) => krav.kravStatus === EKravStatus.AKTIV
-        )
-
-        if (
-          status === EKravStatus.UTGAATT &&
-          nyesteAktivKravVersjon.length >= 1 &&
-          parent.kravVersjon > nyesteAktivKravVersjon[0].kravVersjon
-        ) {
-          return false
-        }
-        return true
-      },
-    }),
+export const kravCreateValidation = () =>
+  yup.object({
+    navn: yup.string().required('Du må oppgi et navn til kravet'),
+    hensikt: hensiktCheck,
+    suksesskriterier: suksesskriterierCheck,
+    regelverk: regelverkCheck,
+    varslingsadresserQl: varslingsadresserCheck,
   })
