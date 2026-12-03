@@ -1,6 +1,6 @@
 'use client'
 
-import { PlusCircleIcon } from '@navikt/aksel-icons'
+import { PlusIcon } from '@navikt/aksel-icons'
 import { Box, Button } from '@navikt/ds-react'
 import { FieldArrayRenderProps } from 'formik'
 import { FunctionComponent, useState } from 'react'
@@ -30,7 +30,7 @@ const EgenDefinertSporsmalAccordionContent: FunctionComponent<TProps> = ({
       <Button
         type='button'
         variant='secondary'
-        icon={<PlusCircleIcon aria-hidden />}
+        icon={<PlusIcon aria-hidden />}
         className='mt-6'
         onClick={() => setIsLeggTilModalOpen(true)}
       >

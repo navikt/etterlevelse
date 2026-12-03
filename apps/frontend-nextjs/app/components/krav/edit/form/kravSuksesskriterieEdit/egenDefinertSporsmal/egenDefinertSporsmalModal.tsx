@@ -1,6 +1,6 @@
 'use client'
 
-import { ArrowDownIcon, ArrowUpIcon, PlusCircleIcon, TrashIcon } from '@navikt/aksel-icons'
+import { ArrowDownIcon, ArrowUpIcon, PlusIcon, TrashIcon } from '@navikt/aksel-icons'
 import {
   Box,
   Button,
@@ -76,6 +76,8 @@ const EgenDefinertSporsmalModal: FunctionComponent<TProps> = ({
   setIsOpen,
   suksesskriterium,
   index,
+  fieldArrayRenderProps,
+  update,
 }) => {
   const [submitClick, setSubmitClick] = useState<boolean>(false)
   const errorSummaryRef = useRef<HTMLDivElement>(null)
@@ -106,7 +108,8 @@ const EgenDefinertSporsmalModal: FunctionComponent<TProps> = ({
   }
 
   const submit = async (submitedValue: IEgenDefinertSporsmal) => {
-    console.debug(submitedValue)
+    fieldArrayRenderProps.push()
+    update()
   }
 
   useEffect(() => {
@@ -351,7 +354,8 @@ const EgenDefinertSvarList: FunctionComponent<TEgenDefinertSvarViewProps> = ({
           <Button
             type='button'
             variant='secondary'
-            icon={<PlusCircleIcon aria-hidden />}
+            icon={<PlusIcon aria-hidden />}
+            size='small'
             onClick={() =>
               push({
                 id: nextIdEgenDefinertSvar(svarAlternativer),
