@@ -19,6 +19,7 @@ import {
   Form,
   Formik,
   FormikErrors,
+  getIn,
 } from 'formik'
 import _ from 'lodash'
 import { FunctionComponent, RefObject, useEffect, useRef, useState } from 'react'
@@ -47,24 +48,28 @@ const nextId = (egenDefinertSporsmaler: IEgenDefinertSporsmal[]): number => {
   return max + 1
 }
 
-const flattenErrors = (
+const errorPaths = (values: IEgenDefinertSporsmal): string[] => [
+  'sporsmalType',
+  'sporsmal',
+  'konsekvensVedJa',
+  'konsekvensVedNei',
+  'svarAlternativer',
+  ...(values.svarAlternativer || []).flatMap((_svarAlternativ, svarIndex) => [
+    `svarAlternativer[${svarIndex}].egenDefinertSvar`,
+    `svarAlternativer[${svarIndex}].konsekvensAvSvar`,
+  ]),
+]
+
+const summaryErrors = (
+  values: IEgenDefinertSporsmal,
   errors: FormikErrors<IEgenDefinertSporsmal>
-): { key: string; error: string }[] =>
-  Object.entries(errors as Record<string, unknown>).flatMap(([key, error]) => {
-    if (typeof error === 'string') return error ? [{ key, error }] : []
-    if (!Array.isArray(error)) return []
-
-    return error.flatMap((item: unknown, index: number) => {
-      if (!item || typeof item !== 'object') return []
-
-      return Object.entries(item)
-        .filter((entry): entry is [string, string] => typeof entry[1] === 'string' && !!entry[1])
-        .map(([felt, feilmelding]) => ({
-          key: `${key}[${index}].${felt}`,
-          error: `Svaralternativ ${index + 1}: ${feilmelding}`,
-        }))
-    })
-  })
+): { path: string; error: string }[] =>
+  errorPaths(values)
+    .map((path) => ({ path, error: getIn(errors, path) }))
+    .filter(
+      (item): item is { path: string; error: string } =>
+        typeof item.error === 'string' && !!item.error
+    )
 
 const EgenDefinertSporsmalModal: FunctionComponent<TProps> = ({
   isOpen,
@@ -222,8 +227,8 @@ const EgenDefinertSporsmalModal: FunctionComponent<TProps> = ({
                       heading='For å lagre dette spørsmålet, må du rette opp følgende:'
                       className='mt-7.5'
                     >
-                      {flattenErrors(errors).map(({ key, error }) => (
-                        <ErrorSummary.Item href={`#${key}`} key={key}>
+                      {summaryErrors(values, errors).map(({ path, error }) => (
+                        <ErrorSummary.Item href={`#${path}`} key={path}>
                           {error}
                         </ErrorSummary.Item>
                       ))}
