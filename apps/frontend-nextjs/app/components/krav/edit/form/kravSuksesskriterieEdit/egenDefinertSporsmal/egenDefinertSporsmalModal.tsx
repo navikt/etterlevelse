@@ -40,6 +40,7 @@ type TProps = {
   index: number
   fieldArrayRenderProps: FieldArrayRenderProps
   update: (felter: Partial<ISuksesskriterie>) => void
+  editValue?: IEgenDefinertSporsmal
 }
 
 const nextId = (egenDefinertSporsmaler: IEgenDefinertSporsmal[]): number => {
@@ -78,12 +79,13 @@ const EgenDefinertSporsmalModal: FunctionComponent<TProps> = ({
   index,
   fieldArrayRenderProps,
   update,
+  editValue,
 }) => {
   const [submitClick, setSubmitClick] = useState<boolean>(false)
   const errorSummaryRef = useRef<HTMLDivElement>(null)
   const formRef: RefObject<any> = useRef(undefined)
 
-  const initialValues: IEgenDefinertSporsmal = {
+  const initialValues: IEgenDefinertSporsmal = editValue || {
     id: nextId(suksesskriterium.egenDefinertSporsmaler || []),
     sporsmalType: ESporsmalType.UNDEFINED,
     sporsmal: '',
@@ -111,7 +113,13 @@ const EgenDefinertSporsmalModal: FunctionComponent<TProps> = ({
     const eksisterendeSporsmaler: IEgenDefinertSporsmal[] =
       fieldArrayRenderProps.form.values.suksesskriterier[index].egenDefinertSporsmaler || []
 
-    update({ egenDefinertSporsmaler: [...eksisterendeSporsmaler, submitedValue] })
+    update({
+      egenDefinertSporsmaler: editValue
+        ? eksisterendeSporsmaler.map((sporsmal) =>
+            sporsmal.id === editValue.id ? submitedValue : sporsmal
+          )
+        : [...eksisterendeSporsmaler, submitedValue],
+    })
     setIsOpen(false)
   }
 
@@ -140,7 +148,9 @@ const EgenDefinertSporsmalModal: FunctionComponent<TProps> = ({
             return (
               <Form className='flex min-h-0 flex-col'>
                 <Dialog.Header>
-                  <Dialog.Title>Legg til et spørsmål</Dialog.Title>
+                  <Dialog.Title>
+                    {editValue ? 'Rediger Spørsmålet' : 'Legg til et spørsmål'}
+                  </Dialog.Title>
                 </Dialog.Header>
                 <Dialog.Body>
                   <Heading level='2' size='small' className='mb-3'>
@@ -246,7 +256,7 @@ const EgenDefinertSporsmalModal: FunctionComponent<TProps> = ({
                 <Dialog.Footer>
                   <Dialog.CloseTrigger>
                     <Button type='button' variant='secondary'>
-                      Avbryt, ikke opprett
+                      {editValue ? 'Avbryt, ikke lagre' : 'Avbryt, ikke opprett'}
                     </Button>
                   </Dialog.CloseTrigger>
                   <Button
@@ -256,7 +266,7 @@ const EgenDefinertSporsmalModal: FunctionComponent<TProps> = ({
                       setSubmitClick(!submitClick)
                     }}
                   >
-                    Opprett spørsmål og svar
+                    {editValue ? 'Lagre spørsmål og svar' : 'Opprett spørsmål og svar'}
                   </Button>
                 </Dialog.Footer>
               </Form>
