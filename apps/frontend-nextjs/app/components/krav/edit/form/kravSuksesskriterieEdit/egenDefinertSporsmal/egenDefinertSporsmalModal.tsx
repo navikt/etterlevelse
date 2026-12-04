@@ -346,6 +346,7 @@ const EgenDefinertSvarList: FunctionComponent<TEgenDefinertSvarViewProps> = ({
                   name={`${name}.konsekvensAvSvar`}
                   label='Dersom etterleveren markerer dette valget, hvilken konsekvens vil det ha for oppfyllelse av suksesskriteriet?'
                   suksesskriterium={suksesskriterium}
+                  egenDefinertSvarIndex={svarIndex}
                   marginBottom
                 />
 

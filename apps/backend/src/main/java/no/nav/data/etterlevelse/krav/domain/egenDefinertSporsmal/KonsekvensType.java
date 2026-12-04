@@ -11,4 +11,6 @@ public enum KonsekvensType {
     IKKE_RELEVANT,
     @JsonProperty("IKKE_OPPFYLT")
     IKKE_OPPFYLT,
+    @JsonProperty("OPPFYLT_NAR_ALLE_SVAR_ER_VALGT")
+    OPPFYLT_NAR_ALLE_SVAR_ER_VALGT,
 }
