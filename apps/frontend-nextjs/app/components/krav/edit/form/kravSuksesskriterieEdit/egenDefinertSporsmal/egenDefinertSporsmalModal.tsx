@@ -45,6 +45,7 @@ type TProps = {
   index: number
   fieldArrayRenderProps: FieldArrayRenderProps
   update: (felter: Partial<ISuksesskriterie>) => void
+  setMoved: (value: boolean) => void
   editValue?: IEgenDefinertSporsmal
 }
 
@@ -84,6 +85,7 @@ const EgenDefinertSporsmalModal: FunctionComponent<TProps> = ({
   index,
   fieldArrayRenderProps,
   update,
+  setMoved,
   editValue,
 }) => {
   const [submitClick, setSubmitClick] = useState<boolean>(false)
@@ -125,6 +127,21 @@ const EgenDefinertSporsmalModal: FunctionComponent<TProps> = ({
           )
         : [...eksisterendeSporsmaler, submitedValue],
     })
+
+    const minstEttKonsekvensIkkeSattTilIngen =
+      submitedValue.sporsmalType === ESporsmalType.JA_NEI
+        ? submitedValue.konsekvensVedJa !== EKonsekvensType.INGEN_KONSEKVENS ||
+          submitedValue.konsekvensVedNei !== EKonsekvensType.INGEN_KONSEKVENS
+        : isFlerValg(submitedValue.sporsmalType)
+          ? submitedValue.svarAlternativer?.some(
+              (svar) => svar.konsekvensAvSvar !== EKonsekvensType.INGEN_KONSEKVENS
+            )
+          : false
+
+    if (minstEttKonsekvensIkkeSattTilIngen) {
+      setMoved(false)
+    }
+
     setIsOpen(false)
   }
 

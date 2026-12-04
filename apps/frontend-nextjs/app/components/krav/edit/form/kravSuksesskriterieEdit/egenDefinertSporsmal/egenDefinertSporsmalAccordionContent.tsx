@@ -29,6 +29,7 @@ const EgenDefinertSporsmalAccordionContent: FunctionComponent<TProps> = ({
 }) => {
   const [isLeggTilModalOpen, setIsLeggTilModalOpen] = useState<boolean>(false)
   const [editValue, setEditValue] = useState<IEgenDefinertSporsmal>()
+  const [moved, setMoved] = useState<boolean>(false)
 
   return (
     <Box padding='space-16' background='brand-blue-soft' borderRadius='0 0 0 8' className='mt-1'>
@@ -70,12 +71,31 @@ const EgenDefinertSporsmalAccordionContent: FunctionComponent<TProps> = ({
             }
           )
 
+          const alleSporsmalHarIngenKonsekvens = egenDefinertSporsmaler.every((sporsmal) => {
+            if (sporsmal.sporsmalType === ESporsmalType.JA_NEI) {
+              return (
+                sporsmal.konsekvensVedJa === EKonsekvensType.INGEN_KONSEKVENS &&
+                sporsmal.konsekvensVedNei === EKonsekvensType.INGEN_KONSEKVENS
+              )
+            } else if (isFlerValg(sporsmal.sporsmalType)) {
+              return (
+                sporsmal.svarAlternativer &&
+                sporsmal.svarAlternativer.every(
+                  (svar) => svar.konsekvensAvSvar === EKonsekvensType.INGEN_KONSEKVENS
+                )
+              )
+            }
+          })
+
           return (
             <div className='my-5'>
               <Table>
                 <Table.Body>
                   {egenDefinertSporsmaler.map(
                     (egenDefinertSporsmal: IEgenDefinertSporsmal, sporsmalIndex: number) => {
+                      const harBetingetVisning =
+                        indexMedKonsekvens !== -1 && sporsmalIndex > indexMedKonsekvens
+
                       const alleSvarHarIngenKonsekvens =
                         egenDefinertSporsmal.sporsmalType === ESporsmalType.JA_NEI
                           ? egenDefinertSporsmal.konsekvensVedJa ===
@@ -107,14 +127,14 @@ const EgenDefinertSporsmalAccordionContent: FunctionComponent<TProps> = ({
                           </Table.DataCell>
                           <Table.DataCell>
                             <div className='flex flex-col gap-1'>
-                              {alleSvarHarIngenKonsekvens && (
-                                <Tag variant='outline' data-color='danger' size='small'>
-                                  Ingen konsekvens
-                                </Tag>
-                              )}
-                              {indexMedKonsekvens !== -1 && sporsmalIndex > indexMedKonsekvens && (
+                              {harBetingetVisning && (
                                 <Tag variant='outline' data-color='meta-lime' size='small'>
                                   Betinget visning
+                                </Tag>
+                              )}
+                              {!harBetingetVisning && alleSvarHarIngenKonsekvens && (
+                                <Tag variant='outline' data-color='danger' size='small'>
+                                  Ingen konsekvens
                                 </Tag>
                               )}
                             </div>
@@ -128,7 +148,35 @@ const EgenDefinertSporsmalAccordionContent: FunctionComponent<TProps> = ({
                                   icon={
                                     <ArrowDownIcon title={`Flytt svar ${sporsmalIndex + 1} ned`} />
                                   }
-                                  onClick={() => move(sporsmalIndex, sporsmalIndex + 1)}
+                                  onClick={() => {
+                                    move(sporsmalIndex, sporsmalIndex + 1)
+                                    update({
+                                      egenDefinertSporsmaler:
+                                        suksesskriterium.egenDefinertSporsmaler.map((sporsmal) => {
+                                          if (sporsmal.sporsmalType === ESporsmalType.JA_NEI) {
+                                            return {
+                                              ...sporsmal,
+                                              konsekvensVedJa: EKonsekvensType.INGEN_KONSEKVENS,
+                                              konsekvensVedNei: EKonsekvensType.INGEN_KONSEKVENS,
+                                            }
+                                          } else {
+                                            return {
+                                              ...sporsmal,
+                                              svarAlternativer: sporsmal.svarAlternativer?.map(
+                                                (svar) => {
+                                                  return {
+                                                    ...svar,
+                                                    konsekvensAvSvar:
+                                                      EKonsekvensType.INGEN_KONSEKVENS,
+                                                  }
+                                                }
+                                              ),
+                                            }
+                                          }
+                                        }),
+                                    })
+                                    setMoved(true)
+                                  }}
                                 />
                               )}
 
@@ -139,7 +187,35 @@ const EgenDefinertSporsmalAccordionContent: FunctionComponent<TProps> = ({
                                   icon={
                                     <ArrowUpIcon title={`Flytt svar ${sporsmalIndex + 1} opp`} />
                                   }
-                                  onClick={() => move(sporsmalIndex, sporsmalIndex - 1)}
+                                  onClick={() => {
+                                    move(sporsmalIndex, sporsmalIndex - 1)
+                                    update({
+                                      egenDefinertSporsmaler:
+                                        suksesskriterium.egenDefinertSporsmaler.map((sporsmal) => {
+                                          if (sporsmal.sporsmalType === ESporsmalType.JA_NEI) {
+                                            return {
+                                              ...sporsmal,
+                                              konsekvensVedJa: EKonsekvensType.INGEN_KONSEKVENS,
+                                              konsekvensVedNei: EKonsekvensType.INGEN_KONSEKVENS,
+                                            }
+                                          } else {
+                                            return {
+                                              ...sporsmal,
+                                              svarAlternativer: sporsmal.svarAlternativer?.map(
+                                                (svar) => {
+                                                  return {
+                                                    ...svar,
+                                                    konsekvensAvSvar:
+                                                      EKonsekvensType.INGEN_KONSEKVENS,
+                                                  }
+                                                }
+                                              ),
+                                            }
+                                          }
+                                        }),
+                                    })
+                                    setMoved(true)
+                                  }}
                                 />
                               )}
 
@@ -148,7 +224,9 @@ const EgenDefinertSporsmalAccordionContent: FunctionComponent<TProps> = ({
                                 variant='tertiary'
                                 size='small'
                                 icon={<TrashIcon aria-hidden />}
-                                onClick={() => remove(sporsmalIndex)}
+                                onClick={() => {
+                                  remove(sporsmalIndex)
+                                }}
                                 className='ml-4'
                               >
                                 Slett spørsmål
@@ -162,8 +240,8 @@ const EgenDefinertSporsmalAccordionContent: FunctionComponent<TProps> = ({
                 </Table.Body>
               </Table>
 
-              {minstEttSporsmalHarIngenKonsekvensPaAlleSvar && (
-                <LocalAlert status='warning' className='mt-3'>
+              {minstEttSporsmalHarIngenKonsekvensPaAlleSvar && !alleSporsmalHarIngenKonsekvens && (
+                <LocalAlert status='warning' className='mt-3' role='alert'>
                   <LocalAlert.Header>
                     <LocalAlert.Title>
                       Svar på spørsmål må har betydning for om etterlever oppfyller suksesskriteriet
@@ -175,6 +253,21 @@ const EgenDefinertSporsmalAccordionContent: FunctionComponent<TProps> = ({
                     for eksempel hvis du skal stille et betinget oppfølgingsspørsmål. Likevel må
                     noen av svarene på et enkelt spørsmål ha betydning for suksesskriteriets
                     oppfyllelse. Du må redigere spørsmålet.
+                  </LocalAlert.Content>
+                </LocalAlert>
+              )}
+
+              {moved && alleSporsmalHarIngenKonsekvens && (
+                <LocalAlert status='warning' className='mt-3' role='alert'>
+                  <LocalAlert.Header>
+                    <LocalAlert.Title>
+                      Fordi du har endret spørsmålsrekkefølgen, er konsekvens for alle spørsmål
+                      nullstilt
+                    </LocalAlert.Title>
+                  </LocalAlert.Header>
+                  <LocalAlert.Content>
+                    Du må redigere alle spørsmål, og velge på nytt hva enkelte svar vil ha å si for
+                    hvorvidt suksesskriterier er oppfylt.
                   </LocalAlert.Content>
                 </LocalAlert>
               )}
@@ -203,7 +296,10 @@ const EgenDefinertSporsmalAccordionContent: FunctionComponent<TProps> = ({
           suksesskriterium={suksesskriterium}
           index={index}
           fieldArrayRenderProps={fieldArrayRenderProps}
-          update={update}
+          update={(felter) => {
+            update(felter)
+          }}
+          setMoved={setMoved}
           editValue={editValue}
         />
       )}
