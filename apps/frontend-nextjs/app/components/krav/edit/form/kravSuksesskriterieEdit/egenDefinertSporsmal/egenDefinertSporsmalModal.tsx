@@ -93,13 +93,13 @@ const EgenDefinertSporsmalModal: FunctionComponent<TProps> = ({
     kreverBegrunnelseVedNei: false,
     svarAlternativer: [
       {
-        id: 0,
+        id: 1,
         egenDefinertSvar: '',
         konsekvensAvSvar: undefined,
         kreverBegrunnelse: false,
       },
       {
-        id: 1,
+        id: 2,
         egenDefinertSvar: '',
         konsekvensAvSvar: undefined,
         kreverBegrunnelse: false,

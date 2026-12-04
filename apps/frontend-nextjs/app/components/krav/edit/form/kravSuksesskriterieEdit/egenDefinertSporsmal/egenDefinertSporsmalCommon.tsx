@@ -4,8 +4,7 @@ import { Checkbox, CheckboxGroup, Select } from '@navikt/ds-react'
 import { Field, FieldProps } from 'formik'
 import { FunctionComponent } from 'react'
 import { ESuksesskriterieStatus } from '@/constants/etterlevelseDokumentasjon/etterlevelse/etterlevelseConstants'
-import { EKonsekvensType, ISuksesskriterie } from '@/constants/krav/kravConstants'
-import { isFlerValg } from '@/util/krav/suksesskriterie/egenDefinertUtil'
+import { EKonsekvensType, ESporsmalType, ISuksesskriterie } from '@/constants/krav/kravConstants'
 
 type TKonsekvensSelectProps = {
   name: string
@@ -37,7 +36,7 @@ export const KonsekvensSelect: FunctionComponent<TKonsekvensSelectProps> = ({
         </option>
         <option value={EKonsekvensType.OPPFYLT}>Suksesskriteriet er oppfylt</option>
         {egenDefinertSvarIndex &&
-          isFlerValg(form.values.sporsmalType) &&
+          form.values.sporsmalType === ESporsmalType.FLER_VALG_MED_FLERE_SVAR &&
           form.values.svarAlternativer.length > 1 && (
             <option value={EKonsekvensType.OPPFYLT_NAR_ALLE_SVAR_ER_VALGT}>
               Suksesskriteriet er Oppfylt kun dersom etterleveren velger alle valg

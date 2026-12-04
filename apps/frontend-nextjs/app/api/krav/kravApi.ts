@@ -170,7 +170,7 @@ export const kravMapToFormVal = (krav: Partial<TKravQL>): TKravQL => ({
     //TODO KRAV fjern isDev check når den er klar til å prod settes,
     // verdi skal være UNDEFINED
     {
-      id: 0,
+      id: 1,
       navn: '',
       beskrivelse: '',
       behovForBegrunnelse: true,
