@@ -95,7 +95,7 @@ export const KravFormFields: FunctionComponent<TProps> = ({
       </Box>
 
       <div className='flex w-full justify-center'>
-        <div className='w-full mb-2.5'>
+        <div className='min-w-0 w-full mb-2.5'>
           <Box
             padding='space-16'
             background='sunken'

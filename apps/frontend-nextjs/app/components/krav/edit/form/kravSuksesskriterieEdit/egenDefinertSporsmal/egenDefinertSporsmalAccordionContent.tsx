@@ -89,13 +89,10 @@ const EgenDefinertSporsmalAccordionContent: FunctionComponent<TProps> = ({
 
           return (
             <div className='my-5'>
-              <Table>
-                <Table.Body>
+              <Table className='block xl:table'>
+                <Table.Body className='block xl:table-row-group'>
                   {egenDefinertSporsmaler.map(
                     (egenDefinertSporsmal: IEgenDefinertSporsmal, sporsmalIndex: number) => {
-                      const harBetingetVisning =
-                        indexMedKonsekvens !== -1 && sporsmalIndex > indexMedKonsekvens
-
                       const alleSvarHarIngenKonsekvens =
                         egenDefinertSporsmal.sporsmalType === ESporsmalType.JA_NEI
                           ? egenDefinertSporsmal.konsekvensVedJa ===
@@ -109,38 +106,57 @@ const EgenDefinertSporsmalAccordionContent: FunctionComponent<TProps> = ({
                             : false
 
                       return (
-                        <Table.Row key={egenDefinertSporsmal.id}>
-                          <Table.HeaderCell scope='row'>
-                            <Link
-                              as='button'
-                              type='button'
-                              onClick={() => {
-                                setEditValue(egenDefinertSporsmal)
-                                setIsLeggTilModalOpen(true)
-                              }}
-                            >
-                              {egenDefinertSporsmal.sporsmal}
-                            </Link>
+                        <Table.Row
+                          key={egenDefinertSporsmal.id}
+                          className='block border-b border-(--ax-border-neutral-subtleA) xl:table-row xl:border-b-0'
+                        >
+                          <Table.HeaderCell
+                            scope='row'
+                            className='block border-b-0 xl:table-cell xl:border-b'
+                          >
+                            <div>
+                              <Link
+                                as='button'
+                                type='button'
+                                onClick={() => {
+                                  setEditValue(egenDefinertSporsmal)
+                                  setIsLeggTilModalOpen(true)
+                                }}
+                                className='w-full max-w-[40ch] justify-start text-left wrap-anywhere xl:w-[40ch]'
+                              >
+                                {egenDefinertSporsmal.sporsmal}
+                              </Link>
+                            </div>
                           </Table.HeaderCell>
-                          <Table.DataCell>
+                          <Table.DataCell className='block border-b-0 xl:table-cell xl:max-w-[15ch] xl:border-b'>
                             {sporsmalTypeView(egenDefinertSporsmal.sporsmalType)}
                           </Table.DataCell>
-                          <Table.DataCell>
-                            <div className='flex flex-col gap-1'>
-                              {harBetingetVisning && (
-                                <Tag variant='outline' data-color='meta-lime' size='small'>
+                          <Table.DataCell className='block border-b-0 xl:table-cell xl:border-b'>
+                            <div className='flex flex-col gap-2'>
+                              {indexMedKonsekvens !== -1 && sporsmalIndex > indexMedKonsekvens && (
+                                <Tag
+                                  variant='outline'
+                                  data-color='meta-lime'
+                                  size='small'
+                                  className='w-fit'
+                                >
                                   Betinget visning
                                 </Tag>
                               )}
-                              {!harBetingetVisning && alleSvarHarIngenKonsekvens && (
-                                <Tag variant='outline' data-color='danger' size='small'>
+                              {alleSvarHarIngenKonsekvens && (
+                                <Tag
+                                  variant='outline'
+                                  data-color='danger'
+                                  size='small'
+                                  className='w-fit'
+                                >
                                   Ingen konsekvens
                                 </Tag>
                               )}
                             </div>
                           </Table.DataCell>
-                          <Table.DataCell>
-                            <div className='flex gap-2'>
+                          <Table.DataCell className='block border-b-0 xl:table-cell xl:border-b'>
+                            <div className='flex flex-wrap gap-2'>
                               {egenDefinertSporsmaler.length - 1 > sporsmalIndex && (
                                 <Button
                                   type='button'
