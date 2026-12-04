@@ -24,6 +24,7 @@ import {
 import _ from 'lodash'
 import { FunctionComponent, RefObject, useEffect, useRef, useState } from 'react'
 import {
+  EKonsekvensType,
   ESporsmalType,
   IEgenDefinertSporsmal,
   IEgenDefinertSvar,
@@ -31,7 +32,11 @@ import {
 } from '@/constants/krav/kravConstants'
 import { isFlerValg } from '@/util/krav/suksesskriterie/egenDefinertUtil'
 import { egenDefinertSporsmalSchema } from '../../schema/egenDefinertSposmalSchema'
-import { KonsekvensSelect, KreverBegrunnelseCheckbox } from './egenDefinertSporsmalCommon'
+import {
+  IngenKonsekvensAlert,
+  KonsekvensSelect,
+  KreverBegrunnelseCheckbox,
+} from './egenDefinertSporsmalCommon'
 
 type TProps = {
   isOpen: boolean
@@ -232,6 +237,13 @@ const EgenDefinertSporsmalModal: FunctionComponent<TProps> = ({
 
                         <KreverBegrunnelseCheckbox name='kreverBegrunnelseVedNei' />
                       </Box>
+
+                      {values.konsekvensVedJa === EKonsekvensType.INGEN_KONSEKVENS &&
+                        values.konsekvensVedNei === EKonsekvensType.INGEN_KONSEKVENS && (
+                          <div className='my-7'>
+                            <IngenKonsekvensAlert />
+                          </div>
+                        )}
                     </div>
                   )}
 
@@ -367,6 +379,14 @@ const EgenDefinertSvarList: FunctionComponent<TEgenDefinertSvarViewProps> = ({
               </Box>
             )
           })}
+
+          {svarAlternativer.every(
+            (svar) => svar.konsekvensAvSvar === EKonsekvensType.INGEN_KONSEKVENS
+          ) && (
+            <div className='my-7'>
+              <IngenKonsekvensAlert />
+            </div>
+          )}
 
           <Button
             type='button'

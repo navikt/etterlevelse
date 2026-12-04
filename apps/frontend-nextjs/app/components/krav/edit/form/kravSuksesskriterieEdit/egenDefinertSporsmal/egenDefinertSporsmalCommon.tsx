@@ -1,7 +1,14 @@
 'use client'
 
 import { ExclamationmarkTriangleIcon } from '@navikt/aksel-icons'
-import { Checkbox, CheckboxGroup, InfoCard, InlineMessage, Select } from '@navikt/ds-react'
+import {
+  Checkbox,
+  CheckboxGroup,
+  InfoCard,
+  InlineMessage,
+  LocalAlert,
+  Select,
+} from '@navikt/ds-react'
 import { Field, FieldProps } from 'formik'
 import { FunctionComponent, useMemo } from 'react'
 import { ESuksesskriterieStatus } from '@/constants/etterlevelseDokumentasjon/etterlevelse/etterlevelseConstants'
@@ -69,7 +76,7 @@ export const KonsekvensSelect: FunctionComponent<TKonsekvensSelectProps> = ({
               className={`${marginBottom ? 'mb-5' : ''}`}
               error={meta.error}
             >
-              <option value=''></option>
+              <option value=''> </option>
               <option value={EKonsekvensType.INGEN_KONSEKVENS}>
                 Foreløpig ingenting, etterlever fortsetter med dokumentering
               </option>
@@ -134,4 +141,20 @@ export const KreverBegrunnelseCheckbox: FunctionComponent<TKreverBegrunnelseChec
       </CheckboxGroup>
     )}
   </Field>
+)
+
+export const IngenKonsekvensAlert = () => (
+  <LocalAlert status='warning' role='alert'>
+    <LocalAlert.Header>
+      <LocalAlert.Title>
+        Svar på spørsmål må har betydning for om etterlever oppfyller suksesskriteriet
+      </LocalAlert.Title>
+    </LocalAlert.Header>
+    <LocalAlert.Content>
+      Egendefinerte spørsmål brukes for å bestemme om etterlever faktisk oppfyller suksesskriteriet.
+      Det er lov å tilby noen svar uten betydning for oppfyllelse, for eksempel hvis du skal stille
+      et betinget oppfølgingsspørsmål. Likevel må noen svar på et enkelt spørsmål ha betydning for
+      suksesskriteriets oppfyllelse. Du må redigere spørsmålet.
+    </LocalAlert.Content>
+  </LocalAlert>
 )
