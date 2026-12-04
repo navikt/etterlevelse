@@ -165,7 +165,6 @@ const EgenDefinertSporsmalAccordionContent: FunctionComponent<TProps> = ({
                                     <ArrowDownIcon title={`Flytt svar ${sporsmalIndex + 1} ned`} />
                                   }
                                   onClick={() => {
-                                    move(sporsmalIndex, sporsmalIndex + 1)
                                     update({
                                       egenDefinertSporsmaler:
                                         suksesskriterium.egenDefinertSporsmaler.map((sporsmal) => {
@@ -192,6 +191,7 @@ const EgenDefinertSporsmalAccordionContent: FunctionComponent<TProps> = ({
                                         }),
                                     })
                                     setMoved(true)
+                                    move(sporsmalIndex, sporsmalIndex + 1)
                                   }}
                                 />
                               )}
@@ -204,7 +204,6 @@ const EgenDefinertSporsmalAccordionContent: FunctionComponent<TProps> = ({
                                     <ArrowUpIcon title={`Flytt svar ${sporsmalIndex + 1} opp`} />
                                   }
                                   onClick={() => {
-                                    move(sporsmalIndex, sporsmalIndex - 1)
                                     update({
                                       egenDefinertSporsmaler:
                                         suksesskriterium.egenDefinertSporsmaler.map((sporsmal) => {
@@ -231,6 +230,7 @@ const EgenDefinertSporsmalAccordionContent: FunctionComponent<TProps> = ({
                                         }),
                                     })
                                     setMoved(true)
+                                    move(sporsmalIndex, sporsmalIndex - 1)
                                   }}
                                 />
                               )}
