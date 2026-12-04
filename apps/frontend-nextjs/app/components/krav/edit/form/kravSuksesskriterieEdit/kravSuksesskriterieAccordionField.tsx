@@ -19,7 +19,11 @@ import {
   ESuksesskriterieStatus,
   suksesskriterieStatusOptions as statusOptions,
 } from '@/constants/etterlevelseDokumentasjon/etterlevelse/etterlevelseConstants'
-import { ESuksesskriteriumFlyt, ISuksesskriterie } from '@/constants/krav/kravConstants'
+import {
+  ESporsmalType,
+  ESuksesskriteriumFlyt,
+  ISuksesskriterie,
+} from '@/constants/krav/kravConstants'
 import { env } from '@/util/env/env'
 import { feilmelding } from '@/util/krav/suksesskriterie/suksesskriterieUtil'
 import EgenDefinertSporsmalAccordionContent from './egenDefinertSporsmal/egenDefinertSporsmalAccordionContent'
@@ -176,6 +180,20 @@ const KravSuksesskriterieAccordionField = ({
     hopperOverTilSuksesskriterieIndexForIkkeRelevantFlyt,
   ])
 
+  const minstEttEgenDefinertSpormalKreverBegrunnelse =
+    fieldArrayRenderProps.form.values.suksesskriterier.some((kriterie: ISuksesskriterie) => {
+      return kriterie.egenDefinertSporsmaler.some((sporsmal) => {
+        if (sporsmal.sporsmalType === ESporsmalType.JA_NEI) {
+          return sporsmal.kreverBegrunnelseVedJa || sporsmal.kreverBegrunnelseVedNei
+        } else {
+          return (
+            sporsmal.svarAlternativer &&
+            sporsmal.svarAlternativer.some((svar) => svar.kreverBegrunnelse)
+          )
+        }
+      })
+    })
+
   useEffect(() => {
     const flytAccordionHeader = flytAccordionHeaderRef.current
     if (!flytAccordionHeader) return
@@ -277,9 +295,16 @@ const KravSuksesskriterieAccordionField = ({
             borderRadius='0 0 0 8'
             className='mt-1'
           >
+            {minstEttEgenDefinertSpormalKreverBegrunnelse && (
+              <InlineMessage status='warning' className='mb-5.5'>
+                Dette valget er låst fordi du har valgt at enkelte svar på spørsmål styrer hvilken
+                type besvarelse som trenges.
+              </InlineMessage>
+            )}
+
             <RadioGroup
               legend='Velg type besvarelse:'
-              value={behovForBegrunnelse}
+              value={minstEttEgenDefinertSpormalKreverBegrunnelse ? '' : behovForBegrunnelse}
               onChange={(value) => {
                 fieldArrayRenderProps.form.setFieldValue(
                   'behovForBegrunnelse',
@@ -287,9 +312,15 @@ const KravSuksesskriterieAccordionField = ({
                 )
                 setBehovForBegrunnelse(value)
               }}
+              readOnly={minstEttEgenDefinertSpormalKreverBegrunnelse}
             >
               <Radio value='true'>Bekreftelse med tekstlig begrunnelse</Radio>
               <Radio value='false'>Kun bekreftelse </Radio>
+              {minstEttEgenDefinertSpormalKreverBegrunnelse && (
+                <Radio value=''>
+                  Behov for tekstlig begrunnelse styres av egendefinert(e) spørsmål
+                </Radio>
+              )}
             </RadioGroup>
           </Box>
         </Accordion.Content>
