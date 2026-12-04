@@ -202,6 +202,7 @@ const EgenDefinertSporsmalModal: FunctionComponent<TProps> = ({
                         className='mb-5'
                       >
                         <KonsekvensSelect
+                          formValues={values}
                           name='konsekvensVedJa'
                           label='Hvilken konsekvens vil Ja ha for oppfyllelse av sukseskriteriet?'
                           suksesskriterium={suksesskriterium}
@@ -212,6 +213,7 @@ const EgenDefinertSporsmalModal: FunctionComponent<TProps> = ({
                       </Box>
                       <Box padding='space-16' background='brand-blue-soft' borderRadius='0 0 0 8'>
                         <KonsekvensSelect
+                          formValues={values}
                           name='konsekvensVedNei'
                           label='Hvilken konsekvens vil Nei ha for oppfyllelse av sukseskriteriet?'
                           suksesskriterium={suksesskriterium}
@@ -343,6 +345,7 @@ const EgenDefinertSvarList: FunctionComponent<TEgenDefinertSvarViewProps> = ({
                 </Field>
 
                 <KonsekvensSelect
+                  formValues={form.values}
                   name={`${name}.konsekvensAvSvar`}
                   label='Dersom etterleveren markerer dette valget, hvilken konsekvens vil det ha for oppfyllelse av suksesskriteriet?'
                   suksesskriterium={suksesskriterium}

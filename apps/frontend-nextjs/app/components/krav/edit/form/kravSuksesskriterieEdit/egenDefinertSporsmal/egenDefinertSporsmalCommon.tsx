@@ -1,12 +1,19 @@
 'use client'
 
-import { Checkbox, CheckboxGroup, Select } from '@navikt/ds-react'
+import { ExclamationmarkTriangleIcon } from '@navikt/aksel-icons'
+import { Checkbox, CheckboxGroup, InfoCard, InlineMessage, Select } from '@navikt/ds-react'
 import { Field, FieldProps } from 'formik'
-import { FunctionComponent } from 'react'
+import { FunctionComponent, useMemo } from 'react'
 import { ESuksesskriterieStatus } from '@/constants/etterlevelseDokumentasjon/etterlevelse/etterlevelseConstants'
-import { EKonsekvensType, ESporsmalType, ISuksesskriterie } from '@/constants/krav/kravConstants'
+import {
+  EKonsekvensType,
+  ESporsmalType,
+  IEgenDefinertSporsmal,
+  ISuksesskriterie,
+} from '@/constants/krav/kravConstants'
 
 type TKonsekvensSelectProps = {
+  formValues: IEgenDefinertSporsmal
   name: string
   label: string
   suksesskriterium: ISuksesskriterie
@@ -15,43 +22,90 @@ type TKonsekvensSelectProps = {
 }
 
 export const KonsekvensSelect: FunctionComponent<TKonsekvensSelectProps> = ({
+  formValues,
   name,
   label,
   suksesskriterium,
   egenDefinertSvarIndex,
   marginBottom,
-}) => (
-  <Field name={name}>
-    {({ field, meta, form }: FieldProps<string>) => (
-      <Select
-        {...field}
-        id={name}
-        label={label}
-        className={`${marginBottom ? 'mb-5' : ''}`}
-        error={meta.error}
-      >
-        <option value=''></option>
-        <option value={EKonsekvensType.INGEN_KONSEKVENS}>
-          Foreløpig ingenting, etterlever fortsetter med dokumentering
-        </option>
-        <option value={EKonsekvensType.OPPFYLT}>Suksesskriteriet er oppfylt</option>
-        {egenDefinertSvarIndex &&
-          form.values.sporsmalType === ESporsmalType.FLER_VALG_MED_FLERE_SVAR &&
-          form.values.svarAlternativer.length > 1 && (
-            <option value={EKonsekvensType.OPPFYLT_NAR_ALLE_SVAR_ER_VALGT}>
-              Suksesskriteriet er Oppfylt kun dersom etterleveren velger alle valg
-            </option>
+}) => {
+  const svarAlternativMedKonsekvensSomLåser = useMemo(
+    () =>
+      formValues.svarAlternativer?.filter(
+        (svar) => svar.konsekvensAvSvar === EKonsekvensType.OPPFYLT_NAR_ALLE_SVAR_ER_VALGT
+      ) ?? [],
+    [formValues.svarAlternativer]
+  )
+  const erLåst =
+    formValues.sporsmalType === ESporsmalType.FLER_VALG_MED_FLERE_SVAR &&
+    egenDefinertSvarIndex !== undefined &&
+    svarAlternativMedKonsekvensSomLåser.length > 0 &&
+    svarAlternativMedKonsekvensSomLåser.every(
+      (svar) => svar !== formValues.svarAlternativer?.[egenDefinertSvarIndex]
+    )
+
+  return (
+    <Field name={name}>
+      {({ field, meta, form }: FieldProps<string>) => (
+        <div>
+          {erLåst && (
+            <div>
+              <InlineMessage status='warning' className='mb-2.5'>
+                Suksesskriteriet er oppfylt kun dersom etterleveren velger alle valg” ved et annet
+                svaralternativ, er konsekvens for dette valget låst.
+              </InlineMessage>
+              <Select id={name} label={label} className={`${marginBottom ? 'mb-5' : ''}`} readOnly>
+                <option value=''>
+                  Suksesskriteriet er Oppfylt kun dersom etterleveren velger alle valg
+                </option>
+              </Select>
+            </div>
           )}
-        <option value={EKonsekvensType.IKKE_OPPFYLT}>Suksesskriteriet er ikke oppfylt</option>
-        {!suksesskriterium.deaktiverteSuksesskriterieStatus.includes(
-          ESuksesskriterieStatus.IKKE_RELEVANT
-        ) && (
-          <option value={EKonsekvensType.IKKE_RELEVANT}>Suksesskriteriet er ikke relevant</option>
-        )}
-      </Select>
-    )}
-  </Field>
-)
+          {!erLåst && (
+            <Select
+              {...field}
+              id={name}
+              label={label}
+              className={`${marginBottom ? 'mb-5' : ''}`}
+              error={meta.error}
+            >
+              <option value=''></option>
+              <option value={EKonsekvensType.INGEN_KONSEKVENS}>
+                Foreløpig ingenting, etterlever fortsetter med dokumentering
+              </option>
+              <option value={EKonsekvensType.OPPFYLT}>Suksesskriteriet er oppfylt</option>
+              {egenDefinertSvarIndex !== undefined &&
+                form.values.sporsmalType === ESporsmalType.FLER_VALG_MED_FLERE_SVAR &&
+                form.values.svarAlternativer.length > 1 && (
+                  <option value={EKonsekvensType.OPPFYLT_NAR_ALLE_SVAR_ER_VALGT}>
+                    Suksesskriteriet er Oppfylt kun dersom etterleveren velger alle valg
+                  </option>
+                )}
+              <option value={EKonsekvensType.IKKE_OPPFYLT}>Suksesskriteriet er ikke oppfylt</option>
+              {!suksesskriterium.deaktiverteSuksesskriterieStatus.includes(
+                ESuksesskriterieStatus.IKKE_RELEVANT
+              ) && (
+                <option value={EKonsekvensType.IKKE_RELEVANT}>
+                  Suksesskriteriet er ikke relevant
+                </option>
+              )}
+            </Select>
+          )}
+
+          {field.value === EKonsekvensType.OPPFYLT_NAR_ALLE_SVAR_ER_VALGT && !erLåst && (
+            <InfoCard data-color='warning' className='mb-5'>
+              <InfoCard.Message icon={<ExclamationmarkTriangleIcon aria-hidden />}>
+                Basert på ditt valg, vil alle andre avkrysningsbokser som etterlever kan velge,
+                låses med samme status. Dersom du ombestemmer deg, må du tilbake til dette feltet,
+                og endre valget ditt.
+              </InfoCard.Message>
+            </InfoCard>
+          )}
+        </div>
+      )}
+    </Field>
+  )
+}
 
 type TKreverBegrunnelseCheckboxProps = {
   name: string
