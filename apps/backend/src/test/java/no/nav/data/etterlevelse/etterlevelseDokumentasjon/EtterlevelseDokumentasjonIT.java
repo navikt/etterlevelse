@@ -104,7 +104,7 @@ public class EtterlevelseDokumentasjonIT extends IntegrationTestBase {
                         .teams(List.of(""))
                         .resources(List.of(""))
                         .risikoeiere(List.of(""))
-                        .irrelevansFor(List.of(""))
+                        .relevantFor(List.of())
                         .update(false)
                         .behandlerPersonopplysninger(true)
                         .behandlingIds(List.of(""))
