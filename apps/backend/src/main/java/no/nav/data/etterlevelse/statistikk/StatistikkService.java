@@ -43,7 +43,6 @@ import org.springframework.stereotype.Service;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Comparator;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
@@ -67,7 +66,7 @@ public class StatistikkService {
     public int getAntallIkkeFiltrertKrav(List<Krav> aktivKravList, EtterlevelseDokumentasjon etterlevelseDokumentasjon, List<Etterlevelse> etterlevelseList) {
 
         List<Krav> valgteKrav = aktivKravList.stream()
-                .filter(krav -> !new HashSet<>(etterlevelseDokumentasjon.getIrrelevansFor()).containsAll(krav.getRelevansFor()) || krav.getRelevansFor().isEmpty())
+                .filter(krav -> etterlevelseDokumentasjon.isKravRelevant(krav.getRelevansFor()))
                 .toList();
 
         return valgteKrav.size() +

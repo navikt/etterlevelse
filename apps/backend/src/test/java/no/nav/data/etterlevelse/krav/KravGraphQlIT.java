@@ -266,7 +266,7 @@ class KravGraphQlIT extends GraphQLTestBase {
             List<String> EtterlevelseDokumentasjonRelevans = List.of("SAK");
 
             EtterlevelseDokumentasjon etterlevelseDokumentasjon = createEtterlevelseDokumentasjon();
-            etterlevelseDokumentasjon.getEtterlevelseDokumentasjonData().setIrrelevansFor(List.of("INNSYN"));
+            etterlevelseDokumentasjon.getEtterlevelseDokumentasjonData().setRelevantFor(EtterlevelseDokumentasjonRelevans);
             etterlevelseDokumentasjonRepo.save(etterlevelseDokumentasjon);
             
             kravRepo.save(Krav.builder().id(UUID.randomUUID()).kravNummer(50).kravVersjon(1)
@@ -343,9 +343,11 @@ class KravGraphQlIT extends GraphQLTestBase {
 
         @Test
         @SneakyThrows
-        void kravForEtterlevelseDokumentasjonNoIrrelevans() {
+        void kravForEtterlevelseDokumentasjonAllRelevant() {
 
             EtterlevelseDokumentasjon etterlevelseDokumentasjon = createEtterlevelseDokumentasjon();
+            etterlevelseDokumentasjon.getEtterlevelseDokumentasjonData().setRelevantFor(List.of("SAK", "INNSYN"));
+            etterlevelseDokumentasjonRepo.save(etterlevelseDokumentasjon);
 
             Krav krav = kravRepo.save(Krav.builder().id(UUID.randomUUID()).kravNummer(50).kravVersjon(1)
                     .data(KravData.builder()

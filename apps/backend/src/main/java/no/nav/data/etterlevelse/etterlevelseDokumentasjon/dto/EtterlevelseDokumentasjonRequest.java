@@ -13,9 +13,7 @@ import no.nav.data.etterlevelse.etterlevelseDokumentasjon.domain.EtterlevelseDok
 import no.nav.data.etterlevelse.etterlevelseDokumentasjon.domain.EtterlevelseDokumentasjonData;
 import no.nav.data.etterlevelse.etterlevelseDokumentasjon.domain.EtterlevelseDokumentasjonStatus;
 import no.nav.data.etterlevelse.etterlevelseDokumentasjon.domain.EtterlevelseVersjonHistorikk;
-import no.nav.data.etterlevelse.etterlevelseDokumentasjon.domain.NomEnhet;
 import no.nav.data.etterlevelse.etterlevelseDokumentasjon.domain.NomOrganisering;
-import no.nav.data.etterlevelse.etterlevelseDokumentasjon.domain.NomSeksjon;
 import no.nav.data.etterlevelse.varsel.domain.Varslingsadresse;
 
 import java.util.List;
@@ -51,7 +49,7 @@ public class EtterlevelseDokumentasjonRequest implements RequestElement {
     private String meldingRisikoeierTilEtterleveler;
 
     @Schema(description = "Codelist RELEVANS")
-    private List<String> irrelevansFor;
+    private List<String> relevantFor;
     private List<String> prioritertKravNummer;
     private List<String> risikovurderinger; // Inneholder både lenke og beskrivelse, formattert som markdown
     private boolean forGjenbruk;
@@ -84,7 +82,7 @@ public class EtterlevelseDokumentasjonRequest implements RequestElement {
         setGjenbrukBeskrivelse(trimToNull(gjenbrukBeskrivelse));
         setBehandlingIds(formatList(behandlingIds));
         setDpBehandlingIds(formatList(dpBehandlingIds));
-        setIrrelevansFor(formatListToUppercase(irrelevansFor));
+        setRelevantFor(formatListToUppercase(relevantFor));
         setTeams(formatList(teams));
         setResources(formatList(resources));
         setRisikoeiere(formatList(risikoeiere));
@@ -99,7 +97,7 @@ public class EtterlevelseDokumentasjonRequest implements RequestElement {
     @Override
     public void validateFieldValues(Validator<?> validator) {
         validator.checkId(this);
-        validator.checkCodelists(EtterlevelseDokumentasjonRequest.Fields.irrelevansFor, irrelevansFor, ListName.RELEVANS);
+        validator.checkCodelists(EtterlevelseDokumentasjonRequest.Fields.relevantFor, relevantFor, ListName.RELEVANS);
         validator.validateType(Fields.varslingsadresser, varslingsadresser);
     }
     
@@ -116,7 +114,7 @@ public class EtterlevelseDokumentasjonRequest implements RequestElement {
         eDokData.setMeldingEtterlevelerTilRisikoeier(meldingEtterlevelerTilRisikoeier);
         eDokData.setMeldingRisikoeierTilEtterleveler(meldingRisikoeierTilEtterleveler);
         eDokData.setTilgjengeligForGjenbruk(tilgjengeligForGjenbruk);
-        eDokData.setIrrelevansFor(copyOf(irrelevansFor));
+        eDokData.setRelevantFor(copyOf(relevantFor));
         eDokData.setTeams(copyOf(teams));
         eDokData.setResources(copyOf(resources));
         eDokData.setRisikoeiere(copyOf(risikoeiere));

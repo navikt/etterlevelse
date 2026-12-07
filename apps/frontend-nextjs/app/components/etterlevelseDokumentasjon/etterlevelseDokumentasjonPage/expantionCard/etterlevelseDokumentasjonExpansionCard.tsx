@@ -59,7 +59,7 @@ export const EtterlevelseDokumentasjonExpansionCard: FunctionComponent<TProps> =
     dpBehandlingIds,
     dpBehandlinger,
     teams,
-    irrelevansFor,
+    relevantFor,
     ardoqSystemData,
   } = etterlevelseDokumentasjon
 
@@ -92,7 +92,7 @@ export const EtterlevelseDokumentasjonExpansionCard: FunctionComponent<TProps> =
 
               <RelevansView
                 relevansCodeList={relevansCodeList}
-                irrelevans={irrelevansFor}
+                relevantFor={relevantFor}
                 etterlevelseDokumentasjonId={etterlevelseDokumentasjon.id}
               />
             </div>
@@ -349,26 +349,22 @@ export const EtterlevelseDokumentasjonExpansionCard: FunctionComponent<TProps> =
 
 type TRelevansProps = {
   relevansCodeList: IGetParsedOptionsProps[]
-  irrelevans: ICode[]
+  relevantFor: ICode[]
   etterlevelseDokumentasjonId?: string
 }
 
 const RelevansView: FunctionComponent<TRelevansProps> = ({
   relevansCodeList,
-  irrelevans,
+  relevantFor,
   etterlevelseDokumentasjonId,
 }) => {
   const fargeForFemAlternativ = ['alt1', 'alt2', 'alt3', 'alt1', 'alt2'] as const
-  const ingenEgenskaper: boolean = irrelevans.length === relevansCodeList.length
 
   const relevans: IGetParsedOptionsProps[] = relevansCodeList.filter(
-    (relevans: IGetParsedOptionsProps) => {
-      const hentIder: string[] = irrelevans.map((irrelevans: ICode) => irrelevans.code)
-      const isIdPresent: boolean = hentIder.includes(relevans.value)
-
-      return !isIdPresent
-    }
+    (relevans: IGetParsedOptionsProps) =>
+      (relevantFor ?? []).some((relevant: ICode) => relevant.code === relevans.value)
   )
+  const ingenEgenskaper: boolean = relevans.length === 0
 
   return (
     <div>
@@ -394,29 +390,15 @@ const RelevansView: FunctionComponent<TRelevansProps> = ({
         </div>
       )}
 
-      {irrelevans && (
-        <div className='flex flex-wrap gap-2'>
-          {relevans.map((relevans: IGetParsedOptionsProps, index: number) => (
-            <div key={relevans.value} className='flex items-center gap-1'>
-              <Tag variant={fargeForFemAlternativ[index]} size='medium'>
-                <BodyLong size='medium'>{relevans.label}</BodyLong>
-              </Tag>
-            </div>
-          ))}
-        </div>
-      )}
-
-      {!irrelevans && (
-        <div className='flex flex-wrap gap-2'>
-          {relevansCodeList.map((relevans: IGetParsedOptionsProps, index: number) => (
-            <div key={relevans.value} className='flex items-center gap-1'>
-              <Tag variant={fargeForFemAlternativ[index]} size='medium'>
-                <BodyLong size='medium'>{relevans.label}</BodyLong>
-              </Tag>
-            </div>
-          ))}
-        </div>
-      )}
+      <div className='flex flex-wrap gap-2'>
+        {relevans.map((relevans: IGetParsedOptionsProps, index: number) => (
+          <div key={relevans.value} className='flex items-center gap-1'>
+            <Tag variant={fargeForFemAlternativ[index]} size='medium'>
+              <BodyLong size='medium'>{relevans.label}</BodyLong>
+            </Tag>
+          </div>
+        ))}
+      </div>
     </div>
   )
 }

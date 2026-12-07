@@ -290,7 +290,7 @@ public abstract class IntegrationTestBase {
                         .teams(List.of("TEST"))
                         .resources(List.of("TEST", "U123457"))
                         .risikoeiere(List.of(""))
-                        .irrelevansFor(List.of(""))
+                        .relevantFor(List.of())
                         .update(false)
                         .behandlerPersonopplysninger(true)
                         .behandlingIds(List.of(""))

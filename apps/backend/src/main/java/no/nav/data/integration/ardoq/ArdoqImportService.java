@@ -68,7 +68,7 @@ public class ArdoqImportService {
                             .status(etterlevelseDokument.getEtterlevelseDokumentasjonData().getStatus())
                             .meldingEtterlevelerTilRisikoeier(etterlevelseDokument.getEtterlevelseDokumentasjonData().getMeldingEtterlevelerTilRisikoeier())
                             .meldingRisikoeierTilEtterleveler(etterlevelseDokument.getEtterlevelseDokumentasjonData().getMeldingRisikoeierTilEtterleveler())
-                            .irrelevansFor(etterlevelseDokument.getIrrelevansFor())
+                            .relevantFor(etterlevelseDokument.getRelevantFor())
                             .prioritertKravNummer(etterlevelseDokument.getPrioritertKravNummer())
                             .risikovurderinger(etterlevelseDokument.getEtterlevelseDokumentasjonData().getRisikovurderinger())
                             .forGjenbruk(etterlevelseDokument.isForGjenbruk())

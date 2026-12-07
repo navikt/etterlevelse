@@ -29,6 +29,8 @@ public class EtterlevelseDokumentasjonGraphQIIT extends GraphQLTestBase {
     void statsForEtterlevelseDokOnlyRelevenatKrav() {
 
         EtterlevelseDokumentasjon eDok1 = createEtterlevelseDokumentasjon();
+        eDok1.getEtterlevelseDokumentasjonData().setRelevantFor(List.of("SAK"));
+        etterlevelseDokumentasjonRepo.save(eDok1);
         EtterlevelseDokumentasjon eDok2 = createEtterlevelseDokumentasjon();
 
         createKrav("Krav 1", 50);

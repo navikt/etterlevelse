@@ -137,7 +137,7 @@ const EtterlevelseDokumentasjonForm: FunctionComponent<
     useState<IBehandlingensArtOgOmfang>()
   const [isPvkAlertModalOpen, setIsPvkAlertModalOpen] = useState<boolean>(false)
   const [tempSelectedFilter, setTempSelectedFilter] = useState<number[]>([])
-  const [tempIrrelevansListe, setTempIrrelevansList] = useState<IGetParsedOptionsProps[]>([])
+  const [tempRelevansListe, setTempRelevansList] = useState<IGetParsedOptionsProps[]>([])
 
   const [showBehandlerPersonopplysningerInfoCard, setShowBehandlerPersonopplysningerInfoCard] =
     useState<boolean>(false)
@@ -148,31 +148,19 @@ const EtterlevelseDokumentasjonForm: FunctionComponent<
 
   useEffect(() => {
     ;(async () => {
-      if (etterlevelseDokumentasjon && etterlevelseDokumentasjon.irrelevansFor.length) {
-        const irrelevansIndex = etterlevelseDokumentasjon.irrelevansFor.map((irrelevans: ICode) => {
-          return relevansOptions.findIndex(
-            (relevans: IGetParsedOptionsProps) => relevans.value === irrelevans.code
-          )
-        })
+      if (etterlevelseDokumentasjon) {
         setSelectedFilter(
           relevansOptions
-            .map((_relevans: IGetParsedOptionsProps, index: number) => {
-              return index
-            })
-            .filter((index: number) => !irrelevansIndex.includes(index))
-        )
-      } else if (etterlevelseDokumentasjon) {
-        setSelectedFilter(
-          relevansOptions.map((_relevans: IGetParsedOptionsProps, index: number) => index)
+            .map((_relevans: IGetParsedOptionsProps, index: number) => index)
+            .filter((index: number) =>
+              etterlevelseDokumentasjon.relevantFor.some(
+                (relevans: ICode) => relevans.code === relevansOptions[index].value
+              )
+            )
         )
       } else {
         setSelectedFilter([])
-        formRef.current?.setFieldValue(
-          'irrelevansFor',
-          relevansOptions.map((r: IGetParsedOptionsProps) =>
-            codelist.utils.getCode(EListName.RELEVANS, r.value)
-          )
-        )
+        formRef.current?.setFieldValue('relevantFor', [])
       }
     })()
   }, [etterlevelseDokumentasjon, codelist.lists])
@@ -276,7 +264,7 @@ const EtterlevelseDokumentasjonForm: FunctionComponent<
       validationSchema={etterlevelseDokumentasjonSchema()}
       validate={() => {
         if (selectedFilter.length === 0) {
-          return { irrelevansFor: 'Du må velge minst én egenskap' }
+          return { relevantFor: 'Du må velge minst én egenskap' }
         }
         return {}
       }}
@@ -323,15 +311,15 @@ const EtterlevelseDokumentasjonForm: FunctionComponent<
                       {EEtterlevelseDokumentFormConstants.VELG_EGENSKAPER}
                     </Heading>
                     <CheckboxGroup
-                      id='irrelevansFor'
+                      id='relevantFor'
                       legend={EEtterlevelseDokumentFormConstants.VELG_EGENSKAPER_LEGEND}
                       description={EEtterlevelseDokumentFormConstants.VELG_EGENSKAPER_BESKRIVELSE}
                       value={selectedFilter}
-                      error={errors.irrelevansFor as string | undefined}
+                      error={errors.relevantFor as string | undefined}
                       onChange={(selected: number[]) => {
-                        const irrelevansListe = relevansOptions.filter(
-                          (_irrelevans: IGetParsedOptionsProps, index: number) =>
-                            !selected.includes(index)
+                        const relevansListe = relevansOptions.filter(
+                          (_relevans: IGetParsedOptionsProps, index: number) =>
+                            selected.includes(index)
                         )
 
                         const behandlerPvkIndex = relevansOptions
@@ -366,14 +354,14 @@ const EtterlevelseDokumentasjonForm: FunctionComponent<
                           !selected.includes(behandlerPvkIndex[0])
                         ) {
                           setTempSelectedFilter(selected)
-                          setTempIrrelevansList(irrelevansListe)
+                          setTempRelevansList(relevansListe)
                           setIsPvkAlertModalOpen(true)
                         } else {
                           setSelectedFilter(selected)
                           fieldArrayRenderProps.form.setFieldValue(
-                            'irrelevansFor',
-                            irrelevansListe.map((irrelevans: IGetParsedOptionsProps) =>
-                              codelist.utils.getCode(EListName.RELEVANS, irrelevans.value)
+                            'relevantFor',
+                            relevansListe.map((relevans: IGetParsedOptionsProps) =>
+                              codelist.utils.getCode(EListName.RELEVANS, relevans.value)
                             )
                           )
                         }
@@ -505,12 +493,12 @@ const EtterlevelseDokumentasjonForm: FunctionComponent<
                               setSelectedFilter(tempSelectedFilter)
                               setTempSelectedFilter([])
                               fieldArrayRenderProps.form.setFieldValue(
-                                'irrelevansFor',
-                                tempIrrelevansListe.map((irrelevans: IGetParsedOptionsProps) =>
-                                  codelist.utils.getCode(EListName.RELEVANS, irrelevans.value)
+                                'relevantFor',
+                                tempRelevansListe.map((relevans: IGetParsedOptionsProps) =>
+                                  codelist.utils.getCode(EListName.RELEVANS, relevans.value)
                                 )
                               )
-                              setTempIrrelevansList([])
+                              setTempRelevansList([])
                               setIsPvkAlertModalOpen(false)
                             }}
                           >
@@ -522,7 +510,7 @@ const EtterlevelseDokumentasjonForm: FunctionComponent<
                             variant='secondary'
                             onClick={() => {
                               setTempSelectedFilter([])
-                              setTempIrrelevansList([])
+                              setTempRelevansList([])
                               setIsPvkAlertModalOpen(false)
                             }}
                           >

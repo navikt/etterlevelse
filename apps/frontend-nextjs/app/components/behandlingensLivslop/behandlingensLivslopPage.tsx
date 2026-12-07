@@ -366,8 +366,8 @@ const BehandlingensLivslopPage = () => {
                     >
                       Gå til Temaoversikt
                     </Button>
-                    {!etterlevelseDokumentasjon.irrelevansFor.some(
-                      (irrelevans) => irrelevans.code === 'PERSONOPPLYSNINGER'
+                    {etterlevelseDokumentasjon.relevantFor.some(
+                      (relevans) => relevans.code === 'PERSONOPPLYSNINGER'
                     ) && (
                       <Button
                         icon={<ChevronRightIcon aria-hidden />}

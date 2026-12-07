@@ -90,7 +90,7 @@ public class CodeUsageService {
             switch (listName) {
                 case RELEVANS -> {
                     usage.getKrav().forEach(k -> replaceAll(k.getRelevansFor(), oldCode, newCode));
-                    usage.getEtterlevelseDokumentasjoner().forEach(ed -> replaceAll(ed.getIrrelevansFor(), oldCode, newCode));
+                    usage.getEtterlevelseDokumentasjoner().forEach(ed -> replaceAll(ed.getRelevantFor(), oldCode, newCode));
                 }
                 case AVDELING -> usage.getKrav().forEach(k -> k.setAvdeling(newCode));
                 case UNDERAVDELING -> {
@@ -127,7 +127,7 @@ public class CodeUsageService {
 
     private List<EtterlevelseDokumentasjon> findEtterlevelseDokumentasjoner(ListName listName, String code) {
         return switch (listName) {
-            case RELEVANS -> etterlevelseDokumentasjonRepoCustom.findByIrrelevans(List.of(code));
+            case RELEVANS -> etterlevelseDokumentasjonRepoCustom.findByRelevantFor(List.of(code));
             case AVDELING, UNDERAVDELING, LOV, TEMA, YTTERLIGERE_EGENSKAPER, PVO_VURDERING -> List.of();
         };
     }

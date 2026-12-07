@@ -12,6 +12,7 @@ import {
 } from '@/constants/etterlevelseDokumentasjon/personvernkonsekvensevurdering/personvernkonsekvensevurderingConstants'
 import { IRisikoscenario } from '@/constants/etterlevelseDokumentasjon/personvernkonsekvensevurdering/risikoscenario/risikoscenarioConstants'
 import { ITiltak } from '@/constants/etterlevelseDokumentasjon/personvernkonsekvensevurdering/tiltak/tiltakConstants'
+import { EListName } from '@/constants/kodeverk/kodeverkConstants'
 import { ITeamResource } from '@/constants/teamkatalogen/teamkatalogConstants'
 import { mockNomOrganisering } from '@/tests/utils/etterlevelsesdokument'
 import { test as base, expect, frontendUrl } from '@/tests/utils/fixtures'
@@ -112,7 +113,15 @@ const dokumentasjon: IEtterlevelseDokumentasjon = {
     avdelingNavn: 'Testavdelingen',
   },
   varslingsadresser: [],
-  irrelevansFor: [],
+  relevantFor: [
+    {
+      list: EListName.RELEVANS,
+      code: 'PERSONOPPLYSNINGER',
+      shortName: EEtterlevelseDokumentFormConstants.BEHANDLER_PERSONOPPLYSNINGER,
+      description: '',
+      data: {},
+    },
+  ],
   prioritertKravNummer: [],
   ardoqSystemIds: [],
   ardoqSystemData: [],

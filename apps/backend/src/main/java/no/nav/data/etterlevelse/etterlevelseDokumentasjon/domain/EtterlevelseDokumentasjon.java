@@ -42,8 +42,8 @@ public class EtterlevelseDokumentasjon extends Auditable  {
     @Builder.Default
     private EtterlevelseDokumentasjonData etterlevelseDokumentasjonData = new EtterlevelseDokumentasjonData();
     
-    public List<CodelistResponse> irrelevantForAsCodes() {
-        return CodelistService.getCodelistResponseList(ListName.RELEVANS, etterlevelseDokumentasjonData.getIrrelevansFor());
+    public List<CodelistResponse> relevantForAsCodes() {
+        return CodelistService.getCodelistResponseList(ListName.RELEVANS, etterlevelseDokumentasjonData.getRelevantFor());
     }
 
     public InstanceId convertToInstanceId() {
@@ -105,8 +105,12 @@ public class EtterlevelseDokumentasjon extends Auditable  {
         return etterlevelseDokumentasjonData.isTilgjengeligForGjenbruk();
     }
 
-    public List<String> getIrrelevansFor() {
-        return etterlevelseDokumentasjonData.getIrrelevansFor();
+    public List<String> getRelevantFor() {
+        return etterlevelseDokumentasjonData.getRelevantFor();
+    }
+
+    public boolean isKravRelevant(List<String> kravRelevansFor) {
+        return kravRelevansFor.isEmpty() || kravRelevansFor.stream().anyMatch(getRelevantFor()::contains);
     }
 
 }

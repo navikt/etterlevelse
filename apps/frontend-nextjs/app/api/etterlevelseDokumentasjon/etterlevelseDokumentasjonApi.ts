@@ -180,7 +180,7 @@ export const etterlevelseDokumentasjonMapToFormVal = (
     etterlevelseDokumentasjon.behandlerPersonopplysninger !== undefined
       ? etterlevelseDokumentasjon.behandlerPersonopplysninger
       : true,
-  irrelevansFor: etterlevelseDokumentasjon.irrelevansFor || [],
+  relevantFor: etterlevelseDokumentasjon.relevantFor || [],
   prioritertKravNummer: etterlevelseDokumentasjon.prioritertKravNummer || [],
   etterlevelseNummer: etterlevelseDokumentasjon.etterlevelseNummer || 0,
   teams: etterlevelseDokumentasjon.teams || [],
@@ -229,7 +229,7 @@ const etterlevelseDokumentasjonToDataTransferObject = (
     dpBehandlingIds: etterlevelseDokumentasjon.dpBehandlinger
       ? etterlevelseDokumentasjon.dpBehandlinger.map((dpBehandling) => dpBehandling.id)
       : [],
-    irrelevansFor: etterlevelseDokumentasjon.irrelevansFor.map((irrelevans) => irrelevans.code),
+    relevantFor: etterlevelseDokumentasjon.relevantFor.map((relevans) => relevans.code),
     teams: etterlevelseDokumentasjon.teamsData
       ? etterlevelseDokumentasjon.teamsData.map((team) => team.id)
       : [],

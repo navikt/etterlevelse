@@ -37,10 +37,10 @@ const EtterlevelseDokumentasjonButtonGroup: FunctionComponent<TProps> = ({
 }) => {
   const user = useContext(UserContext)
   const [pvoTilbakemelding, setPvoTilbakemelding] = useState<IPvoTilbakemelding>()
-  const behandlerPersonopplysninger: boolean = !etterlevelseDokumentasjon.irrelevansFor.some(
-    (irrelevans) =>
-      irrelevans.code === 'PERSONOPPLYSNINGER' ||
-      irrelevans.shortName === EEtterlevelseDokumentFormConstants.BEHANDLER_PERSONOPPLYSNINGER
+  const behandlerPersonopplysninger: boolean = etterlevelseDokumentasjon.relevantFor.some(
+    (relevans) =>
+      relevans.code === 'PERSONOPPLYSNINGER' ||
+      relevans.shortName === EEtterlevelseDokumentFormConstants.BEHANDLER_PERSONOPPLYSNINGER
   )
 
   useEffect(() => {
