@@ -1,6 +1,7 @@
 'use client'
 
 import { Heading, Link, LocalAlert } from '@navikt/ds-react'
+import { AxiosError } from 'axios'
 import { Formik } from 'formik'
 import { AppRouterInstance } from 'next/dist/shared/lib/app-router-context.shared-runtime'
 import { useRouter } from 'next/navigation'
@@ -42,6 +43,7 @@ export const KravEdit: FunctionComponent<TProps> = ({
 
   const [showErrorModal, setShowErrorModal] = useState(false)
   const [errorModalMessage, setErrorModalMessage] = useState('')
+  const [errorMessage, setErrorMessage] = useState<string>('')
   const codelist = useContext(CodelistContext)
 
   const nyKravVersjonIUtkast = useMemo(() => {
@@ -91,7 +93,13 @@ export const KravEdit: FunctionComponent<TProps> = ({
       )
       setShowErrorModal(true)
     } else if (formKrav.id) {
-      close(await updateKrav(mutatedKrav))
+      const krav = await updateKrav(mutatedKrav).catch((error: AxiosError<{ message?: string }>) =>
+        setErrorMessage(error.response?.data.message || '')
+      )
+
+      if (krav) {
+        close(krav)
+      }
     }
   }
 
@@ -165,6 +173,8 @@ export const KravEdit: FunctionComponent<TProps> = ({
                     isSubmitting={isSubmitting}
                     submitForm={submitForm}
                     initialValues={initialValues}
+                    errorMessage={errorMessage}
+                    setErrorMessage={setErrorMessage}
                   />
                   <div className='py-12'>
                     <TextAreaField
