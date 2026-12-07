@@ -114,18 +114,15 @@ const EtterlevelseDokumentasjonFormSendTilGodkjenningState: FunctionComponent<TP
 
   useEffect(() => {
     ;(async () => {
-      if (etterlevelseDokumentasjon && etterlevelseDokumentasjon.irrelevansFor.length) {
-        const irrelevansIndex = etterlevelseDokumentasjon.irrelevansFor.map((irrelevans: ICode) => {
-          return relevansOptions.findIndex(
-            (relevans: IGetParsedOptionsProps) => relevans.value === irrelevans.code
-          )
-        })
+      if (etterlevelseDokumentasjon) {
         setSelectedFilter(
           relevansOptions
-            .map((_relevans: IGetParsedOptionsProps, index: number) => {
-              return index
-            })
-            .filter((index: number) => !irrelevansIndex.includes(index))
+            .map((_relevans: IGetParsedOptionsProps, index: number) => index)
+            .filter((index: number) =>
+              etterlevelseDokumentasjon.relevantFor.some(
+                (relevans: ICode) => relevans.code === relevansOptions[index].value
+              )
+            )
         )
       } else {
         setSelectedFilter(
@@ -269,15 +266,15 @@ const EtterlevelseDokumentasjonFormSendTilGodkjenningState: FunctionComponent<TP
                       value={selectedFilter}
                       onChange={(selected: number[]) => {
                         setSelectedFilter(selected)
-                        const irrelevansListe = relevansOptions.filter(
-                          (_irrelevans: IGetParsedOptionsProps, index: number) =>
-                            !selected.includes(index)
+                        const relevansListe = relevansOptions.filter(
+                          (_relevans: IGetParsedOptionsProps, index: number) =>
+                            selected.includes(index)
                         )
 
                         fieldArrayRenderProps.form.setFieldValue(
-                          'irrelevansFor',
-                          irrelevansListe.map((irrelevans: IGetParsedOptionsProps) =>
-                            codelist.utils.getCode(EListName.RELEVANS, irrelevans.value)
+                          'relevantFor',
+                          relevansListe.map((relevans: IGetParsedOptionsProps) =>
+                            codelist.utils.getCode(EListName.RELEVANS, relevans.value)
                           )
                         )
                       }}

@@ -98,11 +98,10 @@ const GjenbrukEtterlevelseDokumentasjonForm: FunctionComponent<TProps> = ({
   )
   const gjeldendeEgenskaperIndexes: number[] = relevansOptions
     .map((_relevans: IGetParsedOptionsProps, index: number) => index)
-    .filter(
-      (index: number) =>
-        !etterlevelseDokumentasjon.irrelevansFor.some(
-          (irrelevans: ICode) => irrelevans.code === relevansOptions[index].value
-        )
+    .filter((index: number) =>
+      etterlevelseDokumentasjon.relevantFor.some(
+        (relevans: ICode) => relevans.code === relevansOptions[index].value
+      )
     )
 
   const formRef: RefObject<any> = useRef(undefined)
@@ -156,7 +155,7 @@ const GjenbrukEtterlevelseDokumentasjonForm: FunctionComponent<TProps> = ({
   return (
     <Formik
       initialValues={etterlevelseDokumentasjonWithRelationMapToFormVal({
-        irrelevansFor: etterlevelseDokumentasjon.irrelevansFor,
+        relevantFor: etterlevelseDokumentasjon.relevantFor,
         prioritertKravNummer: etterlevelseDokumentasjon.prioritertKravNummer,
         behandlinger: etterlevelseDokumentasjon.behandlinger,
         behandlingIds: etterlevelseDokumentasjon.behandlingIds,

@@ -46,7 +46,7 @@ public class EtterlevelseDokumentasjonGraphQlResponse extends EtterlevelseDokume
                 .gjenbrukBeskrivelse(eDokData.getGjenbrukBeskrivelse())
                 .tilgjengeligForGjenbruk(eDokData.isTilgjengeligForGjenbruk())
                 .behandlingIds(eDokData.getBehandlingIds() != null ? copyOf(eDokData.getBehandlingIds()) : List.of())
-                .irrelevansFor(etterlevelseDokumentasjon.irrelevantForAsCodes())
+                .relevantFor(etterlevelseDokumentasjon.relevantForAsCodes())
                 .prioritertKravNummer(eDokData.getPrioritertKravNummer() != null ? copyOf(etterlevelseDokumentasjon.getPrioritertKravNummer()) : List.of())
                 .forGjenbruk(eDokData.isForGjenbruk())
                 .teams(eDokData.getTeams() != null ? copyOf(eDokData.getTeams()) : List.of())

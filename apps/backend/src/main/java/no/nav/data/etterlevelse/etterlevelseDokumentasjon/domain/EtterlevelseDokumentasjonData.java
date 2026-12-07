@@ -52,7 +52,7 @@ public class EtterlevelseDokumentasjonData {
 
     private NomOrganisering nomOrganisering;
 
-    private List<String> irrelevansFor;
+    private List<String> relevantFor;
     private List<String> prioritertKravNummer;
     @JsonProperty("Risikovurderinger")
     private List<String> Risikovurderinger; // Inneholder både lenke og beskrivelse, formattert som markdown

@@ -156,7 +156,7 @@ classDiagram
         +List~String~ risikoeiere
         +List~String~ behandlingIds
         +Boolean behandlerPersonopplysninger
-        +List~IrrelevansFor~ irrelevansFor
+        +List~RelevantFor~ relevantFor
         +Integer etterlevelseNummer
         +List~String~ ardoqSystemIds
     }
@@ -603,7 +603,7 @@ excluded from the denominator.
 ### 3. Vurdere behov for PVK
 
 Only documents that are **relevant for personopplysninger** are included (documents where
-`irrelevansFor` contains `PERSONOPPLYSNINGER` are excluded entirely from this figure). For each
+`relevantFor` does not contain `PERSONOPPLYSNINGER` are excluded entirely from this figure). For each
 remaining document, the first `PvkDokument` linked to it (if any) is inspected:
 
 | Status shown              | Condition                                                                                                                                                  |

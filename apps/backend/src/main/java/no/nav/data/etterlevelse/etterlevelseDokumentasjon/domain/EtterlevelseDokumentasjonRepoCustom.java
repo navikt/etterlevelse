@@ -23,10 +23,10 @@ public class EtterlevelseDokumentasjonRepoCustom {
     private final JpaRepository<EtterlevelseDokumentasjon, UUID> repository;
     private final NamedParameterJdbcTemplate jdbcTemplate;
 
-    public List<EtterlevelseDokumentasjon> findByIrrelevans(List<String> codes) {
-        var query = "select id from etterlevelse_dokumentasjon where data -> 'irrelevansFor' ??| array[ :irrelevans ] ";
+    public List<EtterlevelseDokumentasjon> findByRelevantFor(List<String> codes) {
+        var query = "select id from etterlevelse_dokumentasjon where data -> 'relevantFor' ??| array[ :relevantFor ] ";
         var par = new MapSqlParameterSource();
-        par.addValue("irrelevans", codes);
+        par.addValue("relevantFor", codes);
         return fetch(jdbcTemplate.queryForList(query, par));
     }
 
@@ -52,13 +52,12 @@ public class EtterlevelseDokumentasjonRepoCustom {
     }
 
     public List<EtterlevelseDokumentasjon> findByKravRelevans(List<String> kravRelevans) {
-        var query = "select id from etterlevelse_dokumentasjon where not data -> 'irrelevansFor' @> to_jsonb(array[ :kravRelevans ])";
-        var par = new MapSqlParameterSource();
         if (kravRelevans.isEmpty()) {
-            par.addValue("kravRelevans", "");
-        } else {
-            par.addValue("kravRelevans", kravRelevans);
+            return repository.findAll();
         }
+        var query = "select id from etterlevelse_dokumentasjon where data -> 'relevantFor' ??| array[ :kravRelevans ]";
+        var par = new MapSqlParameterSource();
+        par.addValue("kravRelevans", kravRelevans);
         return fetch(jdbcTemplate.queryForList(query, par));
     }
 
@@ -67,7 +66,7 @@ public class EtterlevelseDokumentasjonRepoCustom {
         var par = new MapSqlParameterSource();
 
         if (filter.getRelevans() != null && !filter.getRelevans().isEmpty()) {
-            query += " and NOT data -> 'irrelevansFor' @> to_jsonb(array[ :relevans ]) ";
+            query += " and data -> 'relevantFor' ??| array[ :relevans ] ";
             par.addValue("relevans", filter.getRelevans());
         }
 

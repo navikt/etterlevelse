@@ -87,7 +87,7 @@ public class DashboardTableResponse {
                 .avdelingNavn(Objects.equals(avdelingNavn, "") ? "Ikke valgt avdeling" : avdelingNavn)
                 .seksjoner(nom != null ? nom.getSeksjoner() : null)
                 .enheter(nom != null ? nom.getEnheter() : null)
-                .behandlerPersonopplysninger(etterlevelseDokumentasjonResponse.getIrrelevansFor().stream().noneMatch(c -> "PERSONOPPLYSNINGER".equals(c.getCode())))
+                .behandlerPersonopplysninger(etterlevelseDokumentasjonResponse.getRelevantFor().stream().anyMatch(c -> "PERSONOPPLYSNINGER".equals(c.getCode())))
                 .build();
     }
 }

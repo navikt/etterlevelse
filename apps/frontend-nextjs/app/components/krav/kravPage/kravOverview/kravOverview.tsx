@@ -1,5 +1,4 @@
-import { InformationSquareIcon } from '@navikt/aksel-icons'
-import { BodyLong, BodyShort, Heading } from '@navikt/ds-react'
+import { BodyShort, Heading } from '@navikt/ds-react'
 import { FunctionComponent } from 'react'
 import { LoadingSkeleton } from '@/components/common/loadingSkeleton/loadingSkeletonComponent'
 import StatusTag from '@/components/common/statusTag/statusTagComponent'
@@ -29,13 +28,6 @@ export const KravOverview: FunctionComponent<TProps> = ({ kravLoading, krav }) =
             </Heading>
 
             {krav && <StatusTag status={krav.status} />}
-
-            {krav?.varselMelding && (
-              <div className='w-fit flex justify-center items-center mt-5'>
-                <InformationSquareIcon fontSize='1.5rem' />
-                <BodyLong className='ml-1'>{krav.varselMelding}</BodyLong>
-              </div>
-            )}
           </div>
         </div>
       </div>

@@ -208,7 +208,7 @@ public class PvkDokumentToDoc {
         doc.newLine();
 
         doc.addHeading3("Vurdering av behov for PVK");
-        if (etterlevelseDokumentasjonResponse.getIrrelevansFor().stream().map(CodelistResponse::getCode).toList().contains("PERSONOPPLYSNINGER")) {
+        if (!etterlevelseDokumentasjonResponse.getRelevantFor().stream().map(CodelistResponse::getCode).toList().contains("PERSONOPPLYSNINGER")) {
             doc.addText("Dokumentasjonen behandler ikke personopplysninger.");
             doc.pageBreak();
         } else {

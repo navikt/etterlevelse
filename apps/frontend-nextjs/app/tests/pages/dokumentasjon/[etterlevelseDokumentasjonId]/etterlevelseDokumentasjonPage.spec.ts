@@ -180,7 +180,14 @@ test.describe('Som en admin bruker skal jeg kunne', () => {
               },
             ],
             varslingsadresser: [{ type: 'EPOST', adresse: oppretteEtterlevelsesdokument.email }],
-            irrelevansFor: [],
+            relevantFor: [
+              {
+                list: 'RELEVANS',
+                code: 'BEHANDLER_PERSONOPPLYSNINGER',
+                shortName: EEtterlevelseDokumentFormConstants.BEHANDLER_PERSONOPPLYSNINGER,
+                description: 'Etterlevelsen behandler personopplysninger',
+              },
+            ],
             prioritertKravNummer: [],
             risikovurderinger: [oppretteEtterlevelsesdokument.riskAssessment],
             p360Recno: 12345,
@@ -423,7 +430,14 @@ test.describe('Som en admin bruker skal jeg kunne', () => {
               etterlevelseDokumentVersjon: 1,
               prioritertKravNummer: [visibleRequirements[0].number.toString()],
               nomOrganisering: mockNomOrganisering,
-              irrelevansFor: [],
+              relevantFor: [
+                {
+                  list: 'RELEVANS',
+                  code: 'BEHANDLER_PERSONOPPLYSNINGER',
+                  shortName: EEtterlevelseDokumentFormConstants.BEHANDLER_PERSONOPPLYSNINGER,
+                  description: 'Etterlevelsen behandler personopplysninger',
+                },
+              ],
               hasCurrentUserAccess: true,
             },
           })
@@ -893,7 +907,14 @@ test.describe('Tilgang til etterlevelsesdokumentasjon for alle brukerroller', ()
               teamsData: [],
               risikoeiere: [],
               risikoeiereData: [],
-              irrelevansFor: [],
+              relevantFor: [
+                {
+                  list: 'RELEVANS',
+                  code: 'BEHANDLER_PERSONOPPLYSNINGER',
+                  shortName: EEtterlevelseDokumentFormConstants.BEHANDLER_PERSONOPPLYSNINGER,
+                  description: 'Etterlevelsen behandler personopplysninger',
+                },
+              ],
               varslingsadresser: [{ type: 'EPOST', adresse: oppretteEtterlevelsesdokument.email }],
               hasCurrentUserAccess: false,
             },
