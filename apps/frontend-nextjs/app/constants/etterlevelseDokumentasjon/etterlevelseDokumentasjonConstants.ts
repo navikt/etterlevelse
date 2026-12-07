@@ -34,7 +34,7 @@ export interface IEtterlevelseDokumentasjon {
   gjenbrukBeskrivelse: string
   behandlingIds: string[]
   dpBehandlingIds: string[]
-  irrelevansFor: ICode[]
+  relevantFor: ICode[]
   prioritertKravNummer: string[]
   etterlevelseNummer: number
   teams: string[]

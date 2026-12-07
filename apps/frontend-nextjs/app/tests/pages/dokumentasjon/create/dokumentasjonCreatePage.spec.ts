@@ -353,7 +353,14 @@ test.describe('Tilgang til etterlevelsesdokumentasjon for alle brukerroller', ()
               teamsData: [],
               risikoeiere: [],
               risikoeiereData: [],
-              irrelevansFor: [],
+              relevantFor: [
+                {
+                  list: 'RELEVANS',
+                  code: 'BEHANDLER_PERSONOPPLYSNINGER',
+                  shortName: EEtterlevelseDokumentFormConstants.BEHANDLER_PERSONOPPLYSNINGER,
+                  description: 'Etterlevelsen behandler personopplysninger',
+                },
+              ],
               varslingsadresser: [{ type: 'EPOST', adresse: oppretteEtterlevelsesdokument.email }],
               hasCurrentUserAccess: false,
             },
