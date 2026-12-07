@@ -97,7 +97,15 @@ export const KravInfoView: FunctionComponent<IProps> = ({
 
                         {tilligereKravVersjon.kravStatus === EKravStatus.AKTIV ||
                           (tilligereKravVersjon.kravStatus === EKravStatus.UTGAATT && (
-                            <StatusTag status={tilligereKravVersjon.kravStatus} />
+                            <StatusTag
+                              status={tilligereKravVersjon.kravStatus}
+                              small={true}
+                              variant={
+                                tilligereKravVersjon.kravStatus === EKravStatus.UTGAATT
+                                  ? 'warning'
+                                  : undefined
+                              }
+                            />
                           ))}
                       </div>
                     )}
