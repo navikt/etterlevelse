@@ -1092,10 +1092,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@navikt/ds-tailwind@npm:^8.23.2":
-  version: 8.23.2
-  resolution: "@navikt/ds-tailwind@npm:8.23.2"
-  checksum: 10c0/46cf8a8d6f6f9ef3cd71224edcbf4fc42e941ce7c037bb89b3ce52aa80b1877aa80604448727114dc566c4df5f717e6b667d0f80411f706f36e007b6e245836f
+"@navikt/ds-tailwind@npm:^8.24.0":
+  version: 8.24.0
+  resolution: "@navikt/ds-tailwind@npm:8.24.0"
+  checksum: 10c0/66f197da9239b9c5d3ede98e6b8e0351002e18190a6b96baa9a4c2db1481a96a0ec75386e3dec2b861c1eb9cd536022c181177f1b5a99b5a268338c3b1b0b1dc
   languageName: node
   linkType: hard
 
@@ -3931,7 +3931,7 @@ __metadata:
     "@navikt/analytics-types": "npm:^0.0.13"
     "@navikt/ds-css": "npm:^8.23.2"
     "@navikt/ds-react": "npm:^8.23.2"
-    "@navikt/ds-tailwind": "npm:^8.23.2"
+    "@navikt/ds-tailwind": "npm:^8.24.0"
     "@next/eslint-plugin-next": "npm:^16.4.6"
     "@playwright/test": "npm:^1.65.1"
     "@tailwindcss/postcss": "npm:^4.3.5"
