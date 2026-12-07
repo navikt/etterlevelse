@@ -50,7 +50,7 @@ export const KravInfoView: FunctionComponent<IProps> = ({
             krav.begreper.length !== 0 &&
             krav.begreper.map((begrep, index) => (
               <div className='max-w-2xl' key={`begrep_${index}`}>
-                <BodyShort className='break-words'>
+                <BodyShort className='wrap-break-word'>
                   <ExternalLink href={termUrl(begrep.id)}>{begrep.navn}</ExternalLink>
                 </BodyShort>
               </div>
@@ -62,7 +62,7 @@ export const KravInfoView: FunctionComponent<IProps> = ({
         <LabelAboveContent header title='Relasjoner til andre krav'>
           {krav.kravRelasjoner.map((kravRelasjon: IKrav, index: number) => (
             <div className='max-w-2xl' key={`kravRelasjon${index}`}>
-              <BodyShort className='break-words'>
+              <BodyShort className='wrap-break-word'>
                 <ExternalLink
                   href={`${kravUrl}/${kravRelasjon.id}`}
                 >{`K${kravRelasjon.kravNummer}.${kravRelasjon.kravVersjon}`}</ExternalLink>{' '}
@@ -82,25 +82,28 @@ export const KravInfoView: FunctionComponent<IProps> = ({
       {alleKravVersjonerUtenUtkast.length !== 0 && krav.kravVersjon > 1 && (
         <LabelWrapper>
           <LabelAboveContent title='Tidligere versjoner' header>
-            {alleKravVersjonerUtenUtkast.map((kravRelasjon: IKravVersjon, index: number) => (
-              <div key={`${kravRelasjon.kravStatus}_${index}`}>
-                {kravRelasjon.kravVersjon &&
-                  parseInt(kravRelasjon.kravVersjon.toString()) < krav.kravVersjon && (
-                    <div
-                      key={`kravVersjon_list_${index}`}
-                      className='wrap-break-word flex gap-2 items-center'
-                    >
-                      <ExternalLink
-                        href={`${kravUrl}/${kravRelasjon.kravNummer}/${kravRelasjon.kravVersjon}`}
-                      >{`K${kravRelasjon.kravNummer}.${kravRelasjon.kravVersjon}`}</ExternalLink>
+            {alleKravVersjonerUtenUtkast.map(
+              (tilligereKravVersjon: IKravVersjon, index: number) => (
+                <div key={`${tilligereKravVersjon.kravStatus}_${index}`}>
+                  {tilligereKravVersjon.kravVersjon &&
+                    parseInt(tilligereKravVersjon.kravVersjon.toString()) < krav.kravVersjon && (
+                      <div
+                        key={`kravVersjon_list_${index}`}
+                        className='wrap-break-word flex gap-2 items-center'
+                      >
+                        <ExternalLink
+                          href={`${kravUrl}/${tilligereKravVersjon.kravNummer}/${tilligereKravVersjon.kravVersjon}`}
+                        >{`K${tilligereKravVersjon.kravNummer}.${tilligereKravVersjon.kravVersjon}`}</ExternalLink>
 
-                      {kravRelasjon.kravStatus === EKravStatus.AKTIV && (
-                        <StatusTag status={kravRelasjon.kravStatus} />
-                      )}
-                    </div>
-                  )}
-              </div>
-            ))}
+                        {tilligereKravVersjon.kravStatus === EKravStatus.AKTIV ||
+                          (tilligereKravVersjon.kravStatus === EKravStatus.UTGAATT && (
+                            <StatusTag status={tilligereKravVersjon.kravStatus} />
+                          ))}
+                      </div>
+                    )}
+                </div>
+              )
+            )}
             {krav.versjonEndringer && (
               <div className='my-8'>
                 <Label size='medium'>Dette er nytt fra forrige versjon</Label>
