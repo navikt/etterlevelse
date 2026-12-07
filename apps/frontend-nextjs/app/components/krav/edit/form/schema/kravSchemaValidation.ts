@@ -20,7 +20,7 @@ const checkIfHensiktHasValue = (hensikt: string): boolean => {
 
 const hensiktCheck = yup.string().test({
   name: 'hensiktCheck',
-  message: 'Du må oppgi et hensikt til kravet',
+  message: 'Du må oppgi en hensikt med kravet',
   test: function (hensikt) {
     const { parent } = this
     return activeStatusValueValidation(parent.status, checkIfHensiktHasValue(hensikt as string))
