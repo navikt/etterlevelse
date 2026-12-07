@@ -2,7 +2,7 @@
 
 import { BodyShort, Button, Heading, LocalAlert, Radio, RadioGroup } from '@navikt/ds-react'
 import { AxiosError } from 'axios'
-import { Field, FieldProps, Form, Formik } from 'formik'
+import { Field, FieldProps, Formik } from 'formik'
 import moment from 'moment'
 import { FunctionComponent, RefObject, useContext, useState } from 'react'
 import { getPvkDokument } from '@/api/pvkDokument/pvkDokumentApi'
@@ -12,6 +12,7 @@ import {
   mapPvoTilbakemeldingToFormValue,
   updatePvoTilbakemelding,
 } from '@/api/pvoTilbakemelding/pvoTilbakemeldingApi'
+import { Form } from '@/components/common/form/Form'
 import { TextAreaField } from '@/components/common/textAreaField/textAreaField'
 import { bypassUnsavedGuard } from '@/components/common/unsavedChangesGuard/unsavedChangesGuard'
 import { IEtterlevelseDokumentasjon } from '@/constants/etterlevelseDokumentasjon/etterlevelseDokumentasjonConstants'

@@ -16,13 +16,13 @@ import {
   FieldArray,
   FieldArrayRenderProps,
   FieldProps,
-  Form,
   Formik,
   FormikErrors,
   getIn,
 } from 'formik'
 import _ from 'lodash'
 import { FunctionComponent, RefObject, useEffect, useRef, useState } from 'react'
+import { Form } from '@/components/common/form/Form'
 import {
   EKonsekvensType,
   ESporsmalType,

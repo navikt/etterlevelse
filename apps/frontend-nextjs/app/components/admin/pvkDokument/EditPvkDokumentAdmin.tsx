@@ -1,7 +1,7 @@
 'use client'
 
 import { Button, LocalAlert, Modal, Radio, RadioGroup } from '@navikt/ds-react'
-import { Field, FieldProps, Form, Formik } from 'formik'
+import { Field, FieldProps, Formik } from 'formik'
 import { FunctionComponent, useEffect, useState } from 'react'
 import {
   getPvkDokument,
@@ -11,6 +11,7 @@ import {
 import pvkBehovSchema from '@/components/PVK/form/pvkBehovSchema'
 import { CenteredLoader } from '@/components/common/centeredLoader/centeredLoader'
 import { FieldWrapper } from '@/components/common/fieldWrapper/fieldWrapper'
+import { Form } from '@/components/common/form/Form'
 import { TextAreaField } from '@/components/common/textAreaField/textAreaField'
 import {
   EPvkVurdering,

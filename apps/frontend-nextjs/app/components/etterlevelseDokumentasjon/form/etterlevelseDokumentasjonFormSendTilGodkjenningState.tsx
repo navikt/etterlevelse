@@ -17,7 +17,7 @@ import {
   Table,
   TextField,
 } from '@navikt/ds-react'
-import { FieldArray, FieldArrayRenderProps, Form, Formik, getIn } from 'formik'
+import { FieldArray, FieldArrayRenderProps, Formik, getIn } from 'formik'
 import _ from 'lodash'
 import { usePathname, useRouter } from 'next/navigation'
 import {
@@ -45,6 +45,7 @@ import DataTextWrapper from '@/components/common/DataTextWrapper/DataTextWrapper
 import { DropdownIndicator } from '@/components/common/dropdownIndicator/dropdownIndicator'
 import { ExternalLink } from '@/components/common/externalLink/externalLink'
 import { FieldWrapper } from '@/components/common/fieldWrapper/fieldWrapper'
+import { Form } from '@/components/common/form/Form'
 import LabelWithTooltip, {
   LabelWithDescription,
 } from '@/components/common/labelWithoTootip.tsx/LabelWithTooltip'

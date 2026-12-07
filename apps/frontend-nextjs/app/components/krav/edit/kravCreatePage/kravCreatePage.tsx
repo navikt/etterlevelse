@@ -1,11 +1,12 @@
 'use client'
 
 import { Heading, Loader } from '@navikt/ds-react'
-import { Form, Formik } from 'formik'
+import { Formik } from 'formik'
 import { AppRouterInstance } from 'next/dist/shared/lib/app-router-context.shared-runtime'
 import { useRouter } from 'next/navigation'
 import { RefObject, useContext, useRef, useState } from 'react'
 import { createKrav, kravMapToFormVal } from '@/api/krav/kravApi'
+import { Form } from '@/components/common/form/Form'
 import { TextAreaField } from '@/components/common/textAreaField/textAreaField'
 import { UnsavedChangesGuard } from '@/components/common/unsavedChangesGuard/unsavedChangesGuard'
 import { kravCreateValidation } from '@/components/krav/edit/form/schema/kravSchemaValidation'

@@ -150,6 +150,8 @@ test.describe('Som en admin bruker skal jeg kunne', () => {
     await context.route('**/nom/enhet/seksjon/seksjon-1', async (route) => {
       await route.fulfill({ json: [] })
     })
+    await context.route('**/nom/linjer', (route) => route.fulfill({ json: [] }))
+    await context.route('**/nom/underenheter/*', (route) => route.fulfill({ json: [] }))
     await context.route('**/etterlevelsedokumentasjon', async (route) => {
       expect(route.request().method()).toBe('POST')
       expect(route.request().postDataJSON()).toMatchObject({
@@ -224,6 +226,17 @@ test.describe('Som en admin bruker skal jeg kunne', () => {
 
     await page.goto(`${frontendUrl}/dokumentasjon/create`, { waitUntil: 'domcontentloaded' })
 
+    await page.evaluate(() => {
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' && event.target instanceof HTMLElement) {
+          const target = event.target
+          setTimeout(() => {
+            target.dataset.enterPrevented = String(event.defaultPrevented)
+          }, 0)
+        }
+      })
+    })
+
     const titleField = page.getByLabel('Navngi det nye dokumentet ditt')
     const relevanceCheckbox = page.getByRole('checkbox', {
       name: EEtterlevelseDokumentFormConstants.BEHANDLER_PERSONOPPLYSNINGER,
@@ -231,6 +244,11 @@ test.describe('Som en admin bruker skal jeg kunne', () => {
 
     await expect(relevanceCheckbox).toBeVisible()
     await relevanceCheckbox.check()
+    await titleField.fill('Første linje')
+    await titleField.press('End')
+    await titleField.press('Enter')
+    await expect(titleField).toHaveValue('Første linje\n')
+    await expect(titleField).toHaveAttribute('data-enter-prevented', 'false')
     await titleField.fill(oppretteEtterlevelsesdokument.title)
     await page
       .locator('#beskrivelse')
@@ -239,7 +257,10 @@ test.describe('Som en admin bruker skal jeg kunne', () => {
     await page.waitForTimeout(750)
 
     await page.getByRole('button', { name: 'Hva hvis jeg ikke finner person' }).click()
-    await page.getByLabel('Skriv inn Nav ident dersom du ikke finner person over').fill(mockIdent)
+    const identField = page.getByLabel('Skriv inn Nav ident dersom du ikke finner person over')
+    await identField.fill(mockIdent)
+    await identField.press('Enter')
+    await expect(identField).toHaveAttribute('data-enter-prevented', 'true')
     await page.locator('#resourcesData').getByRole('button', { name: 'Legg til' }).click()
 
     await page.getByRole('button', { name: 'Legg til epost' }).click()
@@ -251,11 +272,26 @@ test.describe('Som en admin bruker skal jeg kunne', () => {
     const lineCompliance = page.getByRole('radiogroup', {
       name: 'Hvem har ansvar for etterlevelsen?',
     })
-    await expect(
-      lineCompliance.getByRole('radio', { name: 'Direktoratet', exact: true })
-    ).toBeChecked()
-    await page.getByRole('combobox', { name: 'Seksjon', exact: true }).selectOption('seksjon-1')
-    await page.getByRole('button', { name: 'Opprett', exact: true }).click()
+    const directorateRadio = lineCompliance.getByRole('radio', {
+      name: 'Direktoratet',
+      exact: true,
+    })
+    const lineRadio = lineCompliance.getByRole('radio', { name: 'Linje', exact: true })
+    await expect(directorateRadio).toBeChecked()
+    await directorateRadio.press('Enter')
+    await expect(directorateRadio).toHaveAttribute('data-enter-prevented', 'true')
+    await lineRadio.focus()
+    await lineRadio.press('Space')
+    await expect(lineRadio).toBeChecked()
+    await lineRadio.press('ArrowLeft')
+    await expect(directorateRadio).toBeChecked()
+    const sectionSelect = page.getByRole('combobox', { name: 'Seksjon', exact: true })
+    await sectionSelect.selectOption('seksjon-1')
+    await sectionSelect.press('Enter')
+    await expect(sectionSelect).toHaveAttribute('data-enter-prevented', 'true')
+    await expect(page.getByRole('button', { name: 'Seksjon 1 slett', exact: true })).toBeVisible()
+    await expect(page).toHaveURL(`${frontendUrl}/dokumentasjon/create`)
+    await page.getByRole('button', { name: 'Opprett', exact: true }).press('Enter')
 
     await expect(page).toHaveURL(`${frontendUrl}/dokumentasjon/${oppretteEtterlevelsesdokument.id}`)
     await expect(

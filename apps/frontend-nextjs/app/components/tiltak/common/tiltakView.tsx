@@ -2,11 +2,12 @@
 
 import { PencilIcon } from '@navikt/aksel-icons'
 import { Button, Checkbox, CheckboxGroup, InlineMessage, List, Modal } from '@navikt/ds-react'
-import { Field, FieldProps, Form, Formik } from 'formik'
+import { Field, FieldProps, Formik } from 'formik'
 import moment from 'moment'
 import { FunctionComponent, useState } from 'react'
 import { mapTiltakToFormValue, updateTiltak } from '@/api/tiltak/tiltakApi'
 import { ExternalLink } from '@/components/common/externalLink/externalLink'
+import { Form } from '@/components/common/form/Form'
 import {
   ReadOnlyField,
   ReadOnlyFieldBool,

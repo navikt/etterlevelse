@@ -1,8 +1,9 @@
 'use client'
 
 import { Button, Chips, Select, VStack } from '@navikt/ds-react'
-import { Field, FieldProps, Form, Formik } from 'formik'
+import { Field, FieldProps, Formik } from 'formik'
 import { RefObject, useState } from 'react'
+import { Form } from '@/components/common/form/Form'
 import {
   IRisikoscenario,
   ITiltakRisikoscenarioRelasjon,

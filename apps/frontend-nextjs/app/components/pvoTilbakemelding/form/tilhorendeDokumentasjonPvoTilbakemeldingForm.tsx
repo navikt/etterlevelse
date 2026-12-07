@@ -2,7 +2,7 @@
 
 import { BodyShort, Button, LocalAlert } from '@navikt/ds-react'
 import { AxiosError } from 'axios'
-import { Form, Formik } from 'formik'
+import { Formik } from 'formik'
 import moment from 'moment'
 import { FunctionComponent, RefObject, useContext, useState } from 'react'
 import { getPvkDokument } from '@/api/pvkDokument/pvkDokumentApi'
@@ -12,6 +12,7 @@ import {
   mapPvoTilbakemeldingToFormValue,
   updatePvoTilbakemelding,
 } from '@/api/pvoTilbakemelding/pvoTilbakemeldingApi'
+import { Form } from '@/components/common/form/Form'
 import { bypassUnsavedGuard } from '@/components/common/unsavedChangesGuard/unsavedChangesGuard'
 import { TEtterlevelseDokumentasjonQL } from '@/constants/etterlevelseDokumentasjon/etterlevelseDokumentasjonConstants'
 import { EPvkDokumentStatus } from '@/constants/etterlevelseDokumentasjon/personvernkonsekvensevurdering/personvernkonsekvensevurderingConstants'

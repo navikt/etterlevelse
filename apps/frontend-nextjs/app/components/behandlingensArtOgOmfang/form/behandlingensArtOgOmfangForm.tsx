@@ -12,7 +12,7 @@ import {
   Modal,
   ReadMore,
 } from '@navikt/ds-react'
-import { Field, FieldProps, Form, Formik } from 'formik'
+import { Field, FieldProps, Formik } from 'formik'
 import { FunctionComponent, RefObject, useState } from 'react'
 import {
   createBehandlingensArtOgOmfang,
@@ -22,6 +22,7 @@ import {
 } from '@/api/behandlingensArtOgOmfang/behandlingensArtOgOmfangApi'
 import { getPvkDokumentByEtterlevelseDokumentId } from '@/api/pvkDokument/pvkDokumentApi'
 import InfoChangesMadeAfterApproval from '@/components/PVK/common/infoChangesMadeAfterApproval'
+import { Form } from '@/components/common/form/Form'
 import { BoolField } from '@/components/common/inputs'
 import { TextAreaField } from '@/components/common/textAreaField/textAreaField'
 import { UnsavedChangesGuard } from '@/components/common/unsavedChangesGuard/unsavedChangesGuard'

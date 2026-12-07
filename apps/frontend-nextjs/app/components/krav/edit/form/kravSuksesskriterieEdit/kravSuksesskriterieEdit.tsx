@@ -81,7 +81,7 @@ const AddSuksessKriterieButton: FunctionComponent<TAddSuksessKriterieButtonProps
           id: nextId(suksesskriterier),
           navn: '',
           beskrivelse: '',
-          behovForBegrunnelse: 'true',
+          behovForBegrunnelse: true,
           deaktiverteSuksesskriterieStatus: [],
           oppfyltStatusFlyt: env.isDev
             ? ESuksesskriteriumFlyt.UNDEFINED
@@ -95,6 +95,7 @@ const AddSuksessKriterieButton: FunctionComponent<TAddSuksessKriterieButtonProps
             ? ESuksesskriteriumFlyt.UNDEFINED
             : ESuksesskriteriumFlyt.INGEN_KONSEKVENS,
           hopperOverTilSuksesskriterieIndexForIkkeRelevantFlyt: undefined,
+          egenDefinertSporsmaler: [],
         })
       }
     >

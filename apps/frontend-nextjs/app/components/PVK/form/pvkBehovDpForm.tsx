@@ -15,15 +15,7 @@ import {
   RadioGroup,
   ReadMore,
 } from '@navikt/ds-react'
-import {
-  Field,
-  FieldArray,
-  FieldArrayRenderProps,
-  FieldProps,
-  Form,
-  Formik,
-  FormikHelpers,
-} from 'formik'
+import { Field, FieldArray, FieldArrayRenderProps, FieldProps, Formik, FormikHelpers } from 'formik'
 import { useRouter } from 'next/navigation'
 import { FunctionComponent, RefObject, useContext, useRef, useState } from 'react'
 import {
@@ -34,6 +26,7 @@ import {
 } from '@/api/pvkDokument/pvkDokumentApi'
 import { ExternalLink } from '@/components/common/externalLink/externalLink'
 import { FieldWrapper } from '@/components/common/fieldWrapper/fieldWrapper'
+import { Form } from '@/components/common/form/Form'
 import { Markdown } from '@/components/common/markdown/markdown'
 import { TextAreaField } from '@/components/common/textAreaField/textAreaField'
 import { UnsavedChangesGuard } from '@/components/common/unsavedChangesGuard/unsavedChangesGuard'

@@ -1,9 +1,10 @@
 'use client'
 
 import { Button, Heading, Loader, Radio, RadioGroup } from '@navikt/ds-react'
-import { Field, FieldProps, Form, Formik, FormikProps } from 'formik'
+import { Field, FieldProps, Formik, FormikProps } from 'formik'
 import { Dispatch, FunctionComponent, SetStateAction, useEffect, useState } from 'react'
 import { createMelding, mapMeldingToFormValue, updateMelding } from '@/api/melding/meldingApi'
+import { Form } from '@/components/common/form/Form'
 import { TextAreaField } from '@/components/common/textAreaField/textAreaField'
 import { EMeldingStatus, EMeldingType, IMelding } from '@/constants/admin/message/messageConstants'
 import { EAlertType } from '@/constants/commonConstants'

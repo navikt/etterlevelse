@@ -13,7 +13,7 @@ import {
   LocalAlert,
   Modal,
 } from '@navikt/ds-react'
-import { Form, Formik, FormikErrors, FormikProps, validateYupSchema, yupToFormErrors } from 'formik'
+import { Formik, FormikErrors, FormikProps, validateYupSchema, yupToFormErrors } from 'formik'
 import _ from 'lodash'
 import moment from 'moment'
 import { useRouter } from 'next/navigation'
@@ -23,6 +23,7 @@ import {
   getEtterlevelserByEtterlevelseDokumentasjonIdKravNumber,
   mapEtterlevelseToFormValue,
 } from '@/api/etterlevelse/etterlevelseApi'
+import { Form } from '@/components/common/form/Form'
 import { DateField } from '@/components/common/inputs'
 import {
   UnsavedChangesGuard,

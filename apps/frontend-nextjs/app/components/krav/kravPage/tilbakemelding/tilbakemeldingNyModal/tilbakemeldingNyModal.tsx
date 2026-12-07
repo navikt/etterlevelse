@@ -14,10 +14,11 @@ import {
   Modal,
   Tooltip,
 } from '@navikt/ds-react'
-import { Field, FieldProps, Form, Formik } from 'formik'
+import { Field, FieldProps, Formik } from 'formik'
 import { useState } from 'react'
 import * as yup from 'yup'
 import { createNewTilbakemelding } from '@/api/krav/tilbakemelding/tilbakemeldingApi'
+import { Form } from '@/components/common/form/Form'
 import { Markdown } from '@/components/common/markdown/markdown'
 import { TextAreaField } from '@/components/common/textAreaField/textAreaField'
 import { SlackChannelSearch } from '@/components/varslingsadresse/slackChannelSearch/slackChannelSearch'

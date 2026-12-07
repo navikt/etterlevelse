@@ -10,7 +10,7 @@ import {
   Loader,
   LocalAlert,
 } from '@navikt/ds-react'
-import { Form, Formik, validateYupSchema, yupToFormErrors } from 'formik'
+import { Formik, validateYupSchema, yupToFormErrors } from 'formik'
 import _ from 'lodash'
 import { useParams, useRouter } from 'next/navigation'
 import { RefObject, useContext, useEffect, useRef, useState } from 'react'
@@ -24,6 +24,7 @@ import {
 } from '@/api/behandlingensLivslop/behandlingensLivslopApi'
 import { useEtterlevelseDokumentasjon } from '@/api/etterlevelseDokumentasjon/etterlevelseDokumentasjonApi'
 import { getPvkDokumentByEtterlevelseDokumentId } from '@/api/pvkDokument/pvkDokumentApi'
+import { Form } from '@/components/common/form/Form'
 import { IBehandlingensLivslopRequest } from '@/constants/behandlingensLivslop/behandlingensLivslop'
 import { IBreadCrumbPath } from '@/constants/commonConstants'
 import { IBehandlingensLivslop } from '@/constants/etterlevelseDokumentasjon/behandlingensLivslop/behandlingensLivslopConstants'

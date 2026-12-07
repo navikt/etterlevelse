@@ -2,7 +2,7 @@
 
 import { useQuery } from '@apollo/client/react'
 import { BodyLong, Button, FormSummary, Heading, Label, List, LocalAlert } from '@navikt/ds-react'
-import { Form, Formik } from 'formik'
+import { Formik } from 'formik'
 import { useParams } from 'next/navigation'
 import { RefObject, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import {
@@ -20,6 +20,7 @@ import {
 } from '@/api/pvkDokument/pvkDokumentApi'
 import DataTextWrapper from '@/components/common/DataTextWrapper/DataTextWrapper'
 import { CenteredLoader } from '@/components/common/centeredLoader/centeredLoader'
+import { Form } from '@/components/common/form/Form'
 import { Markdown } from '@/components/common/markdown/markdown'
 import { TextAreaField } from '@/components/common/textAreaField/textAreaField'
 import { UnsavedChangesGuard } from '@/components/common/unsavedChangesGuard/unsavedChangesGuard'

@@ -11,7 +11,7 @@ import {
   Radio,
   RadioGroup,
 } from '@navikt/ds-react'
-import { Field, FieldProps, Form, Formik } from 'formik'
+import { Field, FieldProps, Formik } from 'formik'
 import { FunctionComponent, RefObject, useEffect, useRef, useState } from 'react'
 import { getPvkDokument } from '@/api/pvkDokument/pvkDokumentApi'
 import {
@@ -19,6 +19,7 @@ import {
   mapRisikoscenarioToFormValue,
   updateRisikoscenario,
 } from '@/api/risikoscenario/risikoscenarioApi'
+import { Form } from '@/components/common/form/Form'
 import { FormError } from '@/components/common/modalSchema/formError/formError'
 import { TextAreaField } from '@/components/common/textAreaField/textAreaField'
 import AlertPvoUnderArbeidModal from '@/components/pvoTilbakemelding/common/alertPvoUnderArbeidModal'

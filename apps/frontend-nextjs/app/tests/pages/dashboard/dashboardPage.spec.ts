@@ -158,6 +158,25 @@ test.beforeEach(async ({ page }) => {
   })
 })
 
+test('department search still adds and removes filters using Enter', async ({ page }) => {
+  await page.goto(`${frontendUrl}/dashboard/${avdelingId}`, { waitUntil: 'domcontentloaded' })
+  const table = page.getByRole('table', { name: 'Etterlevelsesdokumenter' })
+  await expect(table.getByRole('link', { name: 'E100.1 Alpha' })).toBeVisible()
+  await expect(table.getByRole('link', { name: 'E200.2 Beta' })).toBeVisible()
+
+  const search = page.getByRole('searchbox', {
+    name: 'Søk etter team, personer eller dokumentnavn',
+  })
+  await search.fill('Alpha')
+  await search.press('Enter')
+
+  await expect(search).toHaveValue('')
+  await expect(table.getByRole('link', { name: 'E100.1 Alpha' })).toBeVisible()
+  await expect(table.getByRole('link', { name: 'E200.2 Beta' })).toHaveCount(0)
+  await page.getByRole('button', { name: 'Alpha slett', exact: true }).press('Enter')
+  await expect(table.getByRole('link', { name: 'E200.2 Beta' })).toBeVisible()
+})
+
 for (const path of [
   `/dashboard/${avdelingId}`,
   `/dashboard/${avdelingId}?tab=krav`,

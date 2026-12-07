@@ -12,7 +12,7 @@ import {
   Modal,
   ReadMore,
 } from '@navikt/ds-react'
-import { Form, Formik } from 'formik'
+import { Formik } from 'formik'
 import { FunctionComponent, RefObject, useContext, useEffect, useState } from 'react'
 import { getAuditByTableIdAndTimeStamp } from '@/api/audit/auditApi'
 import {
@@ -24,6 +24,7 @@ import { PvkSidePanelWrapper } from '@/components/PVK/common/pvkSidePanelWrapper
 import FormButtons from '@/components/PVK/edit/formButtons'
 import InvolveringAvEksterneReadOnlyContent from '@/components/PVK/pvkDokumentPage/stepperViews/readOnlyViews/involveringAvEksterneReadOnlyContent'
 import { ExternalLink } from '@/components/common/externalLink/externalLink'
+import { Form } from '@/components/common/form/Form'
 import { BoolField } from '@/components/common/inputs'
 import { TextAreaField } from '@/components/common/textAreaField/textAreaField'
 import { ContentLayout } from '@/components/others/layout/content/content'

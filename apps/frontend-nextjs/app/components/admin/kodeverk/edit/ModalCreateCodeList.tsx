@@ -1,5 +1,6 @@
 import { BodyShort, Button, Modal, TextField, Textarea } from '@navikt/ds-react'
-import { Field, FieldProps, Form, Formik } from 'formik'
+import { Field, FieldProps, Formik } from 'formik'
+import { Form } from '@/components/common/form/Form'
 import { MarkdownInfo } from '@/components/common/markdown/markdown'
 import { FormError } from '@/components/common/modalSchema/formError/formError'
 import {

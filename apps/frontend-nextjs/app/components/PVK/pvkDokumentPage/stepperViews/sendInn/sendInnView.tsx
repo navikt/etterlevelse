@@ -3,7 +3,7 @@
 import { FilesIcon } from '@navikt/aksel-icons'
 import { BodyLong, Button, CopyButton, Heading, InlineMessage, Modal } from '@navikt/ds-react'
 import { AxiosError } from 'axios'
-import { Form, Formik, validateYupSchema, yupToFormErrors } from 'formik'
+import { Formik, validateYupSchema, yupToFormErrors } from 'formik'
 import _ from 'lodash'
 import moment from 'moment'
 import {
@@ -38,6 +38,7 @@ import SendtTilPvoFields from '@/components/PVK/pvkDokumentPage/stepperViews/sen
 import TrengerRisikoeierGodkjenningFields from '@/components/PVK/pvkDokumentPage/stepperViews/sendInn/sendInnCoponents/trengerRisikoeierGodkjenningFields'
 import VurdertAvPvoFields from '@/components/PVK/pvkDokumentPage/stepperViews/sendInn/sendInnCoponents/vurdertAvPvoFields'
 import VurdertAvPvoOgTrengerMerArbeidFields from '@/components/PVK/pvkDokumentPage/stepperViews/sendInn/sendInnCoponents/vurdertAvPvoOgTrengerMerArbeidFields'
+import { Form } from '@/components/common/form/Form'
 import AlertPvoUnderArbeidModal from '@/components/pvoTilbakemelding/common/alertPvoUnderArbeidModal'
 import { IArtOgOmfangError } from '@/constants/behandlingensArtOgOmfang/behandlingensArtOgOmfangConstants'
 import { IPageResponse } from '@/constants/commonConstants'

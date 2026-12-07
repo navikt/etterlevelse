@@ -10,7 +10,7 @@ import {
   LocalAlert,
 } from '@navikt/ds-react'
 import { AxiosError } from 'axios'
-import { Form, Formik, validateYupSchema, yupToFormErrors } from 'formik'
+import { Formik, validateYupSchema, yupToFormErrors } from 'formik'
 import _ from 'lodash'
 import moment from 'moment'
 import {
@@ -36,6 +36,7 @@ import CustomFileUpload from '@/components/behandlingensLivslop/fileUpload/custo
 import behandlingensLivslopSchema from '@/components/behandlingensLivslop/form/behandlingensLivslopSchema'
 import BehandlingensLivsLopSidePanel from '@/components/behandlingensLivslop/sidePanel/BehandlingensLivsLopSidePanel'
 import { CenteredLoader } from '@/components/common/centeredLoader/centeredLoader'
+import { Form } from '@/components/common/form/Form'
 import { TextAreaField } from '@/components/common/textAreaField/textAreaField'
 import { bypassUnsavedGuard } from '@/components/common/unsavedChangesGuard/unsavedChangesGuard'
 import { ContentLayout } from '@/components/others/layout/content/content'

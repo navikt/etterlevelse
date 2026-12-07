@@ -9,7 +9,7 @@ import {
   ReadMore,
   TextField,
 } from '@navikt/ds-react'
-import { Field, FieldProps, Form, Formik } from 'formik'
+import { Field, FieldProps, Formik } from 'formik'
 import _ from 'lodash'
 import { ChangeEvent, FunctionComponent, RefObject, useEffect, useRef, useState } from 'react'
 import AsyncSelect from 'react-select/async'
@@ -19,6 +19,7 @@ import {
 } from '@/api/teamkatalogen/teamkatalogenApi'
 import { mapTiltakToFormValue } from '@/api/tiltak/tiltakApi'
 import { DropdownIndicator } from '@/components/common/dropdownIndicator/dropdownIndicator'
+import { Form } from '@/components/common/form/Form'
 import { DateField, InputField } from '@/components/common/inputs'
 import LabelWithTooltip, {
   LabelWithDescription,

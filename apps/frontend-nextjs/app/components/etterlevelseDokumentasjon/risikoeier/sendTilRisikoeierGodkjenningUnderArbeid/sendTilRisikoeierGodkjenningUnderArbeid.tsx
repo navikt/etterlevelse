@@ -1,5 +1,5 @@
 import { Alert, Button, ErrorSummary, LocalAlert } from '@navikt/ds-react'
-import { Form, Formik } from 'formik'
+import { Formik } from 'formik'
 import _ from 'lodash'
 import {
   Dispatch,
@@ -12,6 +12,7 @@ import {
 } from 'react'
 import { etterlevelseDokumentasjonMapToFormVal } from '@/api/etterlevelseDokumentasjon/etterlevelseDokumentasjonApi'
 import { getMyP360User } from '@/api/p360/p360Api'
+import { Form } from '@/components/common/form/Form'
 import { TextAreaField } from '@/components/common/textAreaField/textAreaField'
 import P360IngenBrukerAlert from '@/components/p360/p360IngenBrukerAlert'
 import {

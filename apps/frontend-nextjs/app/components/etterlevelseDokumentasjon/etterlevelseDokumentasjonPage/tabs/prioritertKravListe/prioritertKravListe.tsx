@@ -1,13 +1,14 @@
 'use client'
 
 import { BodyShort, Button } from '@navikt/ds-react'
-import { FieldArray, FieldArrayRenderProps, Form, Formik } from 'formik'
+import { FieldArray, FieldArrayRenderProps, Formik } from 'formik'
 import { FunctionComponent, useContext, useEffect, useState } from 'react'
 import {
   etterlevelseDokumentasjonMapToFormVal,
   getEtterlevelseDokumentasjon,
   updateKravPriorityEtterlevelseDokumentasjon,
 } from '@/api/etterlevelseDokumentasjon/etterlevelseDokumentasjonApi'
+import { Form } from '@/components/common/form/Form'
 import EtterlevelseDokumentasjonKravListe from '@/components/etterlevelseDokumentasjon/etterlevelseDokumentasjonPage/tabs/kravListe/etterlevelseDokumentasjonKravListe'
 import { PrioriterteKravAccordionList } from '@/components/etterlevelseDokumentasjon/etterlevelseDokumentasjonPage/tabs/prioritertKravListe/prioriterteKravAccordionList'
 import { TEtterlevelseDokumentasjonQL } from '@/constants/etterlevelseDokumentasjon/etterlevelseDokumentasjonConstants'

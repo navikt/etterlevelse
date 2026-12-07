@@ -2,7 +2,7 @@
 
 import { Button, Heading, ReadMore, Select, TextField } from '@navikt/ds-react'
 import { AxiosError } from 'axios'
-import { FieldArray, FieldArrayRenderProps, Form, Formik } from 'formik'
+import { FieldArray, FieldArrayRenderProps, Formik } from 'formik'
 import { ChangeEvent, FunctionComponent, RefObject, useContext, useState } from 'react'
 import AsyncSelect from 'react-select/async'
 import { getPvkDokument } from '@/api/pvkDokument/pvkDokumentApi'
@@ -14,6 +14,7 @@ import {
 } from '@/api/pvoTilbakemelding/pvoTilbakemeldingApi'
 import { searchResourceByNameOptions } from '@/api/teamkatalogen/teamkatalogenApi'
 import { DropdownIndicator } from '@/components/common/dropdownIndicator/dropdownIndicator'
+import { Form } from '@/components/common/form/Form'
 import LabelWithTooltip from '@/components/common/labelWithoTootip.tsx/LabelWithTooltip'
 import { RenderTagList } from '@/components/common/renderTagList/renderTagList'
 import { bypassUnsavedGuard } from '@/components/common/unsavedChangesGuard/unsavedChangesGuard'

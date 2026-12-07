@@ -2,12 +2,13 @@
 
 import { FileTextIcon } from '@navikt/aksel-icons'
 import { BodyShort, Button, Heading, Modal } from '@navikt/ds-react'
-import { Form, Formik, FormikProps } from 'formik'
+import { Formik, FormikProps } from 'formik'
 import React from 'react'
 import {
   createEtterlevelseMetadata,
   updateEtterlevelseMetadata,
 } from '@/api/etterlevelseMetadata/etterlevelseMetadataApi'
+import { Form } from '@/components/common/form/Form'
 import TextEditor from '@/components/common/textEditor/TextEditor'
 import { IEtterlevelseMetadata } from '@/constants/etterlevelseDokumentasjon/etterlevelse/etterlevelseMetadataConstants'
 import { useDebouncedState } from '@/util/hooks/customHooks/customHooks'

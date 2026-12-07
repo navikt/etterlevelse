@@ -1,7 +1,7 @@
 'use client'
 
 import { AxiosError } from 'axios'
-import { Form, Formik } from 'formik'
+import { Formik } from 'formik'
 import { FunctionComponent, RefObject, useContext, useEffect, useMemo, useState } from 'react'
 import { getPvkDokument } from '@/api/pvkDokument/pvkDokumentApi'
 import {
@@ -11,6 +11,7 @@ import {
   mapVurderingToFormValue,
   updatePvoTilbakemelding,
 } from '@/api/pvoTilbakemelding/pvoTilbakemeldingApi'
+import { Form } from '@/components/common/form/Form'
 import { sendInnCheck } from '@/components/pvoTilbakemelding/form/pvoSchema'
 import { IEtterlevelseDokumentasjon } from '@/constants/etterlevelseDokumentasjon/etterlevelseDokumentasjonConstants'
 import {
