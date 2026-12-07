@@ -45,8 +45,8 @@ const ReadMoreForEgenDefinertSporsmal = () => (
     <br />
     <List as='ul'>
       <List.Item>
-        (Helst) ikke opprett egendefinerte spørsmål der ingen av svarene vil ha betydning hvorvidt
-        suksesskriteriet, etterleves.{' '}
+        (Helst) ikke opprett egendefinerte spørsmål der ingen av svarene vil ha betydning for
+        hvorvidt suksesskriteriet etterleves.
       </List.Item>
       <List.Item>
         (Helst) ikke legg inn flere spørsmål på rad, da den sammenhengende logikken mellom spørsmål
