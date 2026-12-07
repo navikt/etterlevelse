@@ -6,15 +6,15 @@ import {
 } from '@/constants/etterlevelseDokumentasjon/etterlevelseDokumentasjonConstants'
 
 export enum EPaKrevdMember {
-  PAKREVD = 'Påkrevd minst 1 team eller 1 person',
+  PAKREVD = 'Du må legge til minst en team eller 1 person',
 }
 
 export enum EEtterlevelseDokumentSchemaMelding {
   TITLE = 'Etterlevelsesdokumentasjon trenger en tittel',
   BESKRIVELSE = 'Etterlevelsesdokumentasjon trenger en beskrivelse',
-  VARSLINGSADRESSER = 'Påkrevd minst 1 varslingsadresse',
-  TEAMDATA = 'Påkrevd minst 1 team',
-  RESOURCEDATA = 'Påkrevd minst 1 person',
+  VARSLINGSADRESSER = 'Du må legge til minst en varslingsadresse',
+  TEAMDATA = 'Du må legge til minst en team',
+  RESOURCEDATA = 'Du må legge til minst en person',
   NOM_AVDELING_ID = 'Dere må angi hvilken avdeling som er ansvarlig for etterlevelsen',
   NOM_FOR_ETTERLEVELSE_I_LINJE = 'Dere må angi om ansvaret er under seksjon eller linje',
   NOM_SEKSJON = 'Dere må velge minst en seksjon i direktoratet',

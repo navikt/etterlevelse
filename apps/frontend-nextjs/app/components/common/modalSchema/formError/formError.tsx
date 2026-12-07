@@ -33,9 +33,6 @@ export const Error = ({ message, noBulletPoint }: { message: string; noBulletPoi
     aria-relevant='additions removals'
     aria-live='polite'
   >
-    <p className='navds-error-message navds-label flex gap-2'>
-      {!noBulletPoint && <span>•</span>}
-      {message}
-    </p>
+    <AkselErrorMessage showIcon={!noBulletPoint}>{message}</AkselErrorMessage>
   </div>
 )
