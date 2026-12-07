@@ -51,7 +51,7 @@ public class EtterlevelseDokumentasjonResponse {
     private String meldingRisikoeierTilEtterleveler;
 
     @Singular("relevansForSingle")
-    private List<CodelistResponse> irrelevansFor;
+    private List<CodelistResponse> relevantFor;
     private List<String> prioritertKravNummer;
     private boolean forGjenbruk;
     @Singular("team")
@@ -100,7 +100,7 @@ public class EtterlevelseDokumentasjonResponse {
                 .tilgjengeligForGjenbruk(eDokData.isTilgjengeligForGjenbruk())
                 .behandlingIds(nullsafeCopyOf(eDokData.getBehandlingIds()))
                 .dpBehandlingIds(nullsafeCopyOf(eDokData.getDpBehandlingIds()))
-                .irrelevansFor(eDok.irrelevantForAsCodes())
+                .relevantFor(eDok.relevantForAsCodes())
                 .prioritertKravNummer(nullsafeCopyOf(eDokData.getPrioritertKravNummer()))
                 .forGjenbruk(eDokData.isForGjenbruk())
                 .teams(nullsafeCopyOf(eDokData.getTeams()))
