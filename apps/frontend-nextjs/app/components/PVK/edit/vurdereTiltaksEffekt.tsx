@@ -20,7 +20,7 @@ import {
   updateRisikoscenario,
 } from '@/api/risikoscenario/risikoscenarioApi'
 import { Form } from '@/components/common/form/Form'
-import { FormError } from '@/components/common/modalSchema/formError/formError'
+import { FormError } from '@/components/common/form/formError'
 import { TextAreaField } from '@/components/common/textAreaField/textAreaField'
 import AlertPvoUnderArbeidModal from '@/components/pvoTilbakemelding/common/alertPvoUnderArbeidModal'
 import RisikoscenarioKonsekvensnivaaReadMore from '@/components/risikoscenario/common/risikoscenarioKonsekvensnivaaReadMore'

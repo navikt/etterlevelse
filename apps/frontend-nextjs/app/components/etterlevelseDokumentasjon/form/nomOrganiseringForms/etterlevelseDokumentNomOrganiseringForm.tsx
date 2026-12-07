@@ -7,9 +7,9 @@ import {
   getSeksjonOptionsByAvdelingId,
 } from '@/api/nom/nomApi'
 import { FieldWrapper } from '@/components/common/fieldWrapper/fieldWrapper'
+import { FormError } from '@/components/common/form/formError'
 import { OptionList } from '@/components/common/inputs'
 import { LabelWithDescription } from '@/components/common/labelWithoTootip.tsx/LabelWithTooltip'
-import { FormError } from '@/components/common/modalSchema/formError/formError'
 import { TOption } from '@/constants/commonConstants'
 import { TEtterlevelseDokumentasjonQL } from '@/constants/etterlevelseDokumentasjon/etterlevelseDokumentasjonConstants'
 import EtterlevelseDokumentEnheterForm from './etterlevelseDokumentEnheterForm'

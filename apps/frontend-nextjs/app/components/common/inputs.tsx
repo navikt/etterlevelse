@@ -12,13 +12,12 @@ import {
 } from '@navikt/ds-react'
 import { Field, FieldArray, FieldArrayRenderProps, FieldProps, getIn } from 'formik'
 import React, { ChangeEvent, ReactNode, useContext, useRef, useState } from 'react'
-import { Error } from '@/components/common/modalSchema/ModalSchema'
 import { TOption, TOr } from '@/constants/commonConstants'
 import { EListName, ICode } from '@/constants/kodeverk/kodeverkConstants'
 import { CodelistContext } from '@/provider/kodeverk/kodeverkProvider'
 import { FieldWrapper } from './fieldWrapper/fieldWrapper'
+import { Error, FormError } from './form/formError'
 import { LabelWithDescription } from './labelWithoTootip.tsx/LabelWithTooltip'
-import { FormError } from './modalSchema/formError/formError'
 import { RenderTableList } from './renderTagList/renderTagList'
 
 interface ILabel {

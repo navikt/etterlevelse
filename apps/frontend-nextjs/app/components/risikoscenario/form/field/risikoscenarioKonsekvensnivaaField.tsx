@@ -1,6 +1,6 @@
 import { Heading, Radio, RadioGroup } from '@navikt/ds-react'
 import { Field, FieldProps } from 'formik'
-import { FormError } from '@/components/common/modalSchema/formError/formError'
+import { FormError } from '@/components/common/form/formError'
 import { TextAreaField } from '@/components/common/textAreaField/textAreaField'
 import RisikoscenarioKonsekvensnivaaReadMore from '../../common/risikoscenarioKonsekvensnivaaReadMore'
 

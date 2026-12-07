@@ -46,11 +46,11 @@ import { DropdownIndicator } from '@/components/common/dropdownIndicator/dropdow
 import { ExternalLink } from '@/components/common/externalLink/externalLink'
 import { FieldWrapper } from '@/components/common/fieldWrapper/fieldWrapper'
 import { Form } from '@/components/common/form/Form'
+import { Error } from '@/components/common/form/formError'
 import LabelWithTooltip, {
   LabelWithDescription,
 } from '@/components/common/labelWithoTootip.tsx/LabelWithTooltip'
 import { Markdown } from '@/components/common/markdown/markdown'
-import { Error } from '@/components/common/modalSchema/ModalSchema'
 import { RenderTagList } from '@/components/common/renderTagList/renderTagList'
 import { TextAreaField } from '@/components/common/textAreaField/textAreaField'
 import { UnsavedChangesGuard } from '@/components/common/unsavedChangesGuard/unsavedChangesGuard'

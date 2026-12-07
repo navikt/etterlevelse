@@ -6,15 +6,15 @@ import {
 } from '@/constants/etterlevelseDokumentasjon/etterlevelseDokumentasjonConstants'
 
 export enum EPaKrevdMember {
-  PAKREVD = 'Du må legge til minst en team eller 1 person',
+  PAKREVD = 'Dere må legge til minst en team eller 1 person',
 }
 
 export enum EEtterlevelseDokumentSchemaMelding {
   TITLE = 'Etterlevelsesdokumentasjon trenger en tittel',
   BESKRIVELSE = 'Etterlevelsesdokumentasjon trenger en beskrivelse',
-  VARSLINGSADRESSER = 'Du må legge til minst en varslingsadresse',
-  TEAMDATA = 'Du må legge til minst en team',
-  RESOURCEDATA = 'Du må legge til minst en person',
+  VARSLINGSADRESSER = 'Dere må legge til minst en varslingsadresse',
+  TEAMDATA = 'Dere må legge til minst en team',
+  RESOURCEDATA = 'Dere må legge til minst en person',
   NOM_AVDELING_ID = 'Dere må angi hvilken avdeling som er ansvarlig for etterlevelsen',
   NOM_FOR_ETTERLEVELSE_I_LINJE = 'Dere må angi om ansvaret er under seksjon eller linje',
   NOM_SEKSJON = 'Dere må velge minst en seksjon i direktoratet',
@@ -122,7 +122,7 @@ export const etterlevelseDokumentasjonWithRelationSchema = () =>
     varslingsadresser: varslingsadresserCheck,
     relationType: yup
       .string()
-      .required('Du må velge hvordan du ønsker å gjenbruke dette dokumentet'),
+      .required('Dere må velge hvordan du ønsker å gjenbruke dette dokumentet'),
     teamsData: teamsDataCheck,
     resourcesData: resourcesDataCheck,
     nomOrganisering: nomOrganiseringCheck,
