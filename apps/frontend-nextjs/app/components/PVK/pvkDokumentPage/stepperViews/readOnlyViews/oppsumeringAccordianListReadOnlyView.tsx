@@ -151,6 +151,7 @@ const OppsumeringAccordianListReadOnlyView: FunctionComponent<TProps> = ({
                               <TiltakView
                                 tiltak={tiltak}
                                 risikoscenarioList={allRisikoscenarioList}
+                                etterlevelseDokumentasjonId={etterlevelseDokumentasjonId}
                               />
                             </ReadMore>
                           )

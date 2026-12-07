@@ -323,6 +323,7 @@ const KravRisikoscenarioAccordionContent: FunctionComponent<TProps> = ({
                 customDelete={submitDeleteTiltak}
                 formRef={formRef}
                 godkjentAvRisikoeierDato={godkjentAvRisikoeierDato}
+                etterlevelsesDokumentasjonId={etterlevelseDokumentasjonId}
               />
             )}
 

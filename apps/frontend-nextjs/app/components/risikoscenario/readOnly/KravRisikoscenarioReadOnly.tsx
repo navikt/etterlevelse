@@ -154,6 +154,7 @@ const KravRisikoscenarioReadOnly: FunctionComponent<TProps> = ({
                         alleRisikoscenarioer={alleRisikoscenarioer}
                         tiltakList={tiltakList}
                         previousVurdering={previousVurdering}
+                        etterlevelseDokumentasjonId={pvkDokument.etterlevelseDokumentId}
                       />
                     </div>
                   </Accordion.Content>

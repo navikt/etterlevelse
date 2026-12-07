@@ -162,6 +162,7 @@ const RisikoscenarioAccordianListReadOnlyWithIverksetting: FunctionComponent<TPr
                                     risikoscenarioList={allRisikoscenarioList}
                                     tiltakList={tiltakList}
                                     setTiltakList={setTiltakList}
+                                    etterlevelseDokumentasjonId={etterlevelseDokumentasjonId}
                                   />
                                 </ReadMore>
                               )

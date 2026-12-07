@@ -16,6 +16,7 @@ type TProps = {
   alleRisikoscenarioer: IRisikoscenario[]
   tiltakList: ITiltak[]
   setTiltakList: (state: ITiltak[]) => void
+  etterlevelseDokumentasjonId: string
   previousVurdering?: IVurdering
 }
 
@@ -24,6 +25,7 @@ const KravRisikoscenarioGodkjentAccordionContent: FunctionComponent<TProps> = ({
   alleRisikoscenarioer,
   tiltakList,
   setTiltakList,
+  etterlevelseDokumentasjonId,
   previousVurdering,
 }) => {
   const [openedTiltakId, setOpenedTiltakId] = useState<string>('')
@@ -68,6 +70,7 @@ const KravRisikoscenarioGodkjentAccordionContent: FunctionComponent<TProps> = ({
                       tiltakList={tiltakList}
                       setTiltakList={setTiltakList}
                       risikoscenarioList={alleRisikoscenarioer}
+                      etterlevelseDokumentasjonId={etterlevelseDokumentasjonId}
                     />
                   </ReadMore>
                 </div>

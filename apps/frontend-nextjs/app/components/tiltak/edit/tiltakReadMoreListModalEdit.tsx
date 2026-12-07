@@ -14,6 +14,7 @@ type TProps = {
   tiltakList: ITiltak[]
   setTiltakList: (state: ITiltak[]) => void
   allRisikoscenarioList: IRisikoscenario[]
+  etterlevelseDokumentasjonId: string
 }
 
 type TContentProps = {
@@ -21,6 +22,7 @@ type TContentProps = {
   allRisikoscenarioList: IRisikoscenario[]
   setTiltakList: (state: ITiltak[]) => void
   tiltakList: ITiltak[]
+  etterlevelseDokumentasjonId: string
 }
 
 export const TiltakReadMoreListModalEdit: FunctionComponent<TProps> = ({
@@ -28,6 +30,7 @@ export const TiltakReadMoreListModalEdit: FunctionComponent<TProps> = ({
   tiltakList,
   allRisikoscenarioList,
   setTiltakList,
+  etterlevelseDokumentasjonId,
 }) => {
   return (
     <div>
@@ -43,6 +46,7 @@ export const TiltakReadMoreListModalEdit: FunctionComponent<TProps> = ({
                 allRisikoscenarioList={allRisikoscenarioList}
                 setTiltakList={setTiltakList}
                 tiltakList={tiltakList}
+                etterlevelseDokumentasjonId={etterlevelseDokumentasjonId}
               />
             ))}
         </div>
@@ -56,6 +60,7 @@ export const TiltakReadMoreContent: FunctionComponent<TContentProps> = ({
   allRisikoscenarioList,
   setTiltakList,
   tiltakList,
+  etterlevelseDokumentasjonId,
 }) => {
   const [isEditModalOpen, setIsEditModalOpen] = useState<boolean>(false)
   const submit = async (submitedValues: ITiltak) => {
@@ -78,7 +83,11 @@ export const TiltakReadMoreContent: FunctionComponent<TContentProps> = ({
 
   return (
     <ReadMore header={tiltak.navn} className='mb-3'>
-      <TiltakView tiltak={tiltak} risikoscenarioList={allRisikoscenarioList} />
+      <TiltakView
+        tiltak={tiltak}
+        risikoscenarioList={allRisikoscenarioList}
+        etterlevelseDokumentasjonId={etterlevelseDokumentasjonId}
+      />
       <Button
         type='button'
         variant='tertiary'

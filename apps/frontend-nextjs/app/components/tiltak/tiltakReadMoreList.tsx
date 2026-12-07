@@ -30,6 +30,7 @@ interface IProps {
   setIsEditTiltakFormActive: (state: boolean) => void
   isCreateTiltakFormActive: boolean
   isAddExistingMode: boolean
+  etterlevelsesDokumentasjonId: string
   customDelete?: (tiltakId: string) => void
   formRef?: RefObject<any>
   godkjentAvRisikoeierDato?: string
@@ -51,6 +52,7 @@ export const TiltakReadMoreList = (props: IProps) => {
     customDelete,
     formRef,
     godkjentAvRisikoeierDato,
+    etterlevelsesDokumentasjonId,
   } = props
   const [activeTiltakForm, setActiveTiltakForm] = useState<boolean>(false)
   const queryParams = useSearchParams()
@@ -83,6 +85,7 @@ export const TiltakReadMoreList = (props: IProps) => {
                 godkjentAvRisikoeierDato={godkjentAvRisikoeierDato}
                 activeTiltakForm={activeTiltakForm}
                 setActiveTiltakForm={setActiveTiltakForm}
+                etterlevelsesDokumentasjonId={etterlevelsesDokumentasjonId}
               />
             </div>
           )
@@ -118,6 +121,7 @@ const TiltakListContent = (props: ITiltakListContentProps) => {
     godkjentAvRisikoeierDato,
     activeTiltakForm,
     setActiveTiltakForm,
+    etterlevelsesDokumentasjonId,
   } = props
 
   const isFromPreviousVersion =
@@ -208,7 +212,11 @@ const TiltakListContent = (props: ITiltakListContentProps) => {
               </LocalAlert.Header>
             </LocalAlert>
           )}
-          <TiltakView tiltak={tiltak} risikoscenarioList={risikoscenarioList} />
+          <TiltakView
+            tiltak={tiltak}
+            risikoscenarioList={risikoscenarioList}
+            etterlevelseDokumentasjonId={etterlevelsesDokumentasjonId}
+          />
         </ReadMore>
       )}
 

@@ -147,6 +147,7 @@ const RisikoscenarioAccordianListReadOnlyView: FunctionComponent<TProps> = ({
                                   <TiltakView
                                     tiltak={tiltak}
                                     risikoscenarioList={allRisikoscenarioList}
+                                    etterlevelseDokumentasjonId={etterlevelseDokumentasjonId}
                                   />
                                 </ReadMore>
                               )

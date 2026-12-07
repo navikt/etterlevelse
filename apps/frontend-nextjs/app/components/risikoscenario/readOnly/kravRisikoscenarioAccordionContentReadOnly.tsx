@@ -15,6 +15,7 @@ type TProps = {
   risikoscenario: IRisikoscenario
   alleRisikoscenarioer: IRisikoscenario[]
   tiltakList: ITiltak[]
+  etterlevelseDokumentasjonId: string
   previousVurdering?: IVurdering
 }
 
@@ -22,6 +23,7 @@ const KravRisikoscenarioAccordionContentReadOnly: FunctionComponent<TProps> = ({
   risikoscenario,
   alleRisikoscenarioer,
   tiltakList,
+  etterlevelseDokumentasjonId,
   previousVurdering,
 }) => {
   const [openedTiltakId, setOpenedTiltakId] = useState<string>('')
@@ -61,7 +63,11 @@ const KravRisikoscenarioAccordionContentReadOnly: FunctionComponent<TProps> = ({
                       </>
                     }
                   >
-                    <TiltakView tiltak={tiltak} risikoscenarioList={alleRisikoscenarioer} />
+                    <TiltakView
+                      tiltak={tiltak}
+                      risikoscenarioList={alleRisikoscenarioer}
+                      etterlevelseDokumentasjonId={etterlevelseDokumentasjonId}
+                    />
                   </ReadMore>
                 </div>
               )
