@@ -45,8 +45,10 @@ process.stdout.write(
   'Dependency manifest changes detected. Running prettier, eslint, tsconfig, playwright, build and knip...\n'
 )
 
-const yarnCommand = process.platform === 'win32' ? 'yarn.cmd' : 'yarn'
-const verification = run(yarnCommand, ['run', 'verify:deps-upgrade'])
+const verification =
+  process.platform === 'win32'
+    ? run(process.env.ComSpec || 'cmd.exe', ['/d', '/s', '/c', 'yarn.cmd run verify:deps-upgrade'])
+    : run('yarn', ['run', 'verify:deps-upgrade'])
 
 if (verification.error) {
   process.stderr.write(`${verification.error.message}\n`)

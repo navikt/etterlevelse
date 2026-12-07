@@ -1022,13 +1022,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@navikt/aksel-icons@npm:^8.19.1":
-  version: 8.19.1
-  resolution: "@navikt/aksel-icons@npm:8.19.1"
-  checksum: 10c0/f1a1f7e35f181b3c02fd492e1ef4f79387284445b9f9b81ff35979527ff431c669b7b38eb502bb3e4e60677a56990ffd47bcd476eb9623188d8fe74bb35b5147
-  languageName: node
-  linkType: hard
-
 "@navikt/aksel-icons@npm:^8.23.2":
   version: 8.23.2
   resolution: "@navikt/aksel-icons@npm:8.23.2"
@@ -1050,16 +1043,16 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@navikt/ds-react@npm:8.19.1":
-  version: 8.19.1
-  resolution: "@navikt/ds-react@npm:8.19.1"
+"@navikt/ds-react@npm:8.23.2":
+  version: 8.23.2
+  resolution: "@navikt/ds-react@npm:8.23.2"
   dependencies:
     "@floating-ui/react": "npm:0.27.20"
     "@floating-ui/react-dom": "npm:^2.1.9"
-    "@navikt/aksel-icons": "npm:^8.19.1"
-    "@navikt/ds-tokens": "npm:^8.19.1"
+    "@navikt/aksel-icons": "npm:^8.23.2"
+    "@navikt/ds-tokens": "npm:^8.23.2"
     date-fns: "npm:^4.0.0"
-    react-day-picker: "npm:10.0.1"
+    react-day-picker: "npm:10.0.2"
   peerDependencies:
     "@types/react": ^17.0.30 || ^18 || ^19
     react: ^17 || ^18 || ^19
@@ -1067,20 +1060,20 @@ __metadata:
   peerDependenciesMeta:
     "@types/react":
       optional: true
-  checksum: 10c0/749153726812213b90af4247f7419f9cf9ecd74849597e8858df8841330a7f18ad213a814da640df12cf5c762613c95ac3485b7ab9493e1875eab91461ba050a
+  checksum: 10c0/c1c177e9ba0144241e78210ade8e598486af5725cfc23a24ab87a6980f32b69297a66bc84e88aa747ea74027011f2f9e956ccc1aabbe8f137a662b74d6b05a86
   languageName: node
   linkType: hard
 
-"@navikt/ds-react@patch:@navikt/ds-react@npm%3A8.19.1#~/.yarn/patches/@navikt-ds-react-npm-8.19.1-214d066732.patch":
-  version: 8.19.1
-  resolution: "@navikt/ds-react@patch:@navikt/ds-react@npm%3A8.19.1#~/.yarn/patches/@navikt-ds-react-npm-8.19.1-214d066732.patch::version=8.19.1&hash=959203"
+"@navikt/ds-react@patch:@navikt/ds-react@npm%3A8.23.2#~/.yarn/patches/@navikt-ds-react-npm-8.23.2-4ffe499923.patch":
+  version: 8.23.2
+  resolution: "@navikt/ds-react@patch:@navikt/ds-react@npm%3A8.23.2#~/.yarn/patches/@navikt-ds-react-npm-8.23.2-4ffe499923.patch::version=8.23.2&hash=796c8e"
   dependencies:
     "@floating-ui/react": "npm:0.27.20"
     "@floating-ui/react-dom": "npm:^2.1.9"
-    "@navikt/aksel-icons": "npm:^8.19.1"
-    "@navikt/ds-tokens": "npm:^8.19.1"
+    "@navikt/aksel-icons": "npm:^8.23.2"
+    "@navikt/ds-tokens": "npm:^8.23.2"
     date-fns: "npm:^4.0.0"
-    react-day-picker: "npm:10.0.1"
+    react-day-picker: "npm:10.0.2"
   peerDependencies:
     "@types/react": ^17.0.30 || ^18 || ^19
     react: ^17 || ^18 || ^19
@@ -1088,7 +1081,7 @@ __metadata:
   peerDependenciesMeta:
     "@types/react":
       optional: true
-  checksum: 10c0/4c9df933aff240a4025627be1e8ac1055af14d45c936b0e6edde4f7d8bde796172f0d3b7cf3956115eee3c2c7558edf6bfa458879d5116004ca3274092e2b8df
+  checksum: 10c0/3763450adecb92e16f0a58f30dc9039f4ffabc629ffb8a7f83e72195a5946c70cd1363f3a2417d6dd9a100121e9f45abe34a697aa798a73faff3767d26c4c2aa
   languageName: node
   linkType: hard
 
@@ -1099,10 +1092,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@navikt/ds-tokens@npm:^8.19.1":
-  version: 8.19.1
-  resolution: "@navikt/ds-tokens@npm:8.19.1"
-  checksum: 10c0/276d747756d609632b844c0378e938afca9cf8aa0c09862c4e8bdc12c4a4c9f25516bed00b81745ffd0ca1bad5acf9aacf0d448af436c41b53d12bac982b7136
+"@navikt/ds-tokens@npm:^8.23.2":
+  version: 8.24.0
+  resolution: "@navikt/ds-tokens@npm:8.24.0"
+  checksum: 10c0/5b637147bc2ef38d2915b19c4ee061cf6d4553465d2ae38c756175fdeb8cc963e20f298b0a14e12aa6ea5c1df8c5db7451243afb3b2162bc32a59c91cdc212ba
   languageName: node
   linkType: hard
 
@@ -6670,9 +6663,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"react-day-picker@npm:10.0.1":
-  version: 10.0.1
-  resolution: "react-day-picker@npm:10.0.1"
+"react-day-picker@npm:10.0.2":
+  version: 10.0.2
+  resolution: "react-day-picker@npm:10.0.2"
   dependencies:
     "@date-fns/tz": "npm:^1.4.1"
     date-fns: "npm:^4.1.0"
@@ -6682,7 +6675,7 @@ __metadata:
   peerDependenciesMeta:
     "@types/react":
       optional: true
-  checksum: 10c0/2ca2690f5e8c22b0fd24079b68959110ec199ec7d5ac74f26cfe6dad3cadf7d781458a9a654673dd47009e4fbb8548711ec0ae048e41dd3cf1d4ede16dadad55
+  checksum: 10c0/3baa75fa21625357656b15425384b21729796c0ae5b2e638d4e7a08f01c3d31db051a1fb21da784f87862ce917383fddfe713164718b3899cc7b47314e46f4ec
   languageName: node
   linkType: hard
 

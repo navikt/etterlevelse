@@ -1,6 +1,6 @@
 'use client'
 
-import { BodyShort, Heading, Popover, Portal } from '@navikt/ds-react'
+import { BodyShort, Button, Heading, Popover, Portal } from '@navikt/ds-react'
 import { useState } from 'react'
 import { IDashboardTable } from '@/constants/dashboard/dashboardConstants'
 import { OverviewStackedBar } from './DashboardOverviewCard'
@@ -44,27 +44,15 @@ export const OppfyltCell = ({ dok }: { dok: IDashboardTable }) => {
 
   return (
     <>
-      <button
+      <Button
+        className='min-w-16'
+        size='small'
+        variant='secondary'
         ref={setAnchorEl}
         onClick={() => setOpen((o) => !o)}
-        style={{
-          border: '2.5px solid #0067C5',
-          borderRadius: '10px',
-          padding: '4px 12px',
-          background: 'white',
-          color: '#0067C5',
-          fontWeight: 700,
-          fontSize: '1rem',
-          cursor: 'pointer',
-          display: 'inline-grid',
-          justifyItems: 'center',
-        }}
       >
-        <span aria-hidden style={{ gridArea: '1 / 1', visibility: 'hidden' }}>
-          100%
-        </span>
-        <span style={{ gridArea: '1 / 1' }}>{oppfyltPct != null ? `${oppfyltPct}%` : '-'}</span>
-      </button>
+        {oppfyltPct != null ? `${oppfyltPct}%` : '-'}
+      </Button>
       <Portal>
         <Popover open={open} onClose={() => setOpen(false)} anchorEl={anchorEl} placement='bottom'>
           <Popover.Content>

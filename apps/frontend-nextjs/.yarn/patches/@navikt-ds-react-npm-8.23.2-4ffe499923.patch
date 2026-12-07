@@ -1,18 +1,5 @@
-diff --git a/esm/types/theme.d.ts b/esm/types/theme.d.ts
-index ae2650dbe23ad609287fe26847bafe5730e412d5..8e4344da52dd3ca61fe0ebbf422019937ec47aad 100644
---- a/esm/types/theme.d.ts
-+++ b/esm/types/theme.d.ts
-@@ -8,7 +8,7 @@ export type AkselColor = AkselColorRole | keyof CustomAkselColor;
- 
- declare global {
-   namespace React {
--    interface HTMLAttributes {
-+    interface HTMLAttributes<T> {
-       "data-color"?: AkselColor;
-     }
-   }
 diff --git a/cjs/utils/components/textarea-autosize/TextareaAutoSize.js b/cjs/utils/components/textarea-autosize/TextareaAutoSize.js
-index c41f04302a098d53e147851f9f5c023b2e50a0be..27318abd8a256c6e389ba9853e2b24be0598cac9 100644
+index 237c6d76afb8d752adf80d44f4c61c307c13a3dd..9b9a69f841eee8493313708f4dba5439f4832bbf 100644
 --- a/cjs/utils/components/textarea-autosize/TextareaAutoSize.js
 +++ b/cjs/utils/components/textarea-autosize/TextareaAutoSize.js
 @@ -172,11 +172,24 @@ const TextareaAutosize = (0, react_1.forwardRef)((_a, ref) => {
@@ -41,8 +28,21 @@ index c41f04302a098d53e147851f9f5c023b2e50a0be..27318abd8a256c6e389ba9853e2b24be
              handleResize.clear();
              containerWindow.removeEventListener("resize", handleResize);
              if (resizeObserver) {
+diff --git a/esm/types/theme.d.ts b/esm/types/theme.d.ts
+index d7fe3128e909ded3b775fc4fddbabea226a5e8b1..7a830211dbcf5cf52ecfd1c1ce833ef178fefff7 100644
+--- a/esm/types/theme.d.ts
++++ b/esm/types/theme.d.ts
+@@ -8,7 +8,7 @@ export type AkselColor = AkselColorRole | keyof CustomAkselColor;
+ 
+ declare global {
+   namespace React {
+-    interface HTMLAttributes {
++    interface HTMLAttributes<T> {
+       "data-color"?: AkselColor;
+     }
+   }
 diff --git a/esm/utils/components/textarea-autosize/TextareaAutoSize.js b/esm/utils/components/textarea-autosize/TextareaAutoSize.js
-index 4d808cf3d9b8dafcccf4c30ab9e33fa81d3e0730..96bfdc8eb4af973b7a650ce3286e3c46efbed526 100644
+index 8122f0681eb27c3334b9dd7ac7b794e8303f04b1..196554f75465d4248c356256e451988b9472ce22 100644
 --- a/esm/utils/components/textarea-autosize/TextareaAutoSize.js
 +++ b/esm/utils/components/textarea-autosize/TextareaAutoSize.js
 @@ -134,11 +134,24 @@ const TextareaAutosize = forwardRef((_a, ref) => {
@@ -71,8 +71,21 @@ index 4d808cf3d9b8dafcccf4c30ab9e33fa81d3e0730..96bfdc8eb4af973b7a650ce3286e3c46
              handleResize.clear();
              containerWindow.removeEventListener("resize", handleResize);
              if (resizeObserver) {
+diff --git a/src/types/theme.d.ts b/src/types/theme.d.ts
+index d7fe3128e909ded3b775fc4fddbabea226a5e8b1..7a830211dbcf5cf52ecfd1c1ce833ef178fefff7 100644
+--- a/src/types/theme.d.ts
++++ b/src/types/theme.d.ts
+@@ -8,7 +8,7 @@ export type AkselColor = AkselColorRole | keyof CustomAkselColor;
+ 
+ declare global {
+   namespace React {
+-    interface HTMLAttributes {
++    interface HTMLAttributes<T> {
+       "data-color"?: AkselColor;
+     }
+   }
 diff --git a/src/utils/components/textarea-autosize/TextareaAutoSize.tsx b/src/utils/components/textarea-autosize/TextareaAutoSize.tsx
-index ee56f9bd77358384e76e1a1ed59e1d425f7955e3..623dff7537f8fb331325a28385ee602092d3f71b 100644
+index 70aab799521b0b80cfe58cc0f397c345f116604b..9a0a4b39e695e2003f1d6c829512283650f6f1cf 100644
 --- a/src/utils/components/textarea-autosize/TextareaAutoSize.tsx
 +++ b/src/utils/components/textarea-autosize/TextareaAutoSize.tsx
 @@ -205,12 +205,25 @@ const TextareaAutosize = forwardRef<HTMLTextAreaElement, TextareaAutosizeProps>(
@@ -102,16 +115,3 @@ index ee56f9bd77358384e76e1a1ed59e1d425f7955e3..623dff7537f8fb331325a28385ee6020
          handleResize.clear();
          containerWindow.removeEventListener("resize", handleResize);
          if (resizeObserver) {
-diff --git a/src/types/theme.d.ts b/src/types/theme.d.ts
-index ae2650dbe23ad609287fe26847bafe5730e412d5..8e4344da52dd3ca61fe0ebbf422019937ec47aad 100644
---- a/src/types/theme.d.ts
-+++ b/src/types/theme.d.ts
-@@ -8,7 +8,7 @@ export type AkselColor = AkselColorRole | keyof CustomAkselColor;
- 
- declare global {
-   namespace React {
--    interface HTMLAttributes {
-+    interface HTMLAttributes<T> {
-       "data-color"?: AkselColor;
-     }
-   }

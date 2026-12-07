@@ -2,12 +2,12 @@ import {
   IDashboardDetailResponse,
   IDashboardTable,
   ITemaDashboardStats,
-} from '../../../constants/dashboard/dashboardConstants'
-import { EEtterlevelseDokumentasjonStatus } from '../../../constants/etterlevelseDokumentasjon/etterlevelseDokumentasjonConstants'
+} from '@/constants/dashboard/dashboardConstants'
+import { EEtterlevelseDokumentasjonStatus } from '@/constants/etterlevelseDokumentasjon/etterlevelseDokumentasjonConstants'
 import {
   EPvkDokumentStatus,
   EPvkVurdering,
-} from '../../../constants/etterlevelseDokumentasjon/personvernkonsekvensevurdering/personvernkonsekvensevurderingConstants'
+} from '@/constants/etterlevelseDokumentasjon/personvernkonsekvensevurdering/personvernkonsekvensevurderingConstants'
 import { expect, frontendUrl, test } from '../../utils/fixtures'
 import { mockAdmin } from '../../utils/roller'
 
@@ -209,6 +209,24 @@ for (const path of [
       await expect(icon).toBeVisible()
       await expect(icon).toHaveAttribute('data-sort-direction', 'none')
     }
+  })
+
+  test(`keyboard focus can leave and re-enter the DataGrid on ${path}`, async ({ page }) => {
+    await page.goto(`${frontendUrl}${path}`, { waitUntil: 'domcontentloaded' })
+    const table = page.getByRole('table', { name: 'Etterlevelsesdokumenter' })
+    const firstSortButton = table.getByRole('columnheader').first().getByRole('button')
+    await expect(firstSortButton).toBeEnabled()
+    await firstSortButton.focus()
+    await expect(table).toHaveAttribute('tabindex', '-1')
+
+    await page.keyboard.press('Shift+Tab')
+    await expect
+      .poll(() => table.evaluate((element) => element.contains(document.activeElement)))
+      .toBe(false)
+    await expect(table).toHaveAttribute('tabindex', '0')
+
+    await page.keyboard.press('Tab')
+    await expect(firstSortButton).toBeFocused()
   })
 }
 
