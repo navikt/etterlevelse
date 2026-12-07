@@ -1,5 +1,5 @@
 import { useQuery } from '@apollo/client/react'
-import { ExclamationmarkTriangleIcon, InformationSquareIcon } from '@navikt/aksel-icons'
+import { ExclamationmarkTriangleIcon } from '@navikt/aksel-icons'
 import { BodyShort, Heading, InfoCard, Link, ReadMore, Tag } from '@navikt/ds-react'
 import { FormikProps } from 'formik'
 import moment from 'moment'
@@ -238,16 +238,6 @@ export const EtterlevelseKravView: FunctionComponent<TProps> = ({
               <Heading size='medium' level='1'>
                 {krav.navn}
               </Heading>
-
-              {krav.varselMelding && (
-                <div className='my-3'>
-                  <InfoCard data-color='info' className='w-fit' size='small'>
-                    <InfoCard.Message icon={<InformationSquareIcon aria-hidden />}>
-                      {krav.varselMelding}
-                    </InfoCard.Message>
-                  </InfoCard>
-                </div>
-              )}
             </div>
           </div>
           <div className='w-full flex'>

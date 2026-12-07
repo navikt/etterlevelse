@@ -51,7 +51,7 @@ const checkIfVarslingsAddresserIsEmpty = (varslingsadressers: IVarslingsadresse[
 
 const varslingsadresserCheck = yup.array().test({
   name: 'varslingsadresserCheck',
-  message: 'Påkrevd minst en varslingsadresse',
+  message: 'Du må legge til minst en varslingsadresse',
   test: function (varslingsadresser) {
     const { parent } = this
     return activeStatusValueValidation(
