@@ -168,7 +168,7 @@ public class DashboardService {
                 .map(dok -> {
                     List<Etterlevelse> etterlevelserForDok = etterlevelseService.getByEtterlevelseDokumentasjon(dok.getId());
                     List<Krav> kravForEdok = new ArrayList<>(aktivKrav.stream().filter(k ->
-                            !new HashSet<>(dok.getIrrelevansFor()).containsAll(k.getRelevansFor()) || k.getRelevansFor().isEmpty()
+                            dok.isKravRelevant(k.getRelevansFor())
                     ).toList());
 
                     List<Etterlevelse> aktivEtterlevelserForDok = etterlevelserForDok.stream().filter(e ->  aktivKrav.stream().anyMatch(k ->
@@ -465,7 +465,7 @@ public class DashboardService {
         SuksesskriterierStats suksesskriterierStats = getSuksesskriterierStats(alleAktivEtterlevelse);
 
         List<EtterlevelseDokumentasjon> etterlevelseDokumentasjonsWithPersonOpplysning = doks.stream()
-                .filter(d -> !d.getEtterlevelseDokumentasjonData().getIrrelevansFor().contains("PERSONOPPLYSNINGER"))
+                .filter(d -> d.getEtterlevelseDokumentasjonData().getRelevantFor().contains("PERSONOPPLYSNINGER"))
                 .toList();
 
 
@@ -676,7 +676,7 @@ public class DashboardService {
             var etterlevelseList = etterlevelseByDokId.getOrDefault(dok.getId(), List.of());
 
             List<Krav> kravForEdok = new ArrayList<>(aktivKrav.stream().filter(k ->
-                    !new HashSet<>(dok.getIrrelevansFor()).containsAll(k.getRelevansFor()) || k.getRelevansFor().isEmpty()
+                    dok.isKravRelevant(k.getRelevansFor())
             ).toList());
 
             var aktivEtterlevelseList = etterlevelseList.stream()
@@ -887,11 +887,7 @@ public class DashboardService {
                 .collect(Collectors.toSet());
 
         long ikkePaabegynt = doks.stream()
-                .filter(dok -> {
-                    var irrelevans = dok.getIrrelevansFor();
-                    var relevansFor = krav.getRelevansFor();
-                    return relevansFor.isEmpty() || !new HashSet<>(irrelevans).containsAll(relevansFor);
-                })
+                .filter(dok -> dok.isKravRelevant(krav.getRelevansFor()))
                 .filter(dok -> !dokIdsWithEtterlevelse.contains(dok.getId()))
                 .count();
 

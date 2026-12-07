@@ -64,19 +64,19 @@ public class KravRepoImpl implements KravRepoCustom {
                                    and ettlev.etterlevelse_dokumentasjon_id = :etterlevelseDokumentasjonId
                           ) 
                           or jsonb_array_length(data -> 'relevansFor') = 0
-                          or jsonb_array_length((data -> 'relevansFor') - array(
-                            select jsonb_array_elements_text(data -> 'irrelevansFor') 
-                            from etterlevelse_dokumentasjon where id = :etterlevelseDokumentasjonId)
-                            ) > 0
+                          or data -> 'relevansFor' ??| array(
+                            select jsonb_array_elements_text(data -> 'relevantFor')
+                            from etterlevelse_dokumentasjon where id = :etterlevelseDokumentasjonId
+                          )
                         )
                         """;
             } else {
                 query += """
-                        and data -> 'relevansFor' ??| array(
-                         select jsonb_array_elements_text(data -> 'irrelevansFor')
+                        and jsonb_array_length((data -> 'relevansFor') - array(
+                         select jsonb_array_elements_text(data -> 'relevantFor')
                          from etterlevelse_dokumentasjon
                          where id = :etterlevelseDokumentasjonId
-                        )
+                        )) > 0
                         """;
             }
             par.addValue("etterlevelseDokumentasjonId", filter.getEtterlevelseDokumentasjonId());

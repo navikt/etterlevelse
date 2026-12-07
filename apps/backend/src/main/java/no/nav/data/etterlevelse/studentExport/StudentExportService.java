@@ -27,7 +27,6 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
-import java.util.HashSet;
 import java.util.List;
 
 @Slf4j
@@ -59,7 +58,7 @@ public class StudentExportService {
             var pvkDokument = pvkDokumentService.getByEtterlevelseDokumentasjon(ed.getId());
 
             List<Krav> kravForEdok = new ArrayList<>(alleAktivKrav.stream().filter(k ->
-                    !new HashSet<>(ed.getIrrelevansFor()).containsAll(k.getRelevansFor()) || k.getRelevansFor().isEmpty()
+                    ed.isKravRelevant(k.getRelevansFor())
             ).toList());
 
             var etterlevelser = etterlevelseService.getByEtterlevelseDokumentasjon(ed.getId())
