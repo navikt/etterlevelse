@@ -1043,10 +1043,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@navikt/ds-css@npm:^8.23.2":
-  version: 8.23.2
-  resolution: "@navikt/ds-css@npm:8.23.2"
-  checksum: 10c0/c239205b9940eb7e7bb4da318651df897bde4ef4cf8c1105a85cb4b71e0cdd949f72feb46916f108412d077703a227bf02b861872b8c1bb9f02bdab7f1f8ec2d
+"@navikt/ds-css@npm:^8.24.0":
+  version: 8.24.0
+  resolution: "@navikt/ds-css@npm:8.24.0"
+  checksum: 10c0/f7bfa248ce69f2c47c779ab8eb7788b645816cd0b6ffc3c362d2c6f7ce5459e89e8135dd6c0c63e6072095d5763e18df77bffe3828278b72e20da84d18d9abb6
   languageName: node
   linkType: hard
 
@@ -3929,7 +3929,7 @@ __metadata:
     "@fortawesome/react-fontawesome": "npm:^3.5.0"
     "@navikt/aksel-icons": "npm:^8.23.2"
     "@navikt/analytics-types": "npm:^0.0.13"
-    "@navikt/ds-css": "npm:^8.23.2"
+    "@navikt/ds-css": "npm:^8.24.0"
     "@navikt/ds-react": "npm:^8.23.2"
     "@navikt/ds-tailwind": "npm:^8.23.2"
     "@next/eslint-plugin-next": "npm:^16.4.6"
