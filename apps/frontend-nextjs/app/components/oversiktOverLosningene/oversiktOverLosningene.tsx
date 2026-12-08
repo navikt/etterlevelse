@@ -123,7 +123,7 @@ export const OversiktOverLosningene = () => {
             loading='eager'
             className='mr-2.5 mt-6'
             src={KortOmLosningeneSammenhengenMellomVerktoyene}
-            alt='Skjermbilde som viser sammenhengen mellom verktøyene Behandlingskatalogen, Støtte til Etterlevelse og Digital PVK.'
+            alt='Det finnes koblinger mellom alle løsningene. Etterlevelsesdokumenter kobles til behandlinger i Behandlingskatalogen. Personvernkonsekvensvurdering (PVK) innhenter informasjon om disse behandlingene. En PVK hører til et bestemt etterlevelsesdokument.'
           />
           <Heading size='small' level='3' spacing>
             Forholdet mellom Støtte til etterlevelse og Behandlingskatalogen

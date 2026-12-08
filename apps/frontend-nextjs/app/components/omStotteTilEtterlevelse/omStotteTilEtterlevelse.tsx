@@ -193,7 +193,7 @@ const OmStotteTilEtterlevelse = () => {
               loading='eager'
               className='mr-2.5 mt-6 mb-12'
               src={TemainndelingOgTemaoversiktReadmore}
-              alt='Skjermbilde som viser temainndeling og temaoversikt'
+              alt='Skjermbilde fra Støtte til etterlevelse, den siden som heter Forstå kravene. Siden er inndelt i temaer alfabetisk: først Arkiv og dokumentasjon og så Elektronisk kommunikasjon, og så videre. Temainndelingene peker hver for seg videre til mer informasjon om temaet. '
             />
           </ReadMore>
           <BodyLong spacing>
@@ -215,7 +215,7 @@ const OmStotteTilEtterlevelse = () => {
               loading='eager'
               className='mr-2.5 mt-6 mb-12'
               src={VisMegHvordanEnKravsideSerUt}
-              alt='Skjermbilde som viser en kravside'
+              alt='Skjermbilde fra Støtte til etterlevelse som viser en kravside. Siden begynner med kravnavnet samt en kort beskrivelse, "Hensikten med kravet". Hoveddelen går på en serie med suksesskriterier som man skal vurdere. Til side står det en liste med lenker til aktuelt regelverk.'
             />
           </ReadMore>
           <BodyLong spacing>

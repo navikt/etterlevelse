@@ -61,7 +61,7 @@ const OmPvkPage = () => {
             loading='eager'
             className='mr-2.5 mt-6 mb-12'
             src={SkjermbildePVK}
-            alt='Skjermbilde fra forsiden av vår digitale PVK-løsning.'
+            alt='Skjermbilde fra Støtte til etterlevelse som viser steg 2 i den digitale personvernkonsekvensvurderingen, som er å beskrive behandlingens livsløp. Siden viser alle 8 stegene i en digital PVK øverst. I hoveddelen forklares det at behandlingens livsløp beskriver hvor og hvordan personopplysninger flyter. '
           />
           <Heading size='medium' level='2' spacing id='formaalet-med-pvk'>
             Hva er formålet med Personvernkonsekvensvurdering (PVK)?
@@ -129,7 +129,7 @@ const OmPvkPage = () => {
               loading='eager'
               className='mr-2.5 mt-6 mb-12'
               src={VisMegHvorJegFinnerDigitalPVK}
-              alt='Skjermbilde som viser hvor man finner Digital PVK'
+              alt='Skjermbilde fra Støtte til etterlevelse som viser at Digital PVK finner man ved å trykke på knappen "Personvernkonsekvensvurdering (PVK)". I Skjermbildet er knappen aktivert, og tre valg ("Tegn behandlingens livsløp", Beskriv behandlingens art og omfang", og "Vurder behov for PVK") er synlige i nedtrekksmeny. '
             />
           </ReadMore>
           <BodyLong spacing>

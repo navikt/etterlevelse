@@ -241,7 +241,7 @@ const OmStotteTilEtterlevelseAccordion = () => {
             loading='eager'
             className='mr-2.5 mt-6 mb-12'
             src={JobbeITemaoversikten}
-            alt='Skjermbilde som viser temaoversikten'
+            alt='Skjermbilde fra Støtte til etterlevelse, som viser øverst på et etterlevelsesdokument. Den viser navnet til etterlevelsesdokumentet øverst, etterfulgt av temaoversikten. Tema "Elektronisk kommunikasjon" er åpent, og de tre første kravene i dette temaet er synlig. '
           />
           <BodyLong spacing>
             Basert på hvilke egenskaper dere valgte som relevante for deres dokumentasjon, får dere
@@ -362,7 +362,7 @@ const OmStotteTilEtterlevelseAccordion = () => {
               loading='eager'
               className='mr-2.5 mt-6 mb-12'
               src={VisMegHvorJegFinnerDigitalPVK}
-              alt='Skjermbilde som viser hvor man finner Digital PVK'
+              alt='Skjermbilde fra Støtte til etterlevelse, som viser øverst på et etterlevelsesdokument. Til venstre er knappen for å få tilgang til digital personvernkonsekvensvurdering markert. Knappen er aktivert, og man kan velge mellom "Tegn behandlingens livsløp", "Beskriv behandlingens art og omfang" og "Vurdert behov for PVK".'
             />
           </ReadMore>
           <BodyLong spacing>
