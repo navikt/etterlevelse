@@ -17,12 +17,14 @@ import EgenDefinertSporsmalModal from './egenDefinertSporsmalModal'
 type TProps = {
   suksesskriterium: ISuksesskriterie
   index: number
+  scrollMarginTop?: number
   fieldArrayRenderProps: FieldArrayRenderProps
   update: (felter: Partial<ISuksesskriterie>) => void
 }
 
 const EgenDefinertSporsmalAccordionContent: FunctionComponent<TProps> = ({
   index,
+  scrollMarginTop,
   suksesskriterium,
   fieldArrayRenderProps,
   update,
@@ -88,7 +90,11 @@ const EgenDefinertSporsmalAccordionContent: FunctionComponent<TProps> = ({
           })
 
           return (
-            <div className='my-5'>
+            <div
+              id={`suksesskriterier[${index}].egenDefinertSporsmaler`}
+              className='my-5'
+              style={{ scrollMarginTop }}
+            >
               <Table className='block xl:table'>
                 <Table.Body className='block xl:table-row-group'>
                   {egenDefinertSporsmaler.map(

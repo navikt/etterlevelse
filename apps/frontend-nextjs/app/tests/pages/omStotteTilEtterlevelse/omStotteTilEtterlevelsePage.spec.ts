@@ -292,9 +292,12 @@ test.describe('Om Støtte til etterlevelse', () => {
   for (const [name, image] of [
     [
       'Vis meg hvordan kravene inndeles i temaer',
-      'Skjermbilde som viser temainndeling og temaoversikt',
+      'Skjermbilde fra Støtte til etterlevelse, den siden som heter Forstå kravene. Siden er inndelt i temaer alfabetisk: først Arkiv og dokumentasjon og så Elektronisk kommunikasjon, og så videre. Temainndelingene peker hver for seg videre til mer informasjon om temaet.',
     ],
-    ['Vis meg hvordan en kravside ser ut', 'Skjermbilde som viser en kravside'],
+    [
+      'Vis meg hvordan en kravside ser ut',
+      'Skjermbilde fra Støtte til etterlevelse som viser en kravside. Siden begynner med kravnavnet samt en kort beskrivelse, "Hensikten med kravet". Hoveddelen går på en serie med suksesskriterier som man skal vurdere. Til side står det en liste med lenker til aktuelt regelverk.',
+    ],
   ]) {
     test(`Som en bruker vil jeg vise og skjule «${name}»`, async ({ page }) => {
       const main: Locator = page.getByRole('main')

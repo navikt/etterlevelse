@@ -91,6 +91,9 @@ const KravSuksesskriterieAccordionField = ({
 
   const flytAccordionHeaderRef = useRef<HTMLButtonElement>(null)
   const [flytAccordionHeaderHeight, setFlytAccordionHeaderHeight] = useState<number>(0)
+  const egenDefinertSporsmalAccordionHeaderRef = useRef<HTMLButtonElement>(null)
+  const [egenDefinertSporsmalAccordionHeaderHeight, setEgenDefinertSporsmalAccordionHeaderHeight] =
+    useState<number>(0)
 
   const flytFraSkjema = [
     suksesskriterium.oppfyltStatusFlyt,
@@ -204,6 +207,16 @@ const KravSuksesskriterieAccordionField = ({
     return () => observer.disconnect()
   }, [])
 
+  useEffect(() => {
+    const egenDefinertSporsmalAccordionHeader = egenDefinertSporsmalAccordionHeaderRef.current
+    if (!egenDefinertSporsmalAccordionHeader) return
+    const observer = new ResizeObserver(() =>
+      setEgenDefinertSporsmalAccordionHeaderHeight(egenDefinertSporsmalAccordionHeader.offsetHeight)
+    )
+    observer.observe(egenDefinertSporsmalAccordionHeader)
+    return () => observer.disconnect()
+  }, [])
+
   return (
     <Accordion className='mb-2.5'>
       {env.isDev && (
@@ -267,7 +280,11 @@ const KravSuksesskriterieAccordionField = ({
 
       {env.isDev && (
         <AccordionItem className='mb-2'>
-          <AccordionHeader className='sticky z-9 bg-white' style={{ top: headerHeight }}>
+          <AccordionHeader
+            ref={egenDefinertSporsmalAccordionHeaderRef}
+            className='sticky z-9 bg-white'
+            style={{ top: headerHeight }}
+          >
             <Heading level='4' size='small'>
               Valgfritt: legge inn egendefinert spørsmål
             </Heading>
@@ -276,6 +293,7 @@ const KravSuksesskriterieAccordionField = ({
             <EgenDefinertSporsmalAccordionContent
               suksesskriterium={suksesskriterium}
               index={index}
+              scrollMarginTop={headerHeight + egenDefinertSporsmalAccordionHeaderHeight}
               fieldArrayRenderProps={fieldArrayRenderProps}
               update={update}
             />
