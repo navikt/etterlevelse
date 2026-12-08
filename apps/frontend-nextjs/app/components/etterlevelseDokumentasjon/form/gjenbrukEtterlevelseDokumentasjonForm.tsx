@@ -94,6 +94,8 @@ const GjenbrukEtterlevelseDokumentasjonForm: FunctionComponent<TProps> = ({
   const codelist = useContext(CodelistContext)
   const router = useRouter()
 
+  const brandBlueSoft = '#EEF6FC'
+
   const relevansOptions: IGetParsedOptionsProps[] = codelist.utils.getParsedOptions(
     EListName.RELEVANS
   )
@@ -244,98 +246,209 @@ const GjenbrukEtterlevelseDokumentasjonForm: FunctionComponent<TProps> = ({
               </CheckboxGroup>
             </div>
 
-            <Heading className='mt-5' size='small' level='2' spacing id='behandling'>
-              {EEtterlevelseDokumentFormConstants.VELG_BEHANDLINGER_OG_SYSTEMER}
-            </Heading>
+            <div className={`bg-[${brandBlueSoft}] rounded-lg p-4`}>
+              <Heading size='small' level='2' spacing id='behandling'>
+                {EEtterlevelseDokumentFormConstants.VELG_BEHANDLINGER_OG_SYSTEMER}
+              </Heading>
 
-            <FieldWrapper>
-              <FieldArray name='behandlinger'>
-                {(fieldArrayRenderProps: FieldArrayRenderProps) => (
-                  <div className='my-3'>
-                    <LabelWithDescription
-                      label={EEtterlevelseDokumentFormConstants.VELG_BEHANDLINGER_OG_SYSTEMER_LABEL}
-                      description={EEtterlevelseDokumentFormConstants.SOK}
-                    />
-                    <div className='w-full'>
-                      <AsyncSelect
-                        aria-label={EEtterlevelseDokumentFormConstants.SOK_BEHANDLINGER}
-                        placeholder=''
-                        tabSelectsValue={false}
-                        components={{ DropdownIndicator }}
-                        noOptionsMessage={({ inputValue }) => noOptionMessage(inputValue)}
-                        controlShouldRenderValue={false}
-                        loadingMessage={() => EEtterlevelseDokumentFormConstants.SOKER}
-                        isClearable={false}
-                        loadOptions={searchBehandlingOptions}
-                        onChange={(value) => {
-                          if (value) {
-                            fieldArrayRenderProps.push(value)
-                          }
-                        }}
-                        styles={selectOverrides}
-                      />
-                    </div>
-                    <RenderTagList
-                      list={fieldArrayRenderProps.form.values.behandlinger.map(
-                        (behandling: IBehandling) => behandlingName(behandling)
-                      )}
-                      onRemove={fieldArrayRenderProps.remove}
-                    />
-                  </div>
-                )}
-              </FieldArray>
-            </FieldWrapper>
-
-            <ReadMore
-              header={EEtterlevelseDokumentFormConstants.DATABEHANDLER}
-              defaultOpen={values.dpBehandlinger && values.dpBehandlinger.length !== 0}
-            >
-              <FieldArray name='dpBehandlinger'>
-                {(fieldArrayRenderProps: FieldArrayRenderProps) => (
-                  <div className='my-3'>
-                    <LabelWithDescription
-                      label={EEtterlevelseDokumentFormConstants.DATABEHANDLER_LABEL}
-                      description={EEtterlevelseDokumentFormConstants.SOK}
-                    />
-                    <div className='w-full'>
-                      <AsyncSelect
-                        aria-label={EEtterlevelseDokumentFormConstants.SOK_BEHANDLINGER}
-                        placeholder=''
-                        tabSelectsValue={false}
-                        components={{ DropdownIndicator }}
-                        noOptionsMessage={({ inputValue }) => noOptionMessage(inputValue)}
-                        controlShouldRenderValue={false}
-                        loadingMessage={() => EEtterlevelseDokumentFormConstants.SOKER}
-                        isClearable={false}
-                        loadOptions={searchDpBehandlingOptions}
-                        onChange={(value: any) => {
-                          if (value) {
-                            fieldArrayRenderProps.push(value)
-                          }
-                        }}
-                        styles={selectOverrides}
-                      />
-                    </div>
-                    <RenderTagList
-                      list={fieldArrayRenderProps.form.values.dpBehandlinger.map(
-                        (dpBehandling: IDpBehandling) => dpBehandlingName(dpBehandling)
-                      )}
-                      onRemove={fieldArrayRenderProps.remove}
-                    />
-                  </div>
-                )}
-              </FieldArray>
-            </ReadMore>
-
-            {env.isDev && (
-              <div id='ardoqSystemData' className='flex flex-col lg:flex-row gap-5'>
-                <FieldArray name='ardoqSystemData'>
+              <FieldWrapper>
+                <FieldArray name='behandlinger'>
                   {(fieldArrayRenderProps: FieldArrayRenderProps) => (
-                    <div className='flex-1'>
-                      <LabelWithDescription label={EEtterlevelseDokumentFormConstants.SYSTEMER} />
+                    <div className='my-3'>
+                      <LabelWithDescription
+                        label={
+                          EEtterlevelseDokumentFormConstants.VELG_BEHANDLINGER_OG_SYSTEMER_LABEL
+                        }
+                        description={EEtterlevelseDokumentFormConstants.SOK}
+                      />
                       <div className='w-full'>
                         <AsyncSelect
-                          aria-label={EEtterlevelseDokumentFormConstants.SOK_SYSTEMER}
+                          aria-label={EEtterlevelseDokumentFormConstants.SOK_BEHANDLINGER}
+                          placeholder=''
+                          tabSelectsValue={false}
+                          components={{ DropdownIndicator }}
+                          noOptionsMessage={({ inputValue }) => noOptionMessage(inputValue)}
+                          controlShouldRenderValue={false}
+                          loadingMessage={() => EEtterlevelseDokumentFormConstants.SOKER}
+                          isClearable={false}
+                          loadOptions={searchBehandlingOptions}
+                          onChange={(value) => {
+                            if (value) {
+                              fieldArrayRenderProps.push(value)
+                            }
+                          }}
+                          styles={selectOverrides}
+                        />
+                      </div>
+                      <RenderTagList
+                        list={fieldArrayRenderProps.form.values.behandlinger.map(
+                          (behandling: IBehandling) => behandlingName(behandling)
+                        )}
+                        onRemove={fieldArrayRenderProps.remove}
+                      />
+                    </div>
+                  )}
+                </FieldArray>
+              </FieldWrapper>
+
+              <ReadMore
+                header={EEtterlevelseDokumentFormConstants.DATABEHANDLER}
+                defaultOpen={values.dpBehandlinger && values.dpBehandlinger.length !== 0}
+              >
+                <FieldArray name='dpBehandlinger'>
+                  {(fieldArrayRenderProps: FieldArrayRenderProps) => (
+                    <div className='my-3'>
+                      <LabelWithDescription
+                        label={EEtterlevelseDokumentFormConstants.DATABEHANDLER_LABEL}
+                        description={EEtterlevelseDokumentFormConstants.SOK}
+                      />
+                      <div className='w-full'>
+                        <AsyncSelect
+                          aria-label={EEtterlevelseDokumentFormConstants.SOK_BEHANDLINGER}
+                          placeholder=''
+                          tabSelectsValue={false}
+                          components={{ DropdownIndicator }}
+                          noOptionsMessage={({ inputValue }) => noOptionMessage(inputValue)}
+                          controlShouldRenderValue={false}
+                          loadingMessage={() => EEtterlevelseDokumentFormConstants.SOKER}
+                          isClearable={false}
+                          loadOptions={searchDpBehandlingOptions}
+                          onChange={(value: any) => {
+                            if (value) {
+                              fieldArrayRenderProps.push(value)
+                            }
+                          }}
+                          styles={selectOverrides}
+                        />
+                      </div>
+                      <RenderTagList
+                        list={fieldArrayRenderProps.form.values.dpBehandlinger.map(
+                          (dpBehandling: IDpBehandling) => dpBehandlingName(dpBehandling)
+                        )}
+                        onRemove={fieldArrayRenderProps.remove}
+                      />
+                    </div>
+                  )}
+                </FieldArray>
+              </ReadMore>
+
+              {env.isDev && (
+                <div id='ardoqSystemData' className='flex flex-col lg:flex-row gap-5'>
+                  <FieldArray name='ardoqSystemData'>
+                    {(fieldArrayRenderProps: FieldArrayRenderProps) => (
+                      <div className='flex-1'>
+                        <LabelWithDescription label={EEtterlevelseDokumentFormConstants.SYSTEMER} />
+                        <div className='w-full'>
+                          <AsyncSelect
+                            aria-label={EEtterlevelseDokumentFormConstants.SOK_SYSTEMER}
+                            placeholder=''
+                            tabSelectsValue={false}
+                            components={{ DropdownIndicator }}
+                            noOptionsMessage={({ inputValue }) => {
+                              return noOptionMessage(inputValue)
+                            }}
+                            controlShouldRenderValue={false}
+                            loadingMessage={() => EEtterlevelseDokumentFormConstants.SOKER}
+                            isClearable={false}
+                            loadOptions={useArdoqSearch}
+                            onChange={(value: any) => {
+                              if (
+                                value &&
+                                fieldArrayRenderProps.form.values.ardoqSystemData.filter(
+                                  (ardoqSystem: IArdoqSystem) =>
+                                    ardoqSystem.ardoqID === value.ardoqID
+                                ).length === 0
+                              ) {
+                                fieldArrayRenderProps.push(value)
+                              }
+                            }}
+                            styles={selectOverrides}
+                          />
+                          <RenderTagList
+                            list={fieldArrayRenderProps.form.values.ardoqSystemData.map(
+                              (ardoqSystem: IArdoqSystem) => ardoqSystem.navn
+                            )}
+                            onRemove={fieldArrayRenderProps.remove}
+                          />
+                        </div>
+                      </div>
+                    )}
+                  </FieldArray>
+                  <div className='flex-1' />
+                </div>
+              )}
+
+              <ROSEdit />
+            </div>
+
+            <div className={`bg-[${brandBlueSoft}] rounded-lg p-4 mt-8`}>
+              <Heading level='2' size='small' spacing>
+                {EEtterlevelseDokumentFormConstants.REDIGERINGSTILGANG}
+              </Heading>
+
+              <InfoCard data-color='info' className=' max-w-[70ch]' size='small'>
+                <InfoCard.Header icon={<InformationSquareIcon aria-hidden />}>
+                  <InfoCard.Title>
+                    {EEtterlevelseDokumentFormConstants.REDIGERINGSTILGANG_TITTEL}{' '}
+                    <ExternalLink href='https://teamkatalogen.nav.no/'>
+                      sjekk Teamkatalogen
+                    </ExternalLink>
+                  </InfoCard.Title>
+                </InfoCard.Header>
+              </InfoCard>
+
+              <div id='teamsData' className='flex flex-col lg:flex-row gap-5 mb-5'>
+                <FieldArray name='teamsData'>
+                  {(fieldArrayRenderProps: FieldArrayRenderProps) => (
+                    <div className='flex-1'>
+                      <LabelWithTooltip
+                        label={EEtterlevelseDokumentFormConstants.SOK_TEAMKATALOG}
+                        tooltip=''
+                      />
+                      <div className='w-full'>
+                        <AsyncSelect
+                          aria-label={EEtterlevelseDokumentFormConstants.SOK_TEAM}
+                          placeholder=''
+                          tabSelectsValue={false}
+                          components={{ DropdownIndicator }}
+                          noOptionsMessage={({ inputValue }) => noOptionMessage(inputValue)}
+                          controlShouldRenderValue={false}
+                          loadingMessage={() => EEtterlevelseDokumentFormConstants.SOKER}
+                          isClearable={false}
+                          loadOptions={useSearchTeamOptions}
+                          onChange={(value: any) => {
+                            if (
+                              value &&
+                              fieldArrayRenderProps.form.values.teamsData.filter(
+                                (team: ITeam) => team.id === value.id
+                              ).length === 0
+                            ) {
+                              fieldArrayRenderProps.push(value)
+                            }
+                          }}
+                          styles={selectOverrides}
+                        />
+                      </div>
+                      <RenderTagList
+                        list={fieldArrayRenderProps.form.values.teamsData.map(
+                          (tema: ITeam) => tema.name
+                        )}
+                        onRemove={fieldArrayRenderProps.remove}
+                      />
+                    </div>
+                  )}
+                </FieldArray>
+                <div className='flex-1' />
+              </div>
+
+              <div id='resourcesData' className='flex flex-col lg:flex-row gap-5 mb-5'>
+                <FieldArray name='resourcesData'>
+                  {(fieldArrayRenderProps: FieldArrayRenderProps) => (
+                    <div className='flex-1'>
+                      <LabelWithTooltip label='Søk etter person' tooltip='' />
+                      <div className='w-full'>
+                        <AsyncSelect
+                          aria-label='Søk etter person'
                           placeholder=''
                           tabSelectsValue={false}
                           components={{ DropdownIndicator }}
@@ -345,12 +458,12 @@ const GjenbrukEtterlevelseDokumentasjonForm: FunctionComponent<TProps> = ({
                           controlShouldRenderValue={false}
                           loadingMessage={() => EEtterlevelseDokumentFormConstants.SOKER}
                           isClearable={false}
-                          loadOptions={useArdoqSearch}
+                          loadOptions={searchResourceByNameOptions}
                           onChange={(value: any) => {
                             if (
                               value &&
-                              fieldArrayRenderProps.form.values.ardoqSystemData.filter(
-                                (ardoqSystem: IArdoqSystem) => ardoqSystem.ardoqID === value.ardoqID
+                              fieldArrayRenderProps.form.values.resourcesData.filter(
+                                (team: ITeamResource) => team.navIdent === value.navIdent
                               ).length === 0
                             ) {
                               fieldArrayRenderProps.push(value)
@@ -359,245 +472,105 @@ const GjenbrukEtterlevelseDokumentasjonForm: FunctionComponent<TProps> = ({
                           styles={selectOverrides}
                         />
                         <RenderTagList
-                          list={fieldArrayRenderProps.form.values.ardoqSystemData.map(
-                            (ardoqSystem: IArdoqSystem) => ardoqSystem.navn
-                          )}
-                          onRemove={fieldArrayRenderProps.remove}
-                        />
-                      </div>
-                    </div>
-                  )}
-                </FieldArray>
-                <div className='flex-1' />
-              </div>
-            )}
-
-            <ROSEdit />
-
-            <Heading level='2' size='small' spacing>
-              {EEtterlevelseDokumentFormConstants.REDIGERINGSTILGANG}
-            </Heading>
-
-            <InfoCard data-color='info' className=' max-w-[70ch]' size='small'>
-              <InfoCard.Header icon={<InformationSquareIcon aria-hidden />}>
-                <InfoCard.Title>
-                  {EEtterlevelseDokumentFormConstants.REDIGERINGSTILGANG_TITTEL}{' '}
-                  <ExternalLink href='https://teamkatalogen.nav.no/'>
-                    sjekk Teamkatalogen
-                  </ExternalLink>
-                </InfoCard.Title>
-              </InfoCard.Header>
-            </InfoCard>
-
-            <div id='teamsData' className='flex flex-col lg:flex-row gap-5 mb-5'>
-              <FieldArray name='teamsData'>
-                {(fieldArrayRenderProps: FieldArrayRenderProps) => (
-                  <div className='flex-1'>
-                    <LabelWithTooltip
-                      label={EEtterlevelseDokumentFormConstants.SOK_TEAMKATALOG}
-                      tooltip=''
-                    />
-                    <div className='w-full'>
-                      <AsyncSelect
-                        aria-label={EEtterlevelseDokumentFormConstants.SOK_TEAM}
-                        placeholder=''
-                        tabSelectsValue={false}
-                        components={{ DropdownIndicator }}
-                        noOptionsMessage={({ inputValue }) => noOptionMessage(inputValue)}
-                        controlShouldRenderValue={false}
-                        loadingMessage={() => EEtterlevelseDokumentFormConstants.SOKER}
-                        isClearable={false}
-                        loadOptions={useSearchTeamOptions}
-                        onChange={(value: any) => {
-                          if (
-                            value &&
-                            fieldArrayRenderProps.form.values.teamsData.filter(
-                              (team: ITeam) => team.id === value.id
-                            ).length === 0
-                          ) {
-                            fieldArrayRenderProps.push(value)
-                          }
-                        }}
-                        styles={selectOverrides}
-                      />
-                    </div>
-                    <RenderTagList
-                      list={fieldArrayRenderProps.form.values.teamsData.map(
-                        (tema: ITeam) => tema.name
-                      )}
-                      onRemove={fieldArrayRenderProps.remove}
-                    />
-                  </div>
-                )}
-              </FieldArray>
-              <div className='flex-1' />
-            </div>
-
-            <div id='resourcesData' className='flex flex-col lg:flex-row gap-5 mb-5'>
-              <FieldArray name='resourcesData'>
-                {(fieldArrayRenderProps: FieldArrayRenderProps) => (
-                  <div className='flex-1'>
-                    <LabelWithTooltip label='Søk etter person' tooltip='' />
-                    <div className='w-full'>
-                      <AsyncSelect
-                        aria-label='Søk etter person'
-                        placeholder=''
-                        tabSelectsValue={false}
-                        components={{ DropdownIndicator }}
-                        noOptionsMessage={({ inputValue }) => {
-                          return noOptionMessage(inputValue)
-                        }}
-                        controlShouldRenderValue={false}
-                        loadingMessage={() => EEtterlevelseDokumentFormConstants.SOKER}
-                        isClearable={false}
-                        loadOptions={searchResourceByNameOptions}
-                        onChange={(value: any) => {
-                          if (
-                            value &&
-                            fieldArrayRenderProps.form.values.resourcesData.filter(
-                              (team: ITeamResource) => team.navIdent === value.navIdent
-                            ).length === 0
-                          ) {
-                            fieldArrayRenderProps.push(value)
-                          }
-                        }}
-                        styles={selectOverrides}
-                      />
-                      <RenderTagList
-                        list={fieldArrayRenderProps.form.values.resourcesData.map(
-                          (resource: ITeamResource) => `${resource.fullName} (${resource.navIdent})`
-                        )}
-                        onRemove={fieldArrayRenderProps.remove}
-                      />
-                    </div>
-
-                    {env.isDev && (
-                      <ReadMore header='Hva hvis jeg ikke finner person'>
-                        <div className='flex gap-2 items-end my-2'>
-                          <TextField
-                            label='Skriv inn Nav ident dersom du ikke finner person over'
-                            value={customPersonForDev}
-                            onChange={(event: ChangeEvent<HTMLInputElement>) =>
-                              setCustomPersonForDev(event.target.value)
-                            }
-                          />
-                          <div>
-                            <Button
-                              type='button'
-                              onClick={() => {
-                                fieldArrayRenderProps.push({
-                                  navIdent: customPersonForDev,
-                                  givenName: customPersonForDev,
-                                  familyName: customPersonForDev,
-                                  fullName: customPersonForDev,
-                                  email: customPersonForDev,
-                                  resourceType: customPersonForDev,
-                                })
-                              }}
-                            >
-                              Legg til
-                            </Button>
-                          </div>
-                        </div>
-                        <RenderTagList
                           list={fieldArrayRenderProps.form.values.resourcesData.map(
                             (resource: ITeamResource) =>
                               `${resource.fullName} (${resource.navIdent})`
                           )}
                           onRemove={fieldArrayRenderProps.remove}
                         />
-                      </ReadMore>
-                    )}
-                  </div>
-                )}
-              </FieldArray>
-              <div className='flex-1' />
-            </div>
+                      </div>
 
-            {errors.teamsData && <Error message={errors.teamsData as string} />}
-
-            <div id='varslingsadresser' className='mt-5'>
-              <VarslingsadresserEdit fieldName='varslingsadresser' />
-              {errors.varslingsadresser && <Error message={errors.varslingsadresser as string} />}
-            </div>
-
-            <Heading level='2' size='small' className='mt-7'>
-              Ansvar for etterlevelsen
-            </Heading>
-
-            <EtterlevelseDokumentNomOrganiseringForm
-              etterlevelseDokumentasjon={etterlevelseDokumentasjon}
-              formValues={values}
-            />
-
-            <div id='risikoeiereData' className='flex flex-col lg:flex-row gap-5 mt-5'>
-              <FieldArray name='risikoeiereData'>
-                {(fieldArrayRenderProps: FieldArrayRenderProps) => (
-                  <div className='flex-1'>
-                    <LabelWithTooltip label='Søk etter risikoeier' tooltip='' />
-                    <div className='w-full'>
-                      <AsyncSelect
-                        aria-label='Søk etter risikoeier'
-                        placeholder=''
-                        tabSelectsValue={false}
-                        components={{ DropdownIndicator }}
-                        noOptionsMessage={({ inputValue }) => {
-                          return noOptionMessage(inputValue)
-                        }}
-                        controlShouldRenderValue={false}
-                        loadingMessage={() => EEtterlevelseDokumentFormConstants.SOKER}
-                        isClearable={false}
-                        loadOptions={searchResourceByNameOptions}
-                        onChange={(value: any) => {
-                          if (
-                            value &&
-                            fieldArrayRenderProps.form.values.risikoeiereData.filter(
-                              (team: ITeamResource) => team.navIdent === value.navIdent
-                            ).length === 0
-                          ) {
-                            fieldArrayRenderProps.push(value)
-                          }
-                        }}
-                        styles={selectOverrides}
-                      />
-                      <RenderTagList
-                        list={fieldArrayRenderProps.form.values.risikoeiereData.map(
-                          (resource: ITeamResource) => `${resource.fullName} (${resource.navIdent})`
-                        )}
-                        onRemove={fieldArrayRenderProps.remove}
-                      />
-                    </div>
-
-                    {env.isDev && (
-                      <ReadMore
-                        header={EEtterlevelseDokumentFormConstants.INGEN_RISIKOEIER_READMORE}
-                      >
-                        <div className='flex gap-2 items-end my-2'>
-                          <TextField
-                            label={EEtterlevelseDokumentFormConstants.INGEN_RISIKOEIER_LABEL}
-                            value={customRisikoeierForDev}
-                            onChange={(event: ChangeEvent<HTMLInputElement>) =>
-                              setCustomRisikoeierForDev(event.target.value)
-                            }
-                          />
-                          <div>
-                            <Button
-                              type='button'
-                              onClick={() => {
-                                fieldArrayRenderProps.push({
-                                  navIdent: customRisikoeierForDev,
-                                  givenName: customRisikoeierForDev,
-                                  familyName: customRisikoeierForDev,
-                                  fullName: customRisikoeierForDev,
-                                  email: customRisikoeierForDev,
-                                  resourceType: customRisikoeierForDev,
-                                })
-                              }}
-                            >
-                              Legg til
-                            </Button>
+                      {env.isDev && (
+                        <ReadMore header='Hva hvis jeg ikke finner person'>
+                          <div className='flex gap-2 items-end my-2'>
+                            <TextField
+                              label='Skriv inn Nav ident dersom du ikke finner person over'
+                              value={customPersonForDev}
+                              onChange={(event: ChangeEvent<HTMLInputElement>) =>
+                                setCustomPersonForDev(event.target.value)
+                              }
+                            />
+                            <div>
+                              <Button
+                                type='button'
+                                onClick={() => {
+                                  fieldArrayRenderProps.push({
+                                    navIdent: customPersonForDev,
+                                    givenName: customPersonForDev,
+                                    familyName: customPersonForDev,
+                                    fullName: customPersonForDev,
+                                    email: customPersonForDev,
+                                    resourceType: customPersonForDev,
+                                  })
+                                }}
+                              >
+                                Legg til
+                              </Button>
+                            </div>
                           </div>
-                        </div>
+                          <RenderTagList
+                            list={fieldArrayRenderProps.form.values.resourcesData.map(
+                              (resource: ITeamResource) =>
+                                `${resource.fullName} (${resource.navIdent})`
+                            )}
+                            onRemove={fieldArrayRenderProps.remove}
+                          />
+                        </ReadMore>
+                      )}
+                    </div>
+                  )}
+                </FieldArray>
+                <div className='flex-1' />
+              </div>
+
+              {errors.teamsData && <Error message={errors.teamsData as string} />}
+
+              <div id='varslingsadresser' className='mt-5'>
+                <VarslingsadresserEdit fieldName='varslingsadresser' />
+                {errors.varslingsadresser && <Error message={errors.varslingsadresser as string} />}
+              </div>
+            </div>
+
+            <div className={`bg-[${brandBlueSoft}] rounded-lg p-4 mt-8`}>
+              <Heading level='2' size='small'>
+                Ansvar for etterlevelsen
+              </Heading>
+
+              <EtterlevelseDokumentNomOrganiseringForm
+                etterlevelseDokumentasjon={etterlevelseDokumentasjon}
+                formValues={values}
+              />
+
+              <div id='risikoeiereData' className='flex flex-col lg:flex-row gap-5 mt-5'>
+                <FieldArray name='risikoeiereData'>
+                  {(fieldArrayRenderProps: FieldArrayRenderProps) => (
+                    <div className='flex-1'>
+                      <LabelWithTooltip label='Søk etter risikoeier' tooltip='' />
+                      <div className='w-full'>
+                        <AsyncSelect
+                          aria-label='Søk etter risikoeier'
+                          placeholder=''
+                          tabSelectsValue={false}
+                          components={{ DropdownIndicator }}
+                          noOptionsMessage={({ inputValue }) => {
+                            return noOptionMessage(inputValue)
+                          }}
+                          controlShouldRenderValue={false}
+                          loadingMessage={() => EEtterlevelseDokumentFormConstants.SOKER}
+                          isClearable={false}
+                          loadOptions={searchResourceByNameOptions}
+                          onChange={(value: any) => {
+                            if (
+                              value &&
+                              fieldArrayRenderProps.form.values.risikoeiereData.filter(
+                                (team: ITeamResource) => team.navIdent === value.navIdent
+                              ).length === 0
+                            ) {
+                              fieldArrayRenderProps.push(value)
+                            }
+                          }}
+                          styles={selectOverrides}
+                        />
                         <RenderTagList
                           list={fieldArrayRenderProps.form.values.risikoeiereData.map(
                             (resource: ITeamResource) =>
@@ -605,12 +578,52 @@ const GjenbrukEtterlevelseDokumentasjonForm: FunctionComponent<TProps> = ({
                           )}
                           onRemove={fieldArrayRenderProps.remove}
                         />
-                      </ReadMore>
-                    )}
-                  </div>
-                )}
-              </FieldArray>
-              <div className='flex-1' />
+                      </div>
+
+                      {env.isDev && (
+                        <ReadMore
+                          header={EEtterlevelseDokumentFormConstants.INGEN_RISIKOEIER_READMORE}
+                        >
+                          <div className='flex gap-2 items-end my-2'>
+                            <TextField
+                              label={EEtterlevelseDokumentFormConstants.INGEN_RISIKOEIER_LABEL}
+                              value={customRisikoeierForDev}
+                              onChange={(event: ChangeEvent<HTMLInputElement>) =>
+                                setCustomRisikoeierForDev(event.target.value)
+                              }
+                            />
+                            <div>
+                              <Button
+                                type='button'
+                                onClick={() => {
+                                  fieldArrayRenderProps.push({
+                                    navIdent: customRisikoeierForDev,
+                                    givenName: customRisikoeierForDev,
+                                    familyName: customRisikoeierForDev,
+                                    fullName: customRisikoeierForDev,
+                                    email: customRisikoeierForDev,
+                                    resourceType: customRisikoeierForDev,
+                                  })
+                                }}
+                              >
+                                Legg til
+                              </Button>
+                            </div>
+                          </div>
+                          <RenderTagList
+                            list={fieldArrayRenderProps.form.values.risikoeiereData.map(
+                              (resource: ITeamResource) =>
+                                `${resource.fullName} (${resource.navIdent})`
+                            )}
+                            onRemove={fieldArrayRenderProps.remove}
+                          />
+                        </ReadMore>
+                      )}
+                    </div>
+                  )}
+                </FieldArray>
+                <div className='flex-1' />
+              </div>
             </div>
 
             {!_.isEmpty(errors) && (
