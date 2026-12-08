@@ -6,12 +6,13 @@ interface IStatusViewProps {
   status: EKravStatus | string
   variant?: any
   icon?: React.ReactNode
+  small?: boolean
 }
 
-const StatusView = ({ status, variant, icon }: IStatusViewProps) => {
+const StatusView = ({ status, variant, icon, small }: IStatusViewProps) => {
   const getStatusDisplay = (variant: any) => {
     return (
-      <Tag variant={variant} className='h-fit'>
+      <Tag variant={variant} className='h-fit' size={small ? 'small' : 'medium'}>
         <div className={'flex items-center'}>
           {icon}
           <Detail className='whitespace-nowrap'>{kravStatus(status)}</Detail>

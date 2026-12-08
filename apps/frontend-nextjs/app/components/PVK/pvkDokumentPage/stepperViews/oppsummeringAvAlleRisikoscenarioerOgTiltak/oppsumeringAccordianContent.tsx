@@ -122,6 +122,7 @@ const OppsumeringAccordianContent: FunctionComponent<TProps> = ({
           tiltakList={tiltakList}
           allRisikoscenarioList={allRisikoscenarioList}
           setTiltakList={setTiltakList}
+          etterlevelseDokumentasjonId={etterlevelseDokumentasjonId}
         />
 
         {!risikoscenario.ingenTiltak && risikoscenario.tiltakIds.length === 0 && (

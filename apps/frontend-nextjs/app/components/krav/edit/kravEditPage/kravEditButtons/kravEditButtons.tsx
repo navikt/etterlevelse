@@ -1,10 +1,10 @@
 'use client'
 
-import { Button } from '@navikt/ds-react'
+import { Button, LocalAlert } from '@navikt/ds-react'
 import { FormikErrors } from 'formik'
 import { AppRouterInstance } from 'next/dist/shared/lib/app-router-context.shared-runtime'
 import { useRouter } from 'next/navigation'
-import { FunctionComponent, useContext, useState } from 'react'
+import { FunctionComponent, useContext, useEffect, useRef, useState } from 'react'
 import { getKravByKravNumberAndVersion, kravMapToFormVal, updateKrav } from '@/api/krav/kravApi'
 import { TextAreaField } from '@/components/common/textAreaField/textAreaField'
 import { ContentLayout } from '@/components/others/layout/content/content'
@@ -25,6 +25,8 @@ type TProps = {
   ) => Promise<void | FormikErrors<TKravQL>>
   submitForm: (() => Promise<void>) & (() => Promise<any>)
   initialValues: TKravQL
+  errorMessage: string
+  setErrorMessage: (value: string) => void
 }
 
 export const KravEditButtons: FunctionComponent<TProps> = ({
@@ -34,15 +36,33 @@ export const KravEditButtons: FunctionComponent<TProps> = ({
   setFieldValue,
   submitForm,
   initialValues,
+  errorMessage,
+  setErrorMessage,
 }) => {
   const router: AppRouterInstance = useRouter()
   const user = useContext(UserContext)
 
   const [utgaattKravMessage, setUtgaattKravMessage] = useState<boolean>(false)
   const [aktivKravMessage, setAktivKravMessage] = useState<boolean>(false)
+  const errorAlertRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    if (errorMessage !== '') {
+      errorAlertRef.current?.focus()
+    }
+  }, [errorMessage])
 
   return (
     <div className='button_container flex flex-col mt-5 py-4 px-4 sticky bottom-0 border-t-2 z-10 bg-white'>
+      {errorMessage !== '' && (
+        <LocalAlert ref={errorAlertRef} tabIndex={-1} status='error' className='my-3'>
+          <LocalAlert.Header>
+            <LocalAlert.Title>{errorMessage}</LocalAlert.Title>
+            <LocalAlert.CloseButton onClick={() => setErrorMessage('')} />
+          </LocalAlert.Header>
+        </LocalAlert>
+      )}
+
       <div className='flex w-full flex-row-reverse'>
         <KravStandardButtons
           submitCancelButton={() => {

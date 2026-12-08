@@ -320,6 +320,7 @@ const RisikoscenarioAccordionContent: FunctionComponent<TProps> = ({
                 isCreateTiltakFormActive={isCreateTiltakFormActive}
                 isAddExistingMode={isAddExistingMode}
                 formRef={formRef}
+                etterlevelsesDokumentasjonId={etterlevelseDokumentasjonId}
               />
             )}
 

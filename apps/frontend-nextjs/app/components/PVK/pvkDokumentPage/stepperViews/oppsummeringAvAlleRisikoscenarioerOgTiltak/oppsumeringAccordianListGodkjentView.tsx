@@ -170,6 +170,7 @@ const OppsumeringAccordianListGodkjentView: FunctionComponent<TProps> = ({
                                 risikoscenarioList={allRisikoscenarioList}
                                 tiltakList={tiltakList}
                                 setTiltakList={setTiltakList}
+                                etterlevelseDokumentasjonId={etterlevelseDokumentasjonId}
                               />
                             </ReadMore>
                           )

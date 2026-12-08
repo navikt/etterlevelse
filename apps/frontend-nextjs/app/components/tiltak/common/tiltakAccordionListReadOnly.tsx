@@ -10,7 +10,7 @@ interface IProps {
   tiltakList: ITiltak[]
   risikoscenarioList: IRisikoscenario[]
   previousVurdering?: IVurdering
-  etterlevelseDokumentasjonId?: string
+  etterlevelseDokumentasjonId: string
   nyttInnholdFraDato?: string
 }
 

@@ -4,7 +4,7 @@ import { Button, Heading, TextField } from '@navikt/ds-react'
 import { FieldArray, FieldArrayRenderProps } from 'formik'
 import { ChangeEvent, useState } from 'react'
 import { FieldWrapper } from '@/components/common/fieldWrapper/fieldWrapper'
-import { Error, FormError } from '@/components/common/modalSchema/formError/formError'
+import { Error, FormError } from '@/components/common/form/formError'
 import { RenderTableList } from '@/components/common/renderTagList/renderTagList'
 
 const ROSEdit = () => {

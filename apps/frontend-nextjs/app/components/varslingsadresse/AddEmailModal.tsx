@@ -7,7 +7,7 @@ import {
   TVarslingsadresseQL,
 } from '@/constants/teamkatalogen/varslingsadresse/varslingsadresseConstants'
 import { UserContext } from '@/provider/user/userProvider'
-import { Error } from '../common/modalSchema/ModalSchema'
+import { Error } from '../common/form/formError'
 import { emailValidator } from './VarslingsadresserEdit'
 
 interface IProps {

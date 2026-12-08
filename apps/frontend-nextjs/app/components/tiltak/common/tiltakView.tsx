@@ -24,16 +24,21 @@ import {
 interface IProps {
   tiltak: ITiltak
   risikoscenarioList: IRisikoscenario[]
+  etterlevelseDokumentasjonId: string
   noIverksattKommentar?: boolean
-  etterlevelseDokumentasjonId?: string
 }
 
 const getRisikoscenarioHref = (
   risikoscenario: IRisikoscenario,
-  etterlevelseDokumentasjonId?: string
+  etterlevelseDokumentasjonId: string
 ): string | undefined => {
   if (risikoscenario.generelScenario) {
     return risikoscenarioUrl(risikoscenario.id, '6')
+  }
+
+  if (risikoscenario.navn === 'Den registrerte får ikke tilstrekkelig informasjon') {
+    console.debug(risikoscenario.relevanteKravNummer[0])
+    console.debug(etterlevelseDokumentasjonId)
   }
 
   const relevantKrav = risikoscenario.relevanteKravNummer[0]

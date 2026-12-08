@@ -153,6 +153,7 @@ const KravRisikoscenarioGodkjentAccordianList: FunctionComponent<TProps> = ({
                       tiltakList={tiltakList}
                       setTiltakList={setTiltakList}
                       previousVurdering={previousVurdering}
+                      etterlevelseDokumentasjonId={pvkDokument.etterlevelseDokumentId}
                     />
                   </Accordion.Content>
                 </Accordion.Item>

@@ -1,7 +1,7 @@
 import { Label, TextField } from '@navikt/ds-react'
 import { Field, FieldProps } from 'formik'
+import { FormError } from '@/components/common/form/formError'
 import { OptionList } from '@/components/common/inputs'
-import { FormError } from '@/components/common/modalSchema/formError/formError'
 import {
   EListName,
   ICodeListFormValues,

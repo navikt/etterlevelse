@@ -19,10 +19,10 @@ import {
 import { FieldArray, FieldArrayRenderProps } from 'formik'
 import { FunctionComponent, useEffect, useRef, useState } from 'react'
 import { FieldWrapper } from '@/components/common/fieldWrapper/fieldWrapper'
+import { FormError } from '@/components/common/form/formError'
 import { LabelAboveContent } from '@/components/common/labelAboveContent/labelAboveContent'
 import { LabelWithDescription } from '@/components/common/labelWithoTootip.tsx/LabelWithTooltip'
 import { Markdown } from '@/components/common/markdown/markdown'
-import { FormError } from '@/components/common/modalSchema/formError/formError'
 import TextEditor from '@/components/common/textEditor/TextEditor'
 import {
   EEtterlevelseStatus,

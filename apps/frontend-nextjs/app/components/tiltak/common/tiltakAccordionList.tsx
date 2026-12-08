@@ -236,6 +236,7 @@ export const TiltakAccordionContent: FunctionComponent<TContentProps> = ({
         submit={submit}
         setIverksattFormDirty={setIverksattFormDirty}
         formRef={formRef}
+        etterlevelseDokumentasjonId={pvkDokument.etterlevelseDokumentId}
       />
 
       {isEditModalOpen && (

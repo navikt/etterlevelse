@@ -21,9 +21,9 @@ import { createNewTilbakemelding } from '@/api/krav/tilbakemelding/tilbakemeldin
 import { Form } from '@/components/common/form/Form'
 import { Markdown } from '@/components/common/markdown/markdown'
 import { TextAreaField } from '@/components/common/textAreaField/textAreaField'
+import { AddEmail } from '@/components/varslingsadresse/VarslingsadresserEdit'
 import { SlackChannelSearch } from '@/components/varslingsadresse/slackChannelSearch/slackChannelSearch'
 import { SlackUserSearch } from '@/components/varslingsadresse/slackUserSearch/slackUserSearch'
-import { AddEmail } from '@/components/varslingsadresse/varslingsadresserEdit/varslingsadresserEdit'
 import { VarslingsadresserTagList } from '@/components/varslingsadresse/varslingsadresserTagList/varslingsadresseTagList'
 import { IKrav, ISuksesskriterie } from '@/constants/krav/kravConstants'
 import {

@@ -4,9 +4,9 @@ import { Textarea, ToggleGroup } from '@navikt/ds-react'
 import { Field, FieldProps } from 'formik'
 import { CSSProperties, ChangeEvent, useEffect, useRef, useState } from 'react'
 import { FieldWrapper } from '../fieldWrapper/fieldWrapper'
+import { FormError } from '../form/formError'
 import { LabelWithDescription } from '../labelWithoTootip.tsx/LabelWithTooltip'
 import { Markdown } from '../markdown/markdown'
-import { FormError } from '../modalSchema/formError/formError'
 import TextEditor from '../textEditor/TextEditor'
 
 interface IPropsTextAreaField {

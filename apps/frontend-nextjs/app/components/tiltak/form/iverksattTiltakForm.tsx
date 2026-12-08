@@ -15,6 +15,7 @@ type TProps = {
   submit: (tiltak: ITiltak) => Promise<void>
   formRef: RefObject<any>
   setIverksattFormDirty: (state: boolean) => void
+  etterlevelseDokumentasjonId: string
 }
 
 const IverksattTiltakForm: FunctionComponent<TProps> = ({
@@ -23,6 +24,7 @@ const IverksattTiltakForm: FunctionComponent<TProps> = ({
   submit,
   formRef,
   setIverksattFormDirty,
+  etterlevelseDokumentasjonId,
 }) => {
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false)
   return (
@@ -62,6 +64,7 @@ const IverksattTiltakForm: FunctionComponent<TProps> = ({
                   tiltak={values}
                   risikoscenarioList={risikoscenarioList}
                   noIverksattKommentar={true}
+                  etterlevelseDokumentasjonId={etterlevelseDokumentasjonId}
                 />
 
                 <Field name='iverksatt'>

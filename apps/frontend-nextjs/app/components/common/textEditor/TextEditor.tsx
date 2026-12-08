@@ -15,7 +15,7 @@ import {
   markdownToHtml,
 } from '@/util/textEditor/textEditorMarkdown'
 import { ettlevColors } from '@/util/theme/theme'
-import { FormError } from '../modalSchema/formError/formError'
+import { FormError } from '../form/formError'
 import { Toolbar } from './Toolbar'
 import './customStyle.css'
 import { BackgroundColor, OrderedList, TextColor, Underline } from './extensions'
