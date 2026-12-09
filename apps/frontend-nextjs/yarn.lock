@@ -1029,6 +1029,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@navikt/aksel-icons@npm:^8.24.0":
+  version: 8.24.0
+  resolution: "@navikt/aksel-icons@npm:8.24.0"
+  checksum: 10c0/c6ce9cf11b7b03afe26bcb97acd1b9e4e6934e4d96659ec5dbaa271a2310f5dcd74a145efe635060c5041addd30dd5a8f9b71753e2f62038ca97839ddc75362f
+  languageName: node
+  linkType: hard
+
 "@navikt/analytics-types@npm:^0.0.13":
   version: 0.0.13
   resolution: "@navikt/analytics-types@npm:0.0.13"
@@ -3920,7 +3927,7 @@ __metadata:
     "@fortawesome/free-brands-svg-icons": "npm:^7.3.1"
     "@fortawesome/free-solid-svg-icons": "npm:^7.3.1"
     "@fortawesome/react-fontawesome": "npm:^3.5.0"
-    "@navikt/aksel-icons": "npm:^8.23.2"
+    "@navikt/aksel-icons": "npm:^8.24.0"
     "@navikt/analytics-types": "npm:^0.0.13"
     "@navikt/ds-css": "npm:^8.23.2"
     "@navikt/ds-react": "npm:^8.23.2"
