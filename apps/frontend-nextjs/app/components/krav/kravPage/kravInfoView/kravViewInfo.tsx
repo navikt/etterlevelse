@@ -84,7 +84,7 @@ export const KravInfoView: FunctionComponent<IProps> = ({
           <LabelAboveContent title='Tidligere versjoner' header>
             {alleKravVersjonerUtenUtkast.map(
               (tilligereKravVersjon: IKravVersjon, index: number) => (
-                <div key={`${tilligereKravVersjon.kravStatus}_${index}`}>
+                <div key={`${tilligereKravVersjon.kravStatus}_${index}`} className='mb-1'>
                   {tilligereKravVersjon.kravVersjon &&
                     parseInt(tilligereKravVersjon.kravVersjon.toString()) < krav.kravVersjon && (
                       <div
@@ -95,18 +95,18 @@ export const KravInfoView: FunctionComponent<IProps> = ({
                           href={`${kravUrl}/${tilligereKravVersjon.kravNummer}/${tilligereKravVersjon.kravVersjon}`}
                         >{`K${tilligereKravVersjon.kravNummer}.${tilligereKravVersjon.kravVersjon}`}</ExternalLink>
 
-                        {tilligereKravVersjon.kravStatus === EKravStatus.AKTIV ||
-                          (tilligereKravVersjon.kravStatus === EKravStatus.UTGAATT && (
-                            <StatusTag
-                              status={tilligereKravVersjon.kravStatus}
-                              small={true}
-                              variant={
-                                tilligereKravVersjon.kravStatus === EKravStatus.UTGAATT
-                                  ? 'warning'
-                                  : undefined
-                              }
-                            />
-                          ))}
+                        {(tilligereKravVersjon.kravStatus === EKravStatus.AKTIV ||
+                          tilligereKravVersjon.kravStatus === EKravStatus.UTGAATT) && (
+                          <StatusTag
+                            status={tilligereKravVersjon.kravStatus}
+                            small={true}
+                            variant={
+                              tilligereKravVersjon.kravStatus === EKravStatus.UTGAATT
+                                ? 'warning'
+                                : undefined
+                            }
+                          />
+                        )}
                       </div>
                     )}
                 </div>
