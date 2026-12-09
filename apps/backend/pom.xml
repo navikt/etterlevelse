@@ -37,7 +37,7 @@
         <guava.version>33.8.0-jre</guava.version>
         <jna.version>5.19.1</jna.version>
         <jetbrains.annotation.version>26.1.0</jetbrains.annotation.version>
-        <okhttp.version>4.12.1</okhttp.version>
+        <okhttp.version>5.5.1</okhttp.version>
 
         <!-- Test -->
         <testcontainers.version>2.0.5</testcontainers.version>
