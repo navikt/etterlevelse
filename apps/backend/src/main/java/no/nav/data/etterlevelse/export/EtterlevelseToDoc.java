@@ -19,6 +19,9 @@ import no.nav.data.integration.team.dto.TeamResponse;
 import org.apache.poi.ss.SpreadsheetVersion;
 import org.apache.poi.ss.usermodel.Cell;
 import org.apache.poi.ss.usermodel.CellStyle;
+import org.apache.poi.ss.usermodel.CellType;
+import org.apache.poi.ss.usermodel.Row;
+import org.apache.poi.ss.usermodel.VerticalAlignment;
 import org.apache.poi.ss.util.AreaReference;
 import org.apache.poi.ss.util.CellRangeAddress;
 import org.apache.poi.ss.util.CellReference;
@@ -46,6 +49,8 @@ public class EtterlevelseToDoc {
             "Avdeling", "Organisering", "Risikoeier", "Team", "Personer", "Innhold sist endret"
     );
     private static final int MAX_TEXT_LENGTH = SpreadsheetVersion.EXCEL2007.getMaxTextLength();
+    private static final int COLUMN_WIDTH_UNIT = 256;
+    private static final float MAX_ROW_HEIGHT = 409;
 
     private final KravService kravService;
     private final EtterlevelseService etterlevelseService;
@@ -70,6 +75,44 @@ public class EtterlevelseToDoc {
         }
         cell.setCellValue(value);
         cell.setCellStyle(style);
+    }
+
+    private static int columnWidth(String header) {
+        return switch (header) {
+            case "Etterlevelsesdokumentasjon id" -> 38;
+            case "Tittel" -> 42;
+            case "Status" -> 24;
+            case "Antall suksesskriterier" -> 17;
+            case "Avdeling", "Risikoeier", "Team", "Personer" -> 32;
+            case "Organisering" -> 48;
+            default -> header.length() + 4;
+        };
+    }
+
+    private static void fitWrappedRow(Row row) {
+        int maxLines = 1;
+        for (Cell cell : row) {
+            if (cell.getCellType() != CellType.STRING || !cell.getCellStyle().getWrapText()) {
+                continue;
+            }
+            int width = row.getSheet().getColumnWidth(cell.getColumnIndex()) / COLUMN_WIDTH_UNIT;
+            int charsPerLine = Math.max(1, width * 4 / 5);
+            int lines = 0;
+            for (String line : cell.getStringCellValue().split("\\R", -1)) {
+                int start = 0;
+                while (line.length() - start > charsPerLine) {
+                    int end = start + charsPerLine;
+                    int wordBreak = line.lastIndexOf(' ', end);
+                    start = wordBreak > start ? wordBreak + 1 : end;
+                    lines++;
+                }
+                lines++;
+            }
+            maxLines = Math.max(maxLines, lines);
+        }
+        if (maxLines > 1) {
+            row.setHeightInPoints(Math.min(MAX_ROW_HEIGHT, row.getSheet().getDefaultRowHeightInPoints() * maxLines + 3));
+        }
     }
 
     public byte[] generateDocForEtterlevelse(UUID kravId) throws IOException {
@@ -109,17 +152,22 @@ public class EtterlevelseToDoc {
             headerFont.setBold(true);
             var headerStyle = workbook.createCellStyle();
             headerStyle.setFont(headerFont);
+            headerStyle.setWrapText(true);
+            headerStyle.setVerticalAlignment(VerticalAlignment.CENTER);
             var header = sheet.createRow(headerRowIndex);
             for (int i = 0; i < docHeaders.size(); i++) {
+                String label = docHeaders.get(i);
                 var cell = header.createCell(i);
-                cell.setCellValue(docHeaders.get(i));
+                cell.setCellValue(label);
                 cell.setCellStyle(headerStyle);
-                sheet.setColumnWidth(i, (i < 2 ? 38 : docHeaders.get(i).length() + 4) * 256);
+                sheet.setColumnWidth(i, columnWidth(label) * COLUMN_WIDTH_UNIT);
             }
+            fitWrappedRow(header);
 
             var textStyle = workbook.createCellStyle();
             textStyle.setWrapText(true);
-            var dateTimeStyle = dateStyle(workbook, "yyyy-mm-dd hh:mm");
+            textStyle.setVerticalAlignment(VerticalAlignment.TOP);
+            var dateTimeStyle = dateStyle(workbook, "dd-MM-yyyy hh:mm");
 
             int rowIndex = headerRowIndex;
             for (Etterlevelse etterlevelse : etterlevelser) {
@@ -129,8 +177,8 @@ public class EtterlevelseToDoc {
 
                 var row = sheet.createRow(++rowIndex);
                 row.createCell(0).setCellValue(String.valueOf(dokumentasjonResponse.getId()));
-                row.createCell(1).setCellValue(EtterlevelseDokumentasjonNavn);
-                row.createCell(2).setCellValue(getEtterlevelseStatus(etterlevelse.getStatus()));
+                setText(row.createCell(1), EtterlevelseDokumentasjonNavn, textStyle);
+                setText(row.createCell(2), getEtterlevelseStatus(etterlevelse.getStatus()), textStyle);
                 row.createCell(3).setCellValue(antallSuksesskriterier);
 
                 int columnIndex = 4;
@@ -205,10 +253,10 @@ public class EtterlevelseToDoc {
                 setText(row.createCell(columnIndex++), String.join("\n", teams.stream().map(TeamResponse::getName).toList()), textStyle);
                 setText(row.createCell(columnIndex++), String.join("\n", resources.stream().map(Resource::getFullName).toList()), textStyle);
                 var endretCelle = row.createCell(columnIndex);
-                if (etterlevelse.getEndretInnholdDato() != null) {
-                    endretCelle.setCellValue(etterlevelse.getEndretInnholdDato());
-                    endretCelle.setCellStyle(dateTimeStyle);
-                }
+
+                endretCelle.setCellValue(etterlevelse.getLastModifiedDate());
+                endretCelle.setCellStyle(dateTimeStyle);
+                fitWrappedRow(row);
             }
 
             if (rowIndex > headerRowIndex) {

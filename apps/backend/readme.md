@@ -157,6 +157,8 @@ Ikke kjør `kubectl port-forward` mot dev-backend samtidig, siden den også bruk
 
 `GET /export/etterlevelse/krav?kravId=<UUID>` laster ned en `.xlsx`-fil med kravets navn over tabellen og én rad per etterlevelse for den valgte kravversjonen. Hvert suksesskriterium får tre kolonner (navn, status og begrunnelse), etterfulgt av dokumentasjonens metadata. Dersom kravversjonen ikke har etterlevelser, inneholder arket bare kravets navn og kolonneoverskriftene. Tekst som overskrider Excels cellegrense, forkortes og avsluttes med `...`.
 
+Lange titler, statuser og metadata brytes over flere linjer. Radhøyden tilpasses teksten, opptil Excels maksimale radhøyde.
+
 #### Build
 
 `mvn clean package`

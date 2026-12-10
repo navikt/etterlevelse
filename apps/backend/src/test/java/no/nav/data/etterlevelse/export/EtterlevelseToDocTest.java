@@ -31,6 +31,9 @@ import static org.mockito.Mockito.when;
 
 class EtterlevelseToDocTest {
 
+    private static final String DOKUMENTASJONSTITTEL = "En lang tittel for etterlevelsesdokumentasjon som skal "
+            + "fordeles over flere linjer slik at hele tittelen er synlig i Excel";
+
     private final UUID kravId = UUID.randomUUID();
     private final KravService kravService = mock(KravService.class);
     private final EtterlevelseService etterlevelseService = mock(EtterlevelseService.class);
@@ -74,7 +77,7 @@ class EtterlevelseToDocTest {
 
             var row = sheet.getRow(2);
             assertThat(row.getCell(0).getStringCellValue()).isEqualTo(first.getEtterlevelseDokumentasjonId().toString());
-            assertThat(row.getCell(1).getStringCellValue()).isEqualTo("E42.1 Dokumentasjon");
+            assertThat(row.getCell(1).getStringCellValue()).isEqualTo("E42.1 " + DOKUMENTASJONSTITTEL);
             assertThat(row.getCell(2).getStringCellValue()).isEqualTo("Ferdig dokumentert");
             assertThat(row.getCell(3).getNumericCellValue()).isEqualTo(2);
             assertThat(row.getCell(4).getStringCellValue()).isEqualTo("Første");
@@ -93,6 +96,31 @@ class EtterlevelseToDocTest {
             assertThat(row.getCell(15).getLocalDateTimeCellValue()).isEqualTo(first.getEndretInnholdDato());
 
             assertThat(sheet.getRow(3).getCell(10).getStringCellValue()).isEqualTo("Avdeling A");
+        }
+    }
+
+    @Test
+    void wrapsLongValuesAndSizesColumnsForReadability() throws IOException {
+        var etterlevelse = etterlevelse();
+        etterlevelse.setStatus(EtterlevelseStatus.FERDIG_DOKUMENTERT);
+        try (var workbook = export(List.of(etterlevelse), List.of())) {
+            var sheet = workbook.getSheet("Etterlevelser");
+            var header = sheet.getRow(1);
+            var row = sheet.getRow(2);
+            assertThat(row.getCell(1).getCellStyle().getWrapText()).isTrue();
+            assertThat(row.getCell(1).getStringCellValue()).isEqualTo("E42.1 " + DOKUMENTASJONSTITTEL);
+            assertThat(row.getHeightInPoints()).isGreaterThanOrEqualTo(3 * sheet.getDefaultRowHeightInPoints());
+            assertThat(row.getCell(2).getCellStyle().getWrapText()).isTrue();
+            assertThat(sheet.getColumnWidth(2)).isGreaterThanOrEqualTo(24 * 256);
+            assertThat(sheet.getColumnWidth(3)).isLessThanOrEqualTo(17 * 256);
+            assertThat(header.getCell(3).getCellStyle().getWrapText()).isTrue();
+            assertThat(header.getHeightInPoints()).isGreaterThan(sheet.getDefaultRowHeightInPoints());
+            assertThat(row.getCell(3).getNumericCellValue()).isZero();
+            for (int column = 4; column <= 8; column++) {
+                assertThat(sheet.getColumnWidth(column)).isGreaterThanOrEqualTo(32 * 256);
+                assertThat(row.getCell(column).getCellStyle().getWrapText()).isTrue();
+            }
+            assertThat(sheet.getColumnWidth(5)).isGreaterThanOrEqualTo(48 * 256);
         }
     }
 
@@ -137,7 +165,7 @@ class EtterlevelseToDocTest {
             dokumentasjon.setId(etterlevelse.getEtterlevelseDokumentasjonId());
             var data = dokumentasjon.getEtterlevelseDokumentasjonData();
             data.setEtterlevelseNummer(42);
-            data.setTitle("Dokumentasjon");
+            data.setTitle(DOKUMENTASJONSTITTEL);
             data.setNomOrganisering(NomOrganisering.builder().avdelingNavn("Avdeling A")
                     .seksjoner(List.of(NomSeksjon.builder().nomSeksjonName("Seksjon B").build())).build());
             data.setRisikoeiere(List.of("eier-id"));
