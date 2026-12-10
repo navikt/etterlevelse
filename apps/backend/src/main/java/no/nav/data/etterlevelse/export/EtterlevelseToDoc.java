@@ -56,9 +56,10 @@ public class EtterlevelseToDoc {
     private final EtterlevelseService etterlevelseService;
     private final EtterlevelseDokumentasjonService etterlevelseDokumentasjonService;
 
-    private static CellStyle dateStyle(XSSFWorkbook workbook, String format) {
+    private static CellStyle dateStyle(XSSFWorkbook workbook) {
         var style = workbook.createCellStyle();
-        style.setDataFormat(workbook.createDataFormat().getFormat(format));
+        style.setDataFormat(workbook.createDataFormat().getFormat("dd-MM-yyyy hh:mm"));
+        style.setVerticalAlignment(VerticalAlignment.TOP);
         return style;
     }
 
@@ -153,7 +154,7 @@ public class EtterlevelseToDoc {
             var headerStyle = workbook.createCellStyle();
             headerStyle.setFont(headerFont);
             headerStyle.setWrapText(true);
-            headerStyle.setVerticalAlignment(VerticalAlignment.CENTER);
+            headerStyle.setVerticalAlignment(VerticalAlignment.TOP);
             var header = sheet.createRow(headerRowIndex);
             for (int i = 0; i < docHeaders.size(); i++) {
                 String label = docHeaders.get(i);
@@ -167,7 +168,7 @@ public class EtterlevelseToDoc {
             var textStyle = workbook.createCellStyle();
             textStyle.setWrapText(true);
             textStyle.setVerticalAlignment(VerticalAlignment.TOP);
-            var dateTimeStyle = dateStyle(workbook, "dd-MM-yyyy hh:mm");
+            var dateTimeStyle = dateStyle(workbook);
 
             int rowIndex = headerRowIndex;
             for (Etterlevelse etterlevelse : etterlevelser) {
@@ -179,7 +180,9 @@ public class EtterlevelseToDoc {
                 row.createCell(0).setCellValue(String.valueOf(dokumentasjonResponse.getId()));
                 setText(row.createCell(1), EtterlevelseDokumentasjonNavn, textStyle);
                 setText(row.createCell(2), getEtterlevelseStatus(etterlevelse.getStatus()), textStyle);
-                row.createCell(3).setCellValue(antallSuksesskriterier);
+                var antallCelle = row.createCell(3);
+                antallCelle.setCellValue(antallSuksesskriterier);
+                antallCelle.setCellStyle(textStyle);
 
                 int columnIndex = 4;
 
@@ -192,7 +195,7 @@ public class EtterlevelseToDoc {
                             .filter(b -> b.getSuksesskriterieId() == suksesskriterie.getId())
                             .findFirst();
                     if (begrunnelse.isPresent()) {
-                        statusCell.setCellValue(getSuksesskriterieStatus(begrunnelse.get().getSuksesskriterieStatus()));
+                        setText(statusCell, getSuksesskriterieStatus(begrunnelse.get().getSuksesskriterieStatus()), textStyle);
                         setText(begrunnelseCell, suksesskriterie.isBehovForBegrunnelse()
                                 ? begrunnelse.get().getBegrunnelse() : "Ikke behov for begrunnelse", textStyle);
                     }

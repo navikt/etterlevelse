@@ -16,6 +16,7 @@ import no.nav.data.integration.team.dto.Resource;
 import no.nav.data.integration.team.dto.TeamResponse;
 import org.apache.poi.ss.usermodel.CellType;
 import org.apache.poi.ss.usermodel.DateUtil;
+import org.apache.poi.ss.usermodel.VerticalAlignment;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import org.junit.jupiter.api.Test;
 
@@ -96,6 +97,10 @@ class EtterlevelseToDocTest {
             assertThat(row.getCell(14).getStringCellValue()).isEqualTo("Person C");
             assertThat(DateUtil.isCellDateFormatted(row.getCell(15))).isTrue();
             assertThat(row.getCell(15).getLocalDateTimeCellValue()).isEqualTo(lastModifiedDate);
+            for (int column : List.of(3, 8, 15)) {
+                assertThat(sheet.getRow(1).getCell(column).getCellStyle().getVerticalAlignment()).isEqualTo(VerticalAlignment.TOP);
+                assertThat(row.getCell(column).getCellStyle().getVerticalAlignment()).isEqualTo(VerticalAlignment.TOP);
+            }
 
             assertThat(sheet.getRow(3).getCell(10).getStringCellValue()).isEqualTo("Avdeling A");
         }
