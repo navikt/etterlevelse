@@ -32,6 +32,8 @@ import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
 
+import static no.nav.data.common.utils.StreamUtils.copyOf;
+
 @Service
 @RequiredArgsConstructor
 @Slf4j
@@ -133,11 +135,12 @@ public class EtterlevelseToDoc {
 
                 int columnIndex = 4;
 
+                var begrunnelser = copyOf(etterlevelse.getSuksesskriterieBegrunnelser());
                 for (var suksesskriterie : suksesskriterier) {
                     setText(row.createCell(columnIndex++), suksesskriterie.getNavn(), textStyle);
                     var statusCell = row.createCell(columnIndex++);
                     var begrunnelseCell = row.createCell(columnIndex++);
-                    var begrunnelse = etterlevelse.getSuksesskriterieBegrunnelser().stream()
+                    var begrunnelse = begrunnelser.stream()
                             .filter(b -> b.getSuksesskriterieId() == suksesskriterie.getId())
                             .findFirst();
                     if (begrunnelse.isPresent()) {
@@ -151,8 +154,7 @@ public class EtterlevelseToDoc {
                 setText(row.createCell(columnIndex++), nom == null ? "Ingen Avdeling Satt" : nom.getAvdelingNavn(), textStyle);
                 var organisering = "";
 
-                assert nom != null;
-                if (nom.getForEtterlevelseILinje()) {
+                if (nom != null && Boolean.TRUE.equals(nom.getForEtterlevelseILinje())) {
                     var linjer = nom.getLinjer() == null ? List.<String>of() : nom.getLinjer().stream().map(NomEnhet::getNomEnhetName).toList();
                     organisering = "Linjer: \n";
                     organisering += String.join(", ", linjer);
@@ -181,7 +183,7 @@ public class EtterlevelseToDoc {
                         }
                     }
 
-                } else {
+                } else if (nom != null) {
                     var seksjoner = nom.getSeksjoner() == null ? List.<String>of()
                             : nom.getSeksjoner().stream().map(NomSeksjon::getNomSeksjonName).toList();
                     organisering = "Seksjoner: \n";
@@ -196,9 +198,12 @@ public class EtterlevelseToDoc {
 
 
                 setText(row.createCell(columnIndex++), organisering, textStyle);
-                setText(row.createCell(columnIndex++), String.join("\n", dokumentasjonResponse.getRisikoeiereData().stream().map(Resource::getFullName).toList()), textStyle);
-                setText(row.createCell(columnIndex++), String.join("\n", dokumentasjonResponse.getTeamsData().stream().map(TeamResponse::getName).toList()), textStyle);
-                setText(row.createCell(columnIndex++), String.join("\n", dokumentasjonResponse.getResourcesData().stream().map(Resource::getFullName).toList()), textStyle);
+                var risikoeiere = copyOf(etterlevelseDokumentasjonService.getResourcesData(dokumentasjonResponse.getRisikoeiere()));
+                var teams = copyOf(etterlevelseDokumentasjonService.getTeamsData(dokumentasjonResponse.getTeams()));
+                var resources = copyOf(etterlevelseDokumentasjonService.getResourcesData(dokumentasjonResponse.getResources()));
+                setText(row.createCell(columnIndex++), String.join("\n", risikoeiere.stream().map(Resource::getFullName).toList()), textStyle);
+                setText(row.createCell(columnIndex++), String.join("\n", teams.stream().map(TeamResponse::getName).toList()), textStyle);
+                setText(row.createCell(columnIndex++), String.join("\n", resources.stream().map(Resource::getFullName).toList()), textStyle);
                 var endretCelle = row.createCell(columnIndex);
                 if (etterlevelse.getEndretInnholdDato() != null) {
                     endretCelle.setCellValue(etterlevelse.getEndretInnholdDato());

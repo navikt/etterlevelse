@@ -12,6 +12,8 @@ import no.nav.data.etterlevelse.etterlevelseDokumentasjon.domain.NomSeksjon;
 import no.nav.data.etterlevelse.krav.KravService;
 import no.nav.data.etterlevelse.krav.domain.Krav;
 import no.nav.data.etterlevelse.krav.domain.Suksesskriterie;
+import no.nav.data.integration.team.dto.Resource;
+import no.nav.data.integration.team.dto.TeamResponse;
 import org.apache.poi.ss.usermodel.CellType;
 import org.apache.poi.ss.usermodel.DateUtil;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
@@ -57,8 +59,12 @@ class EtterlevelseToDocTest {
         try (var workbook = export(List.of(first, second), criteria)) {
             var sheet = workbook.getSheet("Etterlevelser");
             assertThat(sheet.getPhysicalNumberOfRows()).isEqualTo(4);
-            assertThat(sheet.getRow(0).getCell(0).getStringCellValue()).isEqualTo("Kravnavn");
+            var title = sheet.getRow(0).getCell(0);
+            assertThat(title.getStringCellValue()).isEqualTo("K42.3 Kravnavn");
+            assertThat(workbook.getFontAt(title.getCellStyle().getFontIndex()).getBold()).isTrue();
             assertThat(sheet.getMergedRegion(0).formatAsString()).isEqualTo("A1:P1");
+            assertThat(sheet.getPaneInformation().isFreezePane()).isTrue();
+            assertThat(sheet.getPaneInformation().getHorizontalSplitPosition()).isEqualTo((short) 2);
             assertThat(sheet.getTables()).hasSize(1);
             var table = sheet.getTables().getFirst();
             assertThat(table.getCTTable().getRef()).isEqualTo("A2:P4");
@@ -79,10 +85,10 @@ class EtterlevelseToDocTest {
             assertThat(row.getCell(9).getCellType()).isEqualTo(CellType.STRING);
             assertThat(row.getCell(9).getStringCellValue()).isEqualTo("=1+1");
             assertThat(row.getCell(10).getStringCellValue()).isEqualTo("Avdeling A");
-            assertThat(row.getCell(11).getStringCellValue()).isEqualTo("Seksjon B");
-            assertThat(row.getCell(12).getStringCellValue()).isEqualTo("eier-id");
-            assertThat(row.getCell(13).getStringCellValue()).isEqualTo("team-id");
-            assertThat(row.getCell(14).getStringCellValue()).isEqualTo("person-id");
+            assertThat(row.getCell(11).getStringCellValue()).isEqualTo("Seksjoner: \nSeksjon B");
+            assertThat(row.getCell(12).getStringCellValue()).isEqualTo("Risikoeier A");
+            assertThat(row.getCell(13).getStringCellValue()).isEqualTo("Team B");
+            assertThat(row.getCell(14).getStringCellValue()).isEqualTo("Person C");
             assertThat(DateUtil.isCellDateFormatted(row.getCell(15))).isTrue();
             assertThat(row.getCell(15).getLocalDateTimeCellValue()).isEqualTo(first.getEndretInnholdDato());
 
@@ -105,7 +111,7 @@ class EtterlevelseToDocTest {
         try (var workbook = export(List.of(), List.of())) {
             var sheet = workbook.getSheet("Etterlevelser");
             assertThat(sheet.getPhysicalNumberOfRows()).isEqualTo(2);
-            assertThat(sheet.getRow(0).getCell(0).getStringCellValue()).isEqualTo("Kravnavn");
+            assertThat(sheet.getRow(0).getCell(0).getStringCellValue()).isEqualTo("K42.3 Kravnavn");
             assertThat(sheet.getMergedRegion(0).formatAsString()).isEqualTo("A1:J1");
             assertThat(sheet.getRow(1).getPhysicalNumberOfCells()).isEqualTo(10);
             assertThat(sheet.getTables()).isEmpty();
@@ -120,6 +126,12 @@ class EtterlevelseToDocTest {
         krav.getData().setSuksesskriterier(criteria);
         when(kravService.get(kravId)).thenReturn(krav);
         when(etterlevelseService.getByKravNummer(42, 3)).thenReturn(etterlevelser);
+        when(dokumentasjonService.getResourcesData(List.of("eier-id")))
+                .thenReturn(List.of(Resource.builder().fullName("Risikoeier A").build()));
+        when(dokumentasjonService.getTeamsData(List.of("team-id")))
+                .thenReturn(List.of(TeamResponse.builder().name("Team B").build()));
+        when(dokumentasjonService.getResourcesData(List.of("person-id")))
+                .thenReturn(List.of(Resource.builder().fullName("Person C").build()));
         for (var etterlevelse : etterlevelser) {
             var dokumentasjon = new EtterlevelseDokumentasjon();
             dokumentasjon.setId(etterlevelse.getEtterlevelseDokumentasjonId());
