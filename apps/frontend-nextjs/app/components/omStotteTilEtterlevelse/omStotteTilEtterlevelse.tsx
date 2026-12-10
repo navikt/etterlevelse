@@ -151,7 +151,7 @@ const OmStotteTilEtterlevelse = () => {
             loading='eager'
             className='mr-2.5 mt-6 mb-12'
             src={ForsidenIStotteTilEtterlevelse}
-            alt='Skjermbilde fra forsiden til Støtte til etterlevelse'
+            alt='Skjermbilde av forsiden til «Støtte til etterlevelse». Øverst vises et søkefelt. ØVerst til høyre er det en knapp for å opprette nytt etterlevelsesdokument, og en lenke til alle etterlevelsesdokumenter. Innholdet er delt i to kolonner. Venstre kolonne består av seksjonene «Forstå kravene», «Slik dokumenterer du» og «Status i organisasjonen». Høyre kolonne består av seksjonene «Mine sist dokumenterte» med tre nylig oppdaterte etterlevelsesdokumenter. Nederst på siden er det lilla bunntekst med lenker til veiledning, informasjon om løsningen og kontaktpunkter.'
           />
           <BodyLong spacing>Løsningen har tre hovedinnganger på forsiden:</BodyLong>
           <List as='ul' className='mb-6'>
