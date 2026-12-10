@@ -43,12 +43,14 @@ import java.util.UUID;
 public class ExportController {
 
     private static final String WORDPROCESSINGML_DOCUMENT = "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
+    private static final String SPREADSHEETML_DOCUMENT = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
     private final CodelistToDoc codelistToDoc;
     private final KravToDoc kravToDoc;
 
     private final EtterlevelseDokumentasjonToDoc etterlevelseDokumentasjonToDoc;
     private final KravService kravService;
     private final CodelistService codelistService;
+    private final EtterlevelseToDoc etterlevelseToDoc;
 
     private final PvkDokumentToDoc pvkToDoc;
 
@@ -242,6 +244,23 @@ public class ExportController {
         response.setContentType("application/zip");
         response.setHeader(HttpHeaders.CONTENT_DISPOSITION, filename);
         StreamUtils.copy(zipFile, response.getOutputStream());
+        response.flushBuffer();
+    }
+
+    @Operation(summary = "Download etterlevelser for a krav version as Excel")
+    @ApiResponse(description = "Excel workbook", content = @Content(
+            mediaType = SPREADSHEETML_DOCUMENT, schema = @Schema(type = "string", format = "binary")))
+    @Transactional(readOnly = true)
+    @SneakyThrows
+    @GetMapping(value = "/etterlevelse/krav", produces = SPREADSHEETML_DOCUMENT)
+    public void getEtterlevelseForKrav(
+            HttpServletResponse response,
+            @RequestParam(name = "kravId") UUID kravId) {
+        byte[] workbook = etterlevelseToDoc.generateDocForEtterlevelse(kravId);
+        Krav krav = kravService.get(kravId);
+        response.setContentType(SPREADSHEETML_DOCUMENT);
+        response.setHeader(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=K" + krav.getKravNummer() + "." + krav.getKravVersjon() + "_" + "etterlevelser" + ".xlsx");
+        StreamUtils.copy(workbook, response.getOutputStream());
         response.flushBuffer();
     }
 

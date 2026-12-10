@@ -153,6 +153,10 @@ Ikke kjør `kubectl port-forward` mot dev-backend samtidig, siden den også bruk
 | Kompileringsfeil på getters/builders (`cannot find symbol`) i Eclipse                                                                            | Lombok er ikke installert i Eclipse (se steg 3, alternativ C).                                                                                                                                                                                                                                                   |
 | Microsoft-innlogging med `AADSTS700016`                                                                                                          | Backend kjører ikke, eller kjører uten `local`-profilen. Start via `LocalAppStarter`.                                                                                                                                                                                                                            |
 
+### Eksport av etterlevelser til Excel
+
+`GET /export/etterlevelse/krav?kravId=<UUID>` laster ned en `.xlsx`-fil med kravets navn over tabellen og én rad per etterlevelse for den valgte kravversjonen. Hvert suksesskriterium får tre kolonner (navn, status og begrunnelse), etterfulgt av dokumentasjonens metadata. Dersom kravversjonen ikke har etterlevelser, inneholder arket bare kravets navn og kolonneoverskriftene. Tekst som overskrider Excels cellegrense, forkortes og avsluttes med `...`.
+
 #### Build
 
 `mvn clean package`
