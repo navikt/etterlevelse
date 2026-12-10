@@ -34,7 +34,7 @@ public class BkatMocks {
     public static BkatProcessor databehandlerMockResponse() {
         return BkatProcessor.builder()
                 .id("processor_1")
-                .name("processor_1")
+                .navn("processor_1")
                 .build();
     }
 
