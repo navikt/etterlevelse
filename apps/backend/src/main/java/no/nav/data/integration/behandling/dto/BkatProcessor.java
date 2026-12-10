@@ -12,12 +12,12 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 public class BkatProcessor {
     private String id;
-    private String name;
+    private String navn;
 
     public DataBehandler convertToDataBehandler() {
         return DataBehandler.builder()
                 .id(id)
-                .navn(name)
+                .navn(navn)
                 .build();
     }
 }
