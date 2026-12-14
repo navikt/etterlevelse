@@ -47,7 +47,7 @@
     "@fortawesome/react-fontawesome": "^3.5.0",
     "@navikt/aksel-icons": "^8.23.2",
     "@navikt/analytics-types": "^0.0.13",
-    "@navikt/ds-css": "^8.23.2",
+    "@navikt/ds-css": "^8.24.0",
     "@navikt/ds-react": "^8.23.2",
     "@navikt/ds-tailwind": "^8.23.2",
     "@tailwindcss/postcss": "^4.3.5",
